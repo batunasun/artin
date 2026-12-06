@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4-р бүлэг. Шугаман операторууд – Алгебр</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./4.html">4-р бүлэг. Шугаман операторууд</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Алгебр</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлэг.</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлэг. Бүлэг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлэг. Вектор огторгуй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4-р бүлэг. Шугаман операторууд</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#хэмжээсийн-томьёо" id="toc-хэмжээсийн-томьёо" class="nav-link active" data-scroll-target="#хэмжээсийн-томьёо">4.1 Хэмжээсийн томьёо</a></li>
+  <li><a href="#шугаман-хувиргалтын-матриц" id="toc-шугаман-хувиргалтын-матриц" class="nav-link" data-scroll-target="#шугаман-хувиргалтын-матриц">4.2 Шугаман хувиргалтын матриц</a></li>
+  <li><a href="#шугаман-операторууд" id="toc-шугаман-операторууд" class="nav-link" data-scroll-target="#шугаман-операторууд">4.3 Шугаман операторууд</a></li>
+  <li><a href="#хувийн-векторууд" id="toc-хувийн-векторууд" class="nav-link" data-scroll-target="#хувийн-векторууд">4.4 Хувийн векторууд</a></li>
+  <li><a href="#характеристик-олон-гишүүнт" id="toc-характеристик-олон-гишүүнт" class="nav-link" data-scroll-target="#характеристик-олон-гишүүнт">4.5 Характеристик олон гишүүнт</a></li>
+  <li><a href="#гурвалжин-ба-диагональ-хэлбэрүүд" id="toc-гурвалжин-ба-диагональ-хэлбэрүүд" class="nav-link" data-scroll-target="#гурвалжин-ба-диагональ-хэлбэрүүд">4.6 Гурвалжин ба диагональ хэлбэрүүд</a></li>
+  <li><a href="#жорданы-хэлбэр" id="toc-жорданы-хэлбэр" class="nav-link" data-scroll-target="#жорданы-хэлбэр">4.7 Жорданы хэлбэр</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a>
+  <ul class="collapse">
+  <li><a href="#р-хэсэг.-хэмжээсийн-томьёо" id="toc-р-хэсэг.-хэмжээсийн-томьёо" class="nav-link" data-scroll-target="#р-хэсэг.-хэмжээсийн-томьёо">1-р хэсэг. Хэмжээсийн томьёо</a></li>
+  <li><a href="#р-хэсэг.-шугаман-хувиргалтын-матриц" id="toc-р-хэсэг.-шугаман-хувиргалтын-матриц" class="nav-link" data-scroll-target="#р-хэсэг.-шугаман-хувиргалтын-матриц">2-р хэсэг. Шугаман хувиргалтын матриц</a></li>
+  <li><a href="#р-хэсэг.-шугаман-операторууд" id="toc-р-хэсэг.-шугаман-операторууд" class="nav-link" data-scroll-target="#р-хэсэг.-шугаман-операторууд">3-р хэсэг. Шугаман операторууд</a></li>
+  <li><a href="#р-хэсэг.-хувийн-векторууд" id="toc-р-хэсэг.-хувийн-векторууд" class="nav-link" data-scroll-target="#р-хэсэг.-хувийн-векторууд">4-р хэсэг. Хувийн векторууд</a></li>
+  <li><a href="#р-хэсэг.-характеристик-олон-гишүүнт" id="toc-р-хэсэг.-характеристик-олон-гишүүнт" class="nav-link" data-scroll-target="#р-хэсэг.-характеристик-олон-гишүүнт">5-р хэсэг. Характеристик олон гишүүнт</a></li>
+  <li><a href="#р-хэсэг.-гурвалжин-ба-диагональ-хэлбэрүүд" id="toc-р-хэсэг.-гурвалжин-ба-диагональ-хэлбэрүүд" class="nav-link" data-scroll-target="#р-хэсэг.-гурвалжин-ба-диагональ-хэлбэрүүд">6-р хэсэг. Гурвалжин ба диагональ хэлбэрүүд</a></li>
+  <li><a href="#р-хэсэг.-жорданы-хэлбэр" id="toc-р-хэсэг.-жорданы-хэлбэр" class="nav-link" data-scroll-target="#р-хэсэг.-жорданы-хэлбэр">7-р хэсэг. Жорданы хэлбэр</a></li>
+  <li><a href="#төрөл-бүрийн-бодлого" id="toc-төрөл-бүрийн-бодлого" class="nav-link" data-scroll-target="#төрөл-бүрийн-бодлого">Төрөл бүрийн бодлого</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4-р бүлэг. Шугаман операторууд</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Сэтгэлгээний будлиан, эргэцүүллийн алдаа алгебрийн эхлэлийг бүрхсээр байна хэмээн саруул ухаантай, нухацтай хүмүүс чин сэтгэлээсээ, зүй ёсоор гомдоллодог.</p>
+<p>— Сэр Уильям Роуэн Хамильтон</p>
+</blockquote>
+<section id="хэмжээсийн-томьёо" class="level2">
+<h2 class="anchored" data-anchor-id="хэмжээсийн-томьёо">4.1 Хэмжээсийн томьёо</h2>
+<p><span class="math inline">\(F\)</span> талбар дээрх нэг вектор огторгуйгаас нөгөө рүү дүрслэх <em>шугаман хувиргалт</em> <span class="math inline">\(T:V\to W\)</span> нь нэмэх ба скаляраар үржүүлэх үйлдэлтэй зохицдог дүрслэл юм. Өөрөөр хэлбэл, <span class="math inline">\(V\)</span> дэх бүх <span class="math inline">\(v_1,v_2\)</span>, <span class="math inline">\(F\)</span> дэх бүх <span class="math inline">\(c\)</span>-ийн хувьд <span class="math display">\[T(v_1+v_2)=T(v_1)+T(v_2),\qquad T(cv_1)=cT(v_1).\tag{4.1.1}\]</span> Энэ нь бүлгийн гомоморфизмтой адил тул гомоморфизм гэж нэрлэхэд ч зохимжтой. Шугаман хувиргалт дурын шугаман хослолтой зохицно. <span class="math display">\[T\left(\sum_i v_ic_i\right)=\sum_i T(v_i)c_i.\tag{4.1.2}\]</span></p>
+<p><span class="math inline">\(F\)</span>-ийн элементүүдтэй <span class="math inline">\(m\times n\)</span> матриц <span class="math inline">\(A\)</span>-гаар зүүнээс үржүүлэх <span class="math display">\[F^n\xrightarrow{\ A\ } F^m,\qquad X\longmapsto AX\tag{4.1.3}\]</span> дүрслэл нь шугаман хувиргалт. Үнэхээр <span class="math inline">\(A(X_1+X_2)=AX_1+AX_2\)</span>, <span class="math inline">\(A(cX)=cAX\)</span>.</p>
+<p><span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх <span class="math inline">\(V\)</span> вектор огторгуйн дэд олонлог бол <span class="math inline">\(X\mapsto\mathbf BX\)</span> дүрмээр өгсөн <span class="math inline">\(F^n\to V\)</span> дүрслэл шугаман хувиргалт юм.</p>
+<p>Өөр нэг жишээ авъя. <span class="math inline">\(P_n\)</span> нь хамгийн ихдээ <span class="math inline">\(n\)</span> зэрэгтэй <span class="math display">\[a_nt^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0\tag{4.1.4}\]</span> бодит олон гишүүнт функцүүдийн вектор огторгуй байг. <span class="math inline">\(\dfrac d{dt}\)</span> уламжлал <span class="math inline">\(P_n\)</span>-ээс <span class="math inline">\(P_{n-1}\)</span> рүү шугаман хувиргалт тодорхойлно.</p>
+<p>Шугаман хувиргалтад түүний цөм ба дүр гэсэн хоёр чухал дэд огторгуй харгалзана. <span class="math display">\[
+\begin{aligned}
+\ker T&amp;=T\text{-ийн цөм}=\{v\in V\mid T(v)=0\},\\
+\operatorname{im}T&amp;=T\text{-ийн дүр}=\{w\in W\mid w=T(v)\text{ байх }v\in V\text{ олдоно}\}.
+\end{aligned}
+\tag{4.1.5}
+\]</span> Цөмийг олонтаа шугаман хувиргалтын <em>тэг огторгуй</em> гэнэ. Бүлгийн гомоморфизмтой зүйрлэн таамаглаж болохоор цөм нь <span class="math inline">\(V\)</span>-ийн, дүр нь <span class="math inline">\(W\)</span>-ийн дэд огторгуй юм.</p>
+<p>Энэ хэсгийн гол үр дүн дараах теорем юм.</p>
+<p><strong>Теорем 4.1.6. Хэмжээсийн томьёо.</strong> <span class="math inline">\(T:V\to W\)</span> нь шугаман хувиргалт байг. Тэгвэл <span class="math display">\[\dim(\ker T)+\dim(\operatorname{im}T)=\dim V.\]</span></p>
+<p>Шугаман хувиргалт <span class="math inline">\(T\)</span>-ийн <em>цөмийн хэмжээс</em> (<em>nullity</em>) ба <em>ранг</em> нь харгалзан түүний цөм ба дүрийн хэмжээсүүд юм. <span class="math inline">\(A\)</span> матрицын цөмийн хэмжээс, рангийг мөн адил тодорхойлно. Энэ нэр томьёогоор (4.1.6) нь <span class="math display">\[\text{цөмийн хэмжээс}+\text{ранг}=\dim V\tag{4.1.7}\]</span> болно.</p>
+<p><em>Теорем 4.1.6-ын баталгаа.</em> <span class="math inline">\(V\)</span>-г төгсгөлөг, тухайлбал <span class="math inline">\(n\)</span> хэмжээст гэж үзье. <span class="math inline">\(k\)</span> нь <span class="math inline">\(\ker T\)</span>-ийн хэмжээс, <span class="math inline">\((u_1,\ldots,u_k)\)</span> нь цөмийн суурь байг. Уг олонлогийг <span class="math inline">\(V\)</span>-ийн <span class="math display">\[(u_1,\ldots,u_k;v_1,\ldots,v_{n-k})\tag{4.1.8}\]</span> суурь болгон өргөтгөнө ((3.4.15)-ыг хар). <span class="math inline">\(i=1,\ldots,n-k\)</span> бүрд <span class="math inline">\(w_i=T(v_i)\)</span> гэе. <span class="math inline">\(\mathbf C=(w_1,\ldots,w_{n-k})\)</span> нь дүрийн суурь болохыг баталбал дүрийн хэмжээс <span class="math inline">\(n-k\)</span> гэж гарч теорем батлагдана.</p>
+<p><span class="math inline">\(\mathbf C\)</span> дүрийг үүсгэдэг бөгөөд үл хамаарах олонлог болохыг харуулах ёстой. <span class="math inline">\(w\)</span> нь дүрийн элемент байг. Тэгвэл ямар нэг <span class="math inline">\(v\in V\)</span>-ийн хувьд <span class="math inline">\(w=T(v)\)</span>. <span class="math inline">\(v\)</span>-г сууриар <span class="math display">\[v=a_1u_1+\cdots+a_ku_k+b_1v_1+\cdots+b_{n-k}v_{n-k}\]</span> гэж бичээд <span class="math inline">\(T(u_i)=0\)</span> гэдгийг анзаарч <span class="math inline">\(T\)</span>-г хэрэглэвэл <span class="math display">\[w=T(v)=b_1w_1+\cdots+b_{n-k}w_{n-k}.\]</span> Иймээс <span class="math inline">\(w\)</span> нь <span class="math inline">\(\mathbf C\)</span>-ийн үүсгэсэн огторгуйд орно.</p>
+<p>Дараа нь <span class="math inline">\(\mathbf C\)</span> үл хамаарахыг харуулъя. Дараах шугаман хамаарал байг. <span class="math display">\[c_1w_1+\cdots+c_{n-k}w_{n-k}=0.\tag{4.1.9}\]</span> (4.1.8)-ын <span class="math inline">\(v_i\)</span> векторуудаар <span class="math inline">\(v=c_1v_1+\cdots+c_{n-k}v_{n-k}\)</span> гэе. Тэгвэл <span class="math display">\[T(v)=c_1w_1+\cdots+c_{n-k}w_{n-k}=0.\]</span> Иймээс <span class="math inline">\(v\)</span> тэг огторгуйд орно. <span class="math inline">\(v\)</span>-г тэг огторгуйн <span class="math inline">\((u_1,\ldots,u_k)\)</span> сууриар, жишээ нь <span class="math inline">\(v=a_1u_1+\cdots+a_ku_k\)</span> гэж бичнэ. Тэгвэл <span class="math display">\[-a_1u_1-\cdots-a_ku_k+c_1v_1+\cdots+c_{n-k}v_{n-k}=-v+v=0.\]</span> Гэтэл (4.1.8) суурь үл хамаарна. Иймд <span class="math inline">\(-a_1=\cdots=-a_k=0\)</span>, <span class="math inline">\(c_1=\cdots=c_{n-k}=0\)</span>. (4.1.9) хамаарал тривиал байсан тул <span class="math inline">\(\mathbf C\)</span> үл хамаарна. <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(T\)</span> нь <span class="math inline">\(A\)</span> матрицаар зүүнээс үржүүлэх үйлдэл (4.1.3) бол <span class="math inline">\(T\)</span>-ийн цөм буюу <span class="math inline">\(A\)</span>-гийн тэг огторгуй нь нэгэн төрлийн <span class="math inline">\(AX=0\)</span> тэгшитгэлийн шийдийн олонлог юм. <span class="math inline">\(T\)</span>-ийн дүр нь <span class="math inline">\(A\)</span>-гийн багануудаар үүсгэсэн <em>баганын огторгуй</em>. Энэ нь мөн <span class="math inline">\(AX=B\)</span> шугаман тэгшитгэл шийдтэй байх <span class="math inline">\(F^m\)</span> дэх <span class="math inline">\(B\)</span> векторуудын олонлог юм (3.4.6).</p>
+<p>Нэгэн төрлийн биш <span class="math inline">\(AX=B\)</span> тэгшитгэлийн нэг тодорхой <span class="math inline">\(X_0\)</span> шийд дээр нэгэн төрлийн <span class="math inline">\(AX=0\)</span> тэгшитгэлийн шийдүүдийг нэмэхэд нэгэн төрлийн биш тэгшитгэлийн бүх шийд гардаг нь танил баримт. Үүнийг өөрөөр хэлбэл <span class="math inline">\(AX=B\)</span>-ийн шийдийн олонлог нь <span class="math inline">\(F^n\)</span> дэх <span class="math inline">\(N\)</span> тэг огторгуйн <span class="math inline">\(X_0+N\)</span> нэмэх хам анги юм.</p>
+<p>Тодорхойлогч нь тэг биш <span class="math inline">\(n\times n\)</span> матриц <span class="math inline">\(A\)</span> урвуутай бөгөөд бүх <span class="math inline">\(B\)</span>-ийн хувьд <span class="math inline">\(AX=B\)</span> систем цорын ганц шийдтэй. Энэ тохиолдолд тэг огторгуй <span class="math inline">\(\{0\}\)</span>, баганын огторгуй бүхэл <span class="math inline">\(F^n\)</span>. Харин тодорхойлогч тэг бол <span class="math inline">\(N\)</span> тэг огторгуй эерэг хэмжээст, дүр буюу баганын огторгуйн хэмжээс <span class="math inline">\(n\)</span>-ээс бага. <span class="math inline">\(AX=B\)</span> тэгшитгэл бүр шийдтэй байх албагүй. Шийдтэй нь нэгээс олон шийдтэй. Учир нь шийдийн олонлог <span class="math inline">\(N\)</span>-ийн хам анги юм.</p>
+</section>
+<section id="шугаман-хувиргалтын-матриц" class="level2">
+<h2 class="anchored" data-anchor-id="шугаман-хувиргалтын-матриц">4.2 Шугаман хувиргалтын матриц</h2>
+<p>Багана векторын нэг огторгуйгаас нөгөө рүү хийх шугаман хувиргалт бүр матрицаар зүүнээс үржүүлэх үйлдэл юм.</p>
+<p><strong>Лемм 4.2.1.</strong> <span class="math inline">\(T:F^n\to F^m\)</span> нь багана векторын огторгуйнуудын хоорондох шугаман хувиргалт байг. <span class="math inline">\(T(e_j)\)</span>-ийн координатын вектор <span class="math inline">\(A_j=(a_{1j},\ldots,a_{mj})^{\mathrm t}\)</span> байг. <span class="math inline">\(A\)</span> нь баганууд нь <span class="math inline">\(A_1,\ldots,A_n\)</span> байх <span class="math inline">\(m\times n\)</span> матриц байг. Тэгвэл <span class="math inline">\(T\)</span> нь <span class="math inline">\(F^n\)</span> дэх векторуудад <span class="math inline">\(A\)</span>-гаар үржүүлэх байдлаар үйлчилнэ.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(T(X)=T(\sum_j e_jx_j)=\sum_jT(e_j)x_j=\sum_jA_jx_j=AX\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Жишээ нь <span class="math inline">\(c=\cos\theta\)</span>, <span class="math inline">\(s=\sin\theta\)</span> гэе. Хавтгайг координатын эхийг тойруулан цагийн зүүний эсрэг <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлэх <span class="math inline">\(\rho:\mathbb R^2\to\mathbb R^2\)</span> нь шугаман хувиргалт. Түүний матриц нь <span class="math display">\[R=\begin{bmatrix}c&amp;-s\\s&amp;c\end{bmatrix}.\tag{4.2.2}\]</span> Энэ матрицаар үржүүлэхэд хавтгай эргэдгийг шалгая. <span class="math inline">\(X\)</span> векторыг <span class="math inline">\(r(\cos\alpha,\sin\alpha)^{\mathrm t}\)</span> хэлбэрээр бичье. Энд <span class="math inline">\(r\)</span> нь <span class="math inline">\(X\)</span>-ийн урт. <span class="math inline">\(c'=\cos\alpha\)</span>, <span class="math inline">\(s'=\sin\alpha\)</span> гэе. Косинус, синусын нэмэх томьёогоор <span class="math display">\[
+RX=r\begin{bmatrix}c&amp;-s\\s&amp;c\end{bmatrix}\begin{bmatrix}c'\\s'\end{bmatrix}
+=r\begin{bmatrix}cc'-ss'\\sc'+cs'\end{bmatrix}
+=r\begin{bmatrix}\cos(\theta+\alpha)\\\sin(\theta+\alpha)\end{bmatrix}.
+\]</span> Иймээс өгүүлсэн ёсоор <span class="math inline">\(RX\)</span> нь <span class="math inline">\(X\)</span>-ийг <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлж гарсан вектор юм.</p>
+<p>Хоёр огторгуйн суурийг сонгосны дараа дурын <span class="math inline">\(T:V\to W\)</span> шугаман хувиргалтад Лемм 4.2.1-ийнхтэй адил тооцоо хийж болно. <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> нь <span class="math inline">\(V\)</span>-ийн суурь бол <span class="math display">\[T(\mathbf B)=(T(v_1),\ldots,T(v_n))\tag{4.2.3}\]</span> гипервекторыг товч тэмдэглэнэ. Хэрэв <span class="math inline">\(v=\mathbf BX=v_1x_1+\cdots+v_nx_n\)</span> бол <span class="math display">\[T(v)=T(v_1)x_1+\cdots+T(v_n)x_n=T(\mathbf B)X.\tag{4.2.4}\]</span></p>
+<p><strong>Өгүүлэмж 4.2.5.</strong> <span class="math inline">\(T:V\to W\)</span> нь шугаман хувиргалт, <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span>, <span class="math inline">\(\mathbf C=(w_1,\ldots,w_m)\)</span> нь харгалзан <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн сууриуд байг. <span class="math inline">\(X\)</span> нь дурын <span class="math inline">\(v\)</span> векторын <span class="math inline">\(\mathbf B\)</span> суурьтай харьцуулсан координатын вектор, <span class="math inline">\(Y\)</span> нь түүний <span class="math inline">\(T(v)\)</span> дүрийн координатын вектор байг. Иймд <span class="math inline">\(v=\mathbf BX\)</span>, <span class="math inline">\(T(v)=\mathbf CY\)</span>. Дараах хоёр шинжийг хангадаг <span class="math inline">\(m\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц оршино. <span class="math display">\[T(\mathbf B)=\mathbf CA,\qquad AX=Y.\tag{4.2.6}\]</span> Энэ <span class="math inline">\(A\)</span> матриц нь хоёр суурьтай харьцуулсан <em><span class="math inline">\(T\)</span> хувиргалтын матриц</em> юм. (4.2.6)-ын аль ч шинж матрицыг тодорхойлно.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(T(v_j)\)</span>-г <span class="math inline">\(\mathbf C\)</span> суурийн шугаман хослол, <span class="math display">\[T(v_j)=w_1a_{1j}+\cdots+w_ma_{mj}\tag{4.2.7}\]</span> гэж бичээд <span class="math inline">\(a_{ij}\)</span> коэффициентүүдийг <span class="math inline">\(A_j=(a_{1j},\ldots,a_{mj})^{\mathrm t}\)</span> багана векторт нэгтгэе. Тэгвэл <span class="math inline">\(T(v_j)=\mathbf CA_j\)</span>. <span class="math inline">\(A\)</span> нь баганууд нь <span class="math inline">\(A_1,\ldots,A_n\)</span> байх матриц бол өгүүлсэн ёсоор <span class="math display">\[T(\mathbf B)=(T(v_1),\ldots,T(v_n))=(w_1,\ldots,w_m)[A]=\mathbf CA.\tag{4.2.8}\]</span> Дараа нь <span class="math inline">\(v=\mathbf BX\)</span> бол <span class="math inline">\(T(v)=T(\mathbf B)X=\mathbf CAX\)</span>. Иймээс <span class="math inline">\(T(v)\)</span>-ийн <span class="math inline">\(Y\)</span> гэж нэрлэсэн координатын вектор <span class="math inline">\(AX\)</span>-тай тэнцүү. <span class="math inline">\(\square\)</span></p>
+<p>Хоёр сууриар тодорхойлогдох <span class="math inline">\(F^n\to V\)</span> ба <span class="math inline">\(F^m\to W\)</span> изоморфизмууд (3.5.3) нь <span class="math inline">\(T\)</span> ба <span class="math inline">\(A\)</span>-гийн холбоог тайлбарлана. Эдгээр изоморфизмоор <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-г <span class="math inline">\(F^n\)</span>, <span class="math inline">\(F^m\)</span>-тэй адилтгавал доорх диаграмд үзүүлснээр <span class="math inline">\(T\)</span> нь <span class="math inline">\(A\)</span>-гаар үржүүлэх үйлдэлд харгалзана. <span class="math display">\[
+\begin{array}{ccc@{\qquad}ccc}
+F^n&amp;\xrightarrow{\ A\ }&amp;F^m&amp;X&amp;\longmapsto&amp;AX\\
+\mathbf B\downarrow&amp;&amp;\downarrow\mathbf C&amp;\downarrow&amp;&amp;\downarrow\\
+V&amp;\xrightarrow{\ T\ }&amp;W&amp;\mathbf BX&amp;\longmapsto&amp;T(\mathbf B)X=\mathbf CAX
+\end{array}
+\tag{4.2.9}
+\]</span> <span class="math inline">\(F^n\)</span>-ээс <span class="math inline">\(W\)</span> рүү хоёр замаар явахад ижил хариу гарна. Ийм шинжтэй диаграмыг <em>коммутатив</em> гэнэ. Энэ номын бүх диаграм коммутатив.</p>
+<p>Иймд төгсгөлөг хэмжээст <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span> вектор огторгуйн хоорондох дурын шугаман хувиргалт хоёр огторгуйн суурийг сонгосны дараа матрицаар үржүүлэх үйлдэлд харгалзана. Энэ нь сайхан үр дүн боловч суурийг солиход бүр илүүг хийж болно.</p>
+<p><strong>Теорем 4.2.10.</strong></p>
+<ul>
+<li><strong>(a) Вектор огторгуйн хэлбэр.</strong> <span class="math inline">\(T:V\to W\)</span> нь төгсгөлөг хэмжээст вектор огторгуйнуудын хоорондох шугаман хувиргалт байг. <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн харгалзан <span class="math inline">\(\mathbf B\)</span>, <span class="math inline">\(\mathbf C\)</span> сууриудыг сонгоход <span class="math inline">\(T\)</span>-ийн эдгээр суурьтай харьцуулсан матриц <span class="math display">\[A'=\left[\begin{array}{c|c}I_r&amp;0\\\hline 0&amp;0\end{array}\right]\tag{4.2.11}\]</span> хэлбэртэй байна. Энд <span class="math inline">\(I_r\)</span> нь <span class="math inline">\(r\times r\)</span> нэгж матриц, <span class="math inline">\(r\)</span> нь <span class="math inline">\(T\)</span>-ийн ранг.</li>
+<li><strong>(b) Матрицын хэлбэр.</strong> <span class="math inline">\(m\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц өгөгдвөл <span class="math inline">\(A'=Q^{-1}AP\)</span> нь дээрх хэлбэртэй байх урвуутай <span class="math inline">\(Q\)</span>, <span class="math inline">\(P\)</span> матрицууд оршино.</li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> <span class="math inline">\((u_1,\ldots,u_k)\)</span> нь <span class="math inline">\(T\)</span>-ийн цөмийн суурь байг. Нэмэлт векторуудыг эхэнд нь жагсааж, энэ олонлогийг <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B\)</span> суурь болгон өргөтгөнө. Тухайлбал <span class="math inline">\((v_1,\ldots,v_r;u_1,\ldots,u_k)\)</span> гэж авъя. Энд <span class="math inline">\(r+k=n\)</span>. <span class="math inline">\(w_i=T(v_i)\)</span> гэе. Тэгвэл (4.1.6)-ын баталгааны адилаар <span class="math inline">\((w_1,\ldots,w_r)\)</span> нь <span class="math inline">\(T\)</span>-ийн дүрийн суурь болохыг харна. Нэмэлт векторуудыг сүүлд жагсааж үүнийг <span class="math inline">\(W\)</span>-ийн <span class="math inline">\(\mathbf C\)</span> суурь болгон өргөтгөнө. Тухайлбал <span class="math inline">\((w_1,\ldots,w_r;z_1,\ldots,z_s)\)</span>. Эдгээр суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц (4.2.11) хэлбэртэй.</p>
+<p><strong>(b)</strong> хэсгийг мөрийн болон баганын үйлдлээр баталж болно. Баталгаа нь 2.4-р дасгал юм. <span class="math inline">\(\square\)</span></p>
+<p>Энэ теорем нь цааш гарах хэд хэдэн үр дүнгийн загвар болно. Дурын шугаман хувиргалтын бүтцийг маш энгийн (4.2.11) матрицаар дүрсэлсэн тул суурийг (буюу координатыг) урьдчилан тогтоолгүй вектор огторгуйд ажиллахын давуу талыг харуулж байна. Гэхдээ <strong>(a)</strong>, <strong>(b)</strong>-г яагаад нэг теоремын хоёр хувилбар гэж үзэж байгаа вэ? Үүнд хариулахын тулд өөр суурь сонгоход шугаман хувиргалтын матриц хэрхэн өөрчлөгдөхийг шинжлэх хэрэгтэй.</p>
+<p><span class="math inline">\(A\)</span> нь (4.2.6)-гийн адил <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн <span class="math inline">\(\mathbf B\)</span>, <span class="math inline">\(\mathbf C\)</span> сууриудтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц, <span class="math inline">\(\mathbf B'=(v_1',\ldots,v_n')\)</span>, <span class="math inline">\(\mathbf C'=(w_1',\ldots,w_m')\)</span> нь <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн шинэ сууриуд байг. Шинэ <span class="math inline">\(\mathbf B'\)</span> суурийг хуучин <span class="math inline">\(\mathbf B\)</span>-тэй (3.5.11)-ийн адил урвуутай <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(P\)</span> матрицаар холбож болно. Үүнтэй адил <span class="math inline">\(\mathbf C'\)</span> нь <span class="math inline">\(\mathbf C\)</span>-тэй урвуутай <span class="math inline">\(m\times m\)</span> хэмжээтэй <span class="math inline">\(Q\)</span> матрицаар холбогдоно. Эдгээр матриц дараах шинжийг хангана. <span class="math display">\[\mathbf B'=\mathbf BP,\qquad PX'=X,\qquad \mathbf C'=\mathbf CQ,\qquad QY'=Y.\tag{4.2.12}\]</span></p>
+<p><strong>Өгүүлэмж 4.2.13.</strong> <span class="math inline">\(A\)</span> нь өгөгдсөн <span class="math inline">\(\mathbf B\)</span>, <span class="math inline">\(\mathbf C\)</span> сууриудтай харьцуулсан <span class="math inline">\(T\)</span> шугаман хувиргалтын матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> Шинэ <span class="math inline">\(\mathbf B'\)</span>, <span class="math inline">\(\mathbf C'\)</span> сууриуд нь дээрхийн адил <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> матрицаар өгөгдсөн сууриудтай холбогдоно гэж үзье. Шинэ сууриудтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц <span class="math inline">\(A'=Q^{-1}AP\)</span>.</li>
+<li><strong>(b)</strong> Өөр сууриудтай харьцуулан <span class="math inline">\(T\)</span>-г төлөөлөх <span class="math inline">\(A'\)</span> матрицууд нь <span class="math inline">\(A'=Q^{-1}AP\)</span> хэлбэрийн матрицууд юм. Энд <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> нь тохирох хэмжээтэй дурын урвуутай матриц байж болно.</li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> <span class="math inline">\(Y=AX\)</span> тэгшитгэлд (4.2.6) <span class="math inline">\(X=PX'\)</span>, <span class="math inline">\(Y=QY'\)</span>-ийг орлуулбал <span class="math inline">\(QY'=APX'\)</span> гарна. Иймээс <span class="math inline">\(Y'=(Q^{-1}AP)X'\)</span>. <span class="math inline">\(A'\)</span> нь <span class="math inline">\(A'X'=Y'\)</span> байх матриц тул эндээс <span class="math inline">\(A'=Q^{-1}AP\)</span> гэж гарна. <strong>(b)</strong> нь суурь солих матрицууд дурын урвуутай матриц байж болдгоос гарна (3.5.9). <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлэмжээс теоремын хоёр хэсэг нэг утгатай нь харагдана. <strong>(b)</strong>-ээс <strong>(a)</strong>-г гаргахын тулд <span class="math inline">\(T\)</span> шугаман хувиргалт өгөгдсөн гэж үзээд <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн дурын сууриудаас эхэлж <span class="math inline">\(A\)</span> матриц гаргана. <strong>(b)</strong> хэсэгт <span class="math inline">\(A'=Q^{-1}AP\)</span> нь (4.2.11) хэлбэртэй байх урвуутай <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> матрицууд бий гэж өгүүлнэ. Эдгээр матрицаар <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span>-ийн сууриудыг солиход <span class="math inline">\(A\)</span> матриц <span class="math inline">\(A'\)</span> болж өөрчлөгдөнө.</p>
+<p><strong>(a)</strong>-гаас <strong>(b)</strong>-г гаргахдаа дурын <span class="math inline">\(A\)</span> матрицыг багана векторыг «<span class="math inline">\(A\)</span>-гаар зүүнээс үржүүлэх» <span class="math inline">\(T\)</span> шугаман хувиргалтын матриц гэж үзнэ. Тэгвэл <span class="math inline">\(A\)</span> нь <span class="math inline">\(F^n\)</span>, <span class="math inline">\(F^m\)</span>-ийн стандарт сууриудтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц. <strong>(a)</strong>-гаар <span class="math inline">\(Q^{-1}AP\)</span> нь (4.2.11) хэлбэртэй болох <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> оршино.</p>
+<p>Матрицаар зүүнээс үржүүлэх нь шугаман хувиргалт учраас энд матриц үржүүлэх тухай нэг онцгой зүйлийг бас мэдэж авна. Дурын <span class="math inline">\(A\)</span> матрицаар зүүнээс үржүүлэх нь өөр координатаар илэрхийлсэн (4.2.11) хэлбэрийн матрицаар зүүнээс үржүүлэхтэй ижил үйлдэл юм.</p>
+<p>Цаашид үр дүнг вектор огторгуйн хэлбэр ба матрицын хэлбэр гэсэн эквивалент хоёр хэлбэрээр олонтаа өгнө. Хоёр хэлбэрийн эквивалент болохыг бүрд нь батлаад байхгүй. Аль бичихэд хялбар баталгааг нь өгнө.</p>
+<p>Теорем 4.2.10-ыг ашиглан матрицын үржүүлэх үйлдлийн өөр нэг сонирхолтой шинжийг гаргаж болно. <span class="math inline">\(N\)</span>, <span class="math inline">\(U\)</span> нь <span class="math inline">\(A:F^n\to F^m\)</span> хувиргалтын тэг огторгуй ба баганын огторгуйг тэмдэглэг. Иймээс <span class="math inline">\(N\)</span> нь <span class="math inline">\(F^n\)</span>-ийн, <span class="math inline">\(U\)</span> нь <span class="math inline">\(F^m\)</span>-ийн дэд огторгуй. <span class="math inline">\(k\)</span>, <span class="math inline">\(r\)</span> нь <span class="math inline">\(N\)</span>, <span class="math inline">\(U\)</span>-ийн хэмжээсүүд байг. Тэгвэл <span class="math inline">\(k\)</span> нь <span class="math inline">\(A\)</span>-гийн цөмийн хэмжээс, <span class="math inline">\(r\)</span> нь ранг юм.</p>
+<p>Хөрвүүлсэн <span class="math inline">\(A^{\mathrm t}\)</span> матрицаар зүүнээс үржүүлэхэд эсрэг чиглэлтэй <span class="math inline">\(A^{\mathrm t}:F^m\to F^n\)</span> хувиргалт тодорхойлогдоно. Ингэснээр <span class="math inline">\(A^{\mathrm t}\)</span>-ийн <span class="math inline">\(N_1\)</span> тэг огторгуй болон <span class="math inline">\(U_1\)</span> баганын огторгуй гэсэн өөр хоёр дэд огторгуй гарна. Энд <span class="math inline">\(U_1\)</span> нь <span class="math inline">\(F^n\)</span>-ийн, <span class="math inline">\(N_1\)</span> нь <span class="math inline">\(F^m\)</span>-ийн дэд огторгуй. <span class="math inline">\(k_1\)</span>, <span class="math inline">\(r_1\)</span> нь харгалзан <span class="math inline">\(N_1\)</span>, <span class="math inline">\(U_1\)</span>-ийн хэмжээсүүд байг. Теорем 4.1.6-аар <span class="math inline">\(k+r=n\)</span>, мөн <span class="math inline">\(k_1+r_1=m\)</span>. Дараах теорем эдгээр бүхэл тооны хоорондох өөр нэг хамаарлыг өгнө.</p>
+<p><strong>Теорем 4.2.14.</strong> Дээрх тэмдэглэгээгээр <span class="math inline">\(r_1=r\)</span>. Матрицын ранг түүний хөрвүүлсэн матрицын рангтай тэнцүү.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(A'=Q^{-1}AP\)</span> нь (4.2.11) хэлбэртэй байх урвуутай <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> матрицуудыг авъя. <span class="math inline">\(A'\)</span> матрицын хувьд батлах өгүүлбэр илэрхий болохыг эхлээд тэмдэглэе. Дараах диаграмуудыг авч үзнэ. <span class="math display">\[
+\begin{array}{ccc@{\qquad}ccc}
+F^n&amp;\xrightarrow{\ A\ }&amp;F^m&amp;F^n&amp;\xleftarrow{\ A^{\mathrm t}\ }&amp;F^m\\
+P\uparrow&amp;&amp;\uparrow Q&amp;P^{\mathrm t}\downarrow&amp;&amp;\downarrow Q^{\mathrm t}\\
+F^n&amp;\xrightarrow{\ A'\ }&amp;F^m&amp;F^n&amp;\xleftarrow{\ (A')^{\mathrm t}\ }&amp;F^m
+\end{array}
+\tag{4.2.15}
+\]</span> Босоо сумнууд биекц дүрслэлүүд. Иймээс зүүн диаграмд <span class="math inline">\(Q\)</span> нь <span class="math inline">\(A'\)</span>-ийн баганын огторгуйг (<span class="math inline">\(A'\)</span>-ээр үржүүлэх дүрийг) <span class="math inline">\(A\)</span>-гийн баганын огторгуйд биекцээр дүрсэлнэ. Хоёр баганын огторгуйн хэмжээс буюу <span class="math inline">\(A\)</span>, <span class="math inline">\(A'\)</span>-ийн рангууд тэнцүү. Үүнтэй адил <span class="math inline">\((A')^{\mathrm t}\)</span>, <span class="math inline">\(A^{\mathrm t}\)</span>-ийн рангууд тэнцүү. Тэгэхээр теоремыг батлахдаа <span class="math inline">\(A\)</span> матрицыг <span class="math inline">\(A'\)</span>-ээр сольж болно. Ингэснээр баталгаа (4.2.11) матрицын энгийн тохиолдолд шилжинэ. <span class="math inline">\(\square\)</span></p>
+<p>Хөрвүүлсэн <span class="math inline">\(A^{\mathrm t}\)</span> матрицын <span class="math inline">\(r_1\)</span> рангийг өөрөөр тайлбарлаж болно. Тодорхойлолтоор энэ нь <span class="math inline">\(A^{\mathrm t}\)</span>-ийн багануудаар үүсгэсэн огторгуйн хэмжээс. Үүнийг <span class="math inline">\(A\)</span>-гийн мөрүүдээр үүсгэсэн <em>мөр векторын</em> огторгуйн хэмжээс гэж адилхан үзэж болно. Ийм учраас хүмүүс <span class="math inline">\(r_1\)</span>-ийг олонтаа <span class="math inline">\(A\)</span>-гийн <em>мөрийн ранг</em>, <span class="math inline">\(r\)</span>-ийг <em>баганын ранг</em> гэнэ.</p>
+<p>Мөрийн ранг нь матрицын шугаман үл хамаарах мөрийн хамгийн их тоо, баганын ранг нь шугаман үл хамаарах баганын хамгийн их тоо юм. Теорем 4.2.14-ийг ингэж томьёолж болно.</p>
+<p><strong>Мөрдлөгөө 4.2.16.</strong> <span class="math inline">\(m\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын мөрийн ранг ба баганын ранг тэнцүү. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="шугаман-операторууд" class="level2">
+<h2 class="anchored" data-anchor-id="шугаман-операторууд">4.3 Шугаман операторууд</h2>
+<p>Энэ хэсэгт вектор огторгуйг өөрт нь дүрслэх <span class="math inline">\(T:V\to V\)</span> шугаман хувиргалтуудыг судална. Тэдгээрийг <em>шугаман оператор</em> гэнэ. <span class="math inline">\(F\)</span> талбарын элементүүдтэй (квадрат) <span class="math inline">\(n\times n\)</span> матрицаар зүүнээс үржүүлэх үйлдэл багана векторуудын <span class="math inline">\(F^n\)</span> огторгуй дээр шугаман оператор тодорхойлно.</p>
+<p>Жишээлбэл, <span class="math inline">\(c=\cos\theta\)</span>, <span class="math inline">\(s=\sin\theta\)</span> гэе. (4.2.2)-ын <span class="math display">\[\begin{bmatrix}c&amp;-s\\s&amp;c\end{bmatrix}\]</span> эргүүлэлтийн матриц нь <span class="math inline">\(\mathbb R^2\)</span> хавтгай дээрх шугаман оператор юм.</p>
+<p><span class="math inline">\(\dim(\ker T)+\dim(\operatorname{im}T)=\dim V\)</span> хэмжээсийн томьёо шугаман операторын хувьд хүчинтэй. Гэхдээ энд тодорхойлогдох муж ба очих огторгуй ижил учраас томьёотой хослуулж хэрэглэх нэмэлт мэдээлэл бий. <span class="math inline">\(T\)</span>-ийн цөм, дүр хоёул <span class="math inline">\(V\)</span>-ийн дэд огторгуй.</p>
+<p><strong>Өгүүлэмж 4.3.1.</strong> <span class="math inline">\(K\)</span>, <span class="math inline">\(W\)</span> нь төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуй дээрх <span class="math inline">\(T\)</span> шугаман операторын цөм ба дүрийг харгалзан тэмдэглэг.</p>
+<ul>
+<li><strong>(a)</strong> Дараах нөхцөлүүд эквивалент.
+<ul>
+<li><span class="math inline">\(T\)</span> биекц.</li>
+<li><span class="math inline">\(K=\{0\}\)</span>.</li>
+<li><span class="math inline">\(W=V\)</span>.</li>
+</ul></li>
+<li><strong>(b)</strong> Дараах нөхцөлүүд эквивалент.
+<ul>
+<li><span class="math inline">\(V\)</span> нь <span class="math inline">\(K\oplus W\)</span> шууд нийлбэр.</li>
+<li><span class="math inline">\(K\cap W=\{0\}\)</span>.</li>
+<li><span class="math inline">\(K+W=V\)</span>.</li>
+</ul></li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> <span class="math inline">\(T\)</span> биекц байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(K\)</span> цөм тэг <em>бөгөөд</em> <span class="math inline">\(W\)</span> дүр бүхэл <span class="math inline">\(V\)</span> огторгуй байх явдал. Цөм тэг бол хэмжээсийн томьёогоор <span class="math inline">\(\dim W=\dim V\)</span>, иймээс <span class="math inline">\(W=V\)</span>. Үүнтэй адил <span class="math inline">\(W=V\)</span> бол хэмжээсийн томьёогоор <span class="math inline">\(\dim K=0\)</span>, иймээс <span class="math inline">\(K=\{0\}\)</span>. Аль ч тохиолдолд <span class="math inline">\(T\)</span> биекц.</p>
+<p><strong>(b)</strong> <span class="math inline">\(K\cap W=\{0\}\)</span> ба <span class="math inline">\(K+W=V\)</span> хоёр нөхцөл хоёулаа биелэхэд, зөвхөн тэр үед <span class="math inline">\(V\)</span> нь <span class="math inline">\(K\oplus W\)</span> шууд нийлбэр. <span class="math inline">\(K\cap W=\{0\}\)</span> бол <span class="math inline">\(K\)</span>, <span class="math inline">\(W\)</span> үл хамаарна. Иймд <span class="math inline">\(U=K+W\)</span> нийлбэр нь <span class="math inline">\(K\oplus W\)</span> шууд нийлбэр бөгөөд <span class="math inline">\(\dim U=\dim K+\dim W\)</span> (3.6.6)<strong>(a)</strong>. Хэмжээсийн томьёогоор <span class="math inline">\(\dim U=\dim V\)</span>, тэгэхээр <span class="math inline">\(U=V\)</span>. Иймээс <span class="math inline">\(K\oplus W=V\)</span>. <span class="math inline">\(K+W=V\)</span> бол хэмжээсийн томьёо болон Өгүүлэмж 3.6.6<strong>(a)</strong>-аар <span class="math inline">\(K\)</span>, <span class="math inline">\(W\)</span> үл хамаарах бөгөөд <span class="math inline">\(V\)</span> мөн шууд нийлбэр байна. <span class="math inline">\(\square\)</span></p>
+<ul>
+<li>(4.3.1)<strong>(a)</strong>-ын нөхцөлийг хангадаг шугаман операторыг <em>урвуутай оператор</em> гэнэ. Түүний урвуу функц мөн шугаман оператор. Урвуутай биш операторыг <em>сингуляр оператор</em> гэнэ.</li>
+</ul>
+<p><span class="math inline">\(V\)</span> төгсгөлгүй хэмжээст үед Өгүүлэмж 4.3.1<strong>(a)</strong>-ын нөхцөлүүд эквивалент биш. Жишээ нь <span class="math inline">\(V=\mathbb R^\infty\)</span> нь төгсгөлгүй <span class="math inline">\((a_1,a_2,\ldots)\)</span> мөр векторуудын огторгуй байг (3.7-р хэсгийг хар). Дараах байдлаар тодорхойлсон <em>баруун тийш шилжүүлэх оператор</em> <span class="math inline">\(S^+\)</span>-ийн цөм <span class="math display">\[S^+(a_1,a_2,\ldots)=(0,a_1,a_2,\ldots)\tag{4.3.2}\]</span> нь тэг огторгуй, дүр нь <span class="math inline">\(V\)</span>-ийн жинхэнэ дэд огторгуй. Харин <span class="math display">\[S^-(a_1,a_2,a_3,\ldots)=(a_2,a_3,\ldots)\]</span> гэж тодорхойлсон <em>зүүн тийш шилжүүлэх оператор</em> <span class="math inline">\(S^-\)</span>-ийн цөм <span class="math inline">\(V\)</span>-ийн жинхэнэ дэд огторгуй, дүр нь бүхэл огторгуй.</p>
+<p>Шугаман оператортой ажиллахдаа өмнөх хэсгийн сууриудын тухай хэлэлцүүлэгт бага зэрэг өөрчлөлт оруулна. <span class="math inline">\(V\)</span>-ийн ганц <span class="math inline">\(\mathbf B\)</span> суурийг сонгон (4.2.6)-д <span class="math inline">\(\mathbf B\)</span>, <span class="math inline">\(\mathbf C\)</span> хоёр суурийн оронд хоёуланд нь хэрэглэнэ. Өөрөөр хэлбэл, <span class="math inline">\(\mathbf B\)</span> суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(A\)</span> матрицыг тодорхойлохдоо <span class="math display">\[T(\mathbf B)=\mathbf BA,\qquad AX=Y\text{ (өмнөхийн адил)}\tag{4.3.3}\]</span> гэж бичнэ. Дурын шугаман хувиргалтын (4.2.7) тохиолдлын адил <span class="math inline">\(A\)</span>-гийн баганууд нь суурийн векторуудын <span class="math inline">\(T(v_j)\)</span> дүрийн координатын векторууд юм. <span class="math display">\[T(v_j)=v_1a_{1j}+\cdots+v_na_{nj}.\tag{4.3.4}\]</span> Шугаман оператор урвуутай байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь дурын суурьтай харьцуулсан түүний матриц урвуутай байх явдал.</p>
+<p><span class="math inline">\(F^n\)</span> огторгуй дээрх шугаман операторын матрицын тухай ярихдаа өөр суурь заагаагүй бол <span class="math inline">\(\mathbf E\)</span> стандарт суурийг хэрэглэсэн гэж үзнэ. Тэгвэл оператор нь уг матрицаар үржүүлэх үйлдэл байна.</p>
+<p>Суурь солихын нөлөөг судлахад нэг шинэ шинж илэрнэ. <span class="math inline">\(\mathbf B\)</span>-г шинэ <span class="math inline">\(\mathbf B'\)</span> сууриар сольё.</p>
+<p><strong>Өгүүлэмж 4.3.5.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\mathbf B\)</span> суурьтай харьцуулсан <span class="math inline">\(T\)</span> шугаман операторын матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> Шинэ <span class="math inline">\(\mathbf B'\)</span> суурийг <span class="math inline">\(\mathbf B'=\mathbf BP\)</span> гэж өгсөн байг. Энэ суурьтай харьцуулан <span class="math inline">\(T\)</span>-г төлөөлөх матриц <span class="math inline">\(A'=P^{-1}AP\)</span>.</li>
+<li><strong>(b)</strong> Янз бүрийн суурьтай харьцуулан <span class="math inline">\(T\)</span> операторыг төлөөлөх <span class="math inline">\(A'\)</span> матрицууд нь <span class="math inline">\(A'=P^{-1}AP\)</span> хэлбэрийн матрицууд юм. Энд <span class="math inline">\(P\)</span> нь дурын урвуутай матриц байж болно. <span class="math inline">\(\square\)</span></li>
+</ul>
+<p>Өөрөөр хэлбэл, матриц коньюгацаар өөрчлөгдөнө. Үүнийг ойлгоход будлиантай байж болно. Иймээс (4.2.13)-аас гардаг ч дахин гаргаж үзье. <span class="math inline">\(\mathbf B'=\mathbf BP\)</span>, <span class="math inline">\(T(\mathbf B)=\mathbf BA\)</span> учраас <span class="math display">\[T(\mathbf B')=T(\mathbf B)P=\mathbf BAP.\]</span> Энд хараахан дуусаагүй. Гаргасан томьёо <span class="math inline">\(T(\mathbf B')\)</span>-ийг хуучин <span class="math inline">\(\mathbf B\)</span> сууриар илэрхийлж байна. Шинэ матрицыг олохын тулд <span class="math inline">\(T(\mathbf B')\)</span>-ийг шинэ <span class="math inline">\(\mathbf B'\)</span> сууриар бичих ёстой. Иймээс тэгшитгэлд <span class="math inline">\(\mathbf B=\mathbf B'P^{-1}\)</span>-ийг орлуулна. Ингэхэд <span class="math inline">\(T(\mathbf B')=\mathbf B'P^{-1}AP\)</span> гарна. <span class="math inline">\(\square\)</span></p>
+<p>Ерөнхийдөө ямар нэг урвуутай <span class="math inline">\(P\)</span> матрицын хувьд <span class="math inline">\(A'=P^{-1}AP\)</span> бол квадрат <span class="math inline">\(A\)</span> матрицыг <span class="math inline">\(A'\)</span> матрицтай <em>төсөөтэй</em> гэнэ. Ийм <span class="math inline">\(A'\)</span>-ийг <span class="math inline">\(A\)</span>-г <span class="math inline">\(P^{-1}\)</span>-ээр коньюгацалж гаргана. <span class="math inline">\(P\)</span> нь дурын урвуутай матриц байж болох тул <span class="math inline">\(P^{-1}\)</span> ч дурын байж болно. «Төсөөтэй»-н оронд «коньюгат» нэр томьёог хэрэглэсэн ч зөв.</p>
+<p>Одоо <span class="math inline">\(A\)</span> матриц өгөгдвөл түүнтэй төсөөтэй, онцгой энгийн <span class="math inline">\(A'\)</span> матриц хайх нь зүй ёсны хэрэг. Теорем 4.2.10-тай төстэй үр дүн гаргахыг хүснэ. Гэхдээ энд ганц суурь, иймд ажиллах ганц <span class="math inline">\(P\)</span> матрицтай учраас зөвшөөрөгдөх өөрчлөлт илүү хязгаартай. Шугаман хувиргалтын тодорхойлогдох муж ба очих огторгуй ижил байх нь эхэндээ хялбарчлал мэт боловч үнэндээ ажлыг хүндрүүлдэг.</p>
+<p>Хайж буй суурь солих матрицыг элементар матрицуудын <span class="math inline">\(P=E_1\cdots E_r\)</span> үржвэр болгон бичвэл бодлогыг арай тодорхой харж болно. Тэгвэл <span class="math display">\[P^{-1}AP=E_r^{-1}\cdots E_1^{-1}AE_1\cdots E_r.\]</span> Элементар үйлдлийн хэлээр <span class="math inline">\(A\)</span>-г <span class="math inline">\(A\mapsto E^{-1}AE\)</span> алхмуудаар өөрчлөхийг зөвшөөрнө. Өөрөөр хэлбэл, <span class="math inline">\(A\)</span> дээр дурын <span class="math inline">\(E\)</span> баганын үйлдэл хийж болох ч урвуу <span class="math inline">\(E^{-1}\)</span> матрицад харгалзах мөрийн үйлдлийг давхар хийх ёстой. Харамсалтай нь эдгээр мөр, баганын үйлдэл бие биедээ нөлөөлж, шинжлэхэд будлиантай болдог.</p>
+</section>
+<section id="хувийн-векторууд" class="level2">
+<h2 class="anchored" data-anchor-id="хувийн-векторууд">4.4 Хувийн векторууд</h2>
+<p><span class="math inline">\(T:V\to V\)</span> шугаман операторыг шинжлэх гол хэрэгслүүд нь инвариант дэд огторгуй болон хувийн векторууд юм.</p>
+<ul>
+<li>Хэрэв оператор <span class="math inline">\(W\)</span> дэд огторгуйг өөрт нь дүрсэлдэг бол <span class="math inline">\(W\)</span>-г <em>инвариант</em>, илүү нарийн хэлбэл <em><span class="math inline">\(T\)</span>-инвариант</em> гэнэ. <span class="math display">\[TW\subseteq W.\tag{4.4.1}\]</span></li>
+</ul>
+<p>Өөрөөр хэлбэл, <span class="math inline">\(w\)</span> нь <span class="math inline">\(W\)</span>-д байх бүрд <span class="math inline">\(T(w)\)</span> бас <span class="math inline">\(W\)</span>-д ордог бол <span class="math inline">\(W\)</span> инвариант. Энэ тохиолдолд <span class="math inline">\(T\)</span> нь <span class="math inline">\(W\)</span> дээр шугаман оператор тодорхойлох бөгөөд үүнийг <span class="math inline">\(W\)</span> дээрх <em>хязгаарлалт</em> гэнэ. Энэ хязгаарлалтыг олонтаа <span class="math inline">\(T|_W\)</span> гэж тэмдэглэнэ.</p>
+<p><span class="math inline">\(W\)</span> нь <span class="math inline">\(T\)</span>-инвариант дэд огторгуй бол <span class="math inline">\(W\)</span>-ийн <span class="math inline">\((w_1,\ldots,w_k)\)</span> суурь дээр вектор нэмж <span class="math inline">\(V\)</span>-ийн <span class="math display">\[\mathbf B=(w_1,\ldots,w_k;v_1,\ldots,v_{n-k})\tag{4.4.2}\]</span> суурийг байгуулж болно. Тэгвэл <span class="math inline">\(W\)</span> инвариант гэдэг баримт <span class="math inline">\(T\)</span>-ийн матрицад тусна. <span class="math inline">\(M\)</span> гэж нэрлэх энэ матрицын баганууд нь дүр векторуудын координатын векторууд юм ((4.3.3)-ыг хар). Гэхдээ <span class="math inline">\(T(w_j)\)</span> нь <span class="math inline">\(W\)</span> дэд огторгуйд ордог тул <span class="math inline">\((w_1,\ldots,w_k)\)</span> суурийн шугаман хослол. Иймд <span class="math inline">\(T(w_j)\)</span>-г <span class="math inline">\(\mathbf B\)</span> сууриар бичихэд <span class="math inline">\(v_1,\ldots,v_{n-k}\)</span> векторуудын коэффициент тэг байна. Үүнээс <span class="math inline">\(M\)</span> нь <span class="math display">\[M=\begin{bmatrix}A&amp;B\\0&amp;D\end{bmatrix}\tag{4.4.3}\]</span> блок хэлбэртэй болох нь гарна. Энд <span class="math inline">\(A\)</span> нь <span class="math inline">\(k\times k\)</span> матриц буюу <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(W\)</span> дээрх хязгаарлалтын матриц юм.</p>
+<p><span class="math inline">\(V\)</span> нь <span class="math inline">\(T\)</span>-инвариант хоёр дэд огторгуйн <span class="math inline">\(W_1\oplus W_2\)</span> шууд нийлбэр байгаад <span class="math inline">\(W_1\)</span>, <span class="math inline">\(W_2\)</span>-ын сууриудыг залгаж <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B=(\mathbf B_1,\mathbf B_2)\)</span> суурийг байгуулбал <span class="math inline">\(T\)</span>-ийн матриц <span class="math display">\[M=\begin{bmatrix}A_1&amp;0\\0&amp;A_2\end{bmatrix}\tag{4.4.4}\]</span> блок диагональ хэлбэртэй байна. Энд <span class="math inline">\(A_i\)</span> нь <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(W_i\)</span> дээрх хязгаарлалтын матриц.</p>
+<p>Хувийн векторын ойлголт инвариант дэд огторгуйн ойлголттой нягт холбоотой.</p>
+<ul>
+<li>Ямар нэг скаляр <span class="math inline">\(\lambda\)</span>, өөрөөр хэлбэл <span class="math inline">\(F\)</span>-ийн ямар нэг элементийн хувьд <span class="math display">\[T(v)=\lambda v\tag{4.4.5}\]</span> байх тэг биш <span class="math inline">\(v\)</span> векторыг <span class="math inline">\(T\)</span> шугаман операторын <em>хувийн вектор</em> гэнэ. Тэг биш багана вектор нь <span class="math inline">\(A\)</span>-гаар зүүнээс үржүүлэх үйлдлийн хувийн вектор бол квадрат <span class="math inline">\(A\)</span> матрицын хувийн вектор юм.</li>
+</ul>
+<p>(4.4.5)-д гарсан <span class="math inline">\(\lambda\)</span> скалярыг <span class="math inline">\(v\)</span> хувийн векторт харгалзах <em>хувийн утга</em> гэнэ. Хувийн вектор заалгүйгээр <span class="math inline">\(T\)</span> шугаман операторын буюу <span class="math inline">\(A\)</span> матрицын хувийн утгын тухай ярихдаа <em>ямар нэг</em> хувийн векторт харгалзах <span class="math inline">\(\lambda\)</span> скалярыг хэлнэ. Хувийн утга нь <span class="math inline">\(F\)</span>-ийн дурын элемент, түүний дотор тэг байж болно. Харин хувийн вектор тэг байж болохгүй. Хувийн утгыг эндхийн адил грек <span class="math inline">\(\lambda\)</span> (ламбда) үсгээр олонтаа тэмдэглэнэ.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Хувийн утга нь <span class="math inline">\(1\)</span> байх хувийн вектор бол <em>үл хөдлөх вектор</em> юм. <span class="math inline">\(T(v)=v\)</span>. Хувийн утга нь тэг байх хувийн вектор тэг огторгуйд орно. <span class="math inline">\(T(v)=0\)</span>. <span class="math inline">\(V=\mathbb R^n\)</span> үед тэг биш <span class="math inline">\(v\)</span> вектор хувийн вектор байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(v\)</span>, <span class="math inline">\(T(v)\)</span> параллель байх явдал.</p>
+<p><span class="math inline">\(v\)</span> нь <span class="math inline">\(T\)</span> шугаман операторын <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн вектор бол <span class="math inline">\(v\)</span>-ээр үүсгэсэн <span class="math inline">\(W\)</span> дэд огторгуй <span class="math inline">\(T\)</span>-инвариант. Учир нь бүх <span class="math inline">\(c\)</span> скалярын хувьд <span class="math inline">\(T(cv)=c\lambda v\)</span> нь <span class="math inline">\(W\)</span>-д орно. Урвуугаар, <span class="math inline">\(v\)</span>-ээр үүсгэсэн нэг хэмжээст дэд огторгуй инвариант бол <span class="math inline">\(v\)</span> нь хувийн вектор. Иймээс хувийн векторыг нэг хэмжээст инвариант дэд огторгуйн суурь гэж дүрсэлж болно.</p>
+<p>Өгөгдсөн <span class="math inline">\(X\)</span> вектор <span class="math inline">\(A\)</span> матрицын хувийн вектор мөн эсэхийг хэлэхэд хялбар. <span class="math inline">\(AX\)</span> нь <span class="math inline">\(X\)</span>-ийн скаляр үржвэр мөн эсэхийг л шалгана. Мөн <span class="math inline">\(A\)</span> нь <span class="math inline">\(\mathbf B\)</span> суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц, <span class="math inline">\(X\)</span> нь <span class="math inline">\(v\)</span> векторын координатын вектор бол <span class="math inline">\(X\)</span> нь <span class="math inline">\(A\)</span>-гийн хувийн вектор байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(v\)</span> нь <span class="math inline">\(T\)</span>-ийн хувийн вектор байх явдал.</p>
+<p>Стандарт суурийн <span class="math inline">\(e_1=(1,0)^{\mathrm t}\)</span> вектор нь <span class="math display">\[\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}\]</span> матрицын <span class="math inline">\(3\)</span> хувийн утгатай хувийн вектор. <span class="math inline">\((1,-1)^{\mathrm t}\)</span> нь <span class="math inline">\(2\)</span> хувийн утгатай өөр нэг хувийн вектор. <span class="math inline">\((0,1,1)^{\mathrm t}\)</span> вектор нь <span class="math display">\[A=\begin{bmatrix}1&amp;1&amp;-1\\2&amp;1&amp;1\\3&amp;0&amp;2\end{bmatrix}\]</span> матрицын <span class="math inline">\(2\)</span> хувийн утгатай хувийн вектор юм.</p>
+<p><span class="math inline">\((v_1,\ldots,v_n)\)</span> нь <span class="math inline">\(V\)</span>-ийн суурь бөгөөд <span class="math inline">\(v_1\)</span> нь <span class="math inline">\(T\)</span> шугаман операторын хувийн вектор бол <span class="math inline">\(T\)</span>-ийн матриц <span class="math display">\[\begin{bmatrix}\lambda&amp;B\\0&amp;D\end{bmatrix}
+=\left[\begin{array}{c|ccc}\lambda&amp;*&amp;\cdots&amp;*\\\hline 0&amp;&amp;&amp;\\\vdots&amp;&amp;*&amp;\\0&amp;&amp;&amp;\end{array}\right]\tag{4.4.6}\]</span> блок хэлбэртэй. Энд <span class="math inline">\(\lambda\)</span> нь <span class="math inline">\(v_1\)</span>-ийн хувийн утга. Энэ нь инвариант дэд огторгуй <span class="math inline">\(1\)</span> хэмжээст байх (4.4.3)-ын тохиолдол.</p>
+<p><strong>Өгүүлэмж 4.4.7.</strong> Төсөөтэй матрицууд (<span class="math inline">\(A'=P^{-1}AP\)</span>) ижил хувийн утгуудтай.</p>
+<p>Төсөөтэй матрицууд нэг шугаман хувиргалтыг төлөөлдөг тул энэ нь үнэн. <span class="math inline">\(\square\)</span></p>
+<p><strong>Өгүүлэмж 4.4.8.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц диагональ байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(v_j\)</span> суурийн вектор бүр хувийн вектор байх явдал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц диагональ матрицтай төсөөтэй байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(F^n\)</span> хувийн векторуудаас бүрдэх суурьтай байх явдал.</li>
+</ul>
+<p>Энэ нь <span class="math inline">\(A\)</span> матрицын тодорхойлолтоос гарна ((4.3.4)-ийг хар). <span class="math inline">\(T(v_j)=\lambda_jv_j\)</span> бол <span class="math display">\[T(\mathbf B)=(v_1\lambda_1,\ldots,v_n\lambda_n)=(v_1,\ldots,v_n)
+\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix}.\tag{4.4.9}\]</span> <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлэмжээс шугаман оператор хангалттай олон хувийн вектортой бол түүнийг диагональ матрицаар энгийнээр төлөөлж болох нь гарна. Комплекс вектор огторгуй дээрх шугаман оператор бүр дор хаяж нэг хувийн вектортойг 4.5-р хэсэгт, ихэнх тохиолдолд хувийн векторуудаас бүрдэх суурь байдгийг 4.6-р хэсэгт үзнэ. Харин бодит вектор огторгуйн шугаман оператор хувийн вектор огт байхгүй байж болно. Жишээ нь хавтгайг <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлэхэд <span class="math inline">\(\theta=0\)</span> эсвэл <span class="math inline">\(\theta=\pi\)</span>-ээс бусад үед ямар ч тэг биш вектор өөртэйгөө параллель векторт дүрслэгдэхгүй. <span class="math inline">\(\theta\ne0,\pi\)</span> байх (4.2.2) эргүүлэлтийн матриц бодит хувийн векторгүй.</p>
+<ul>
+<li>Дор хаяж нэг бодит хувийн утгатай бодит матрицын ерөнхий жишээ нь бүх элемент нь эерэг матриц юм. Ийм матрицуудыг <em>эерэг матриц</em> гэдэг бөгөөд хэрэглээнд олонтаа тохиолдоно. Тэдгээрийн хамгийн чухал шинжүүдийн нэг нь бүх координат нь эерэг <em>эерэг хувийн вектор</em> үргэлж байдаг явдал.</li>
+</ul>
+<p>Энэ баримтыг батлахын оронд эерэг <span class="math inline">\(2\times2\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицаар үржүүлэх нь <span class="math inline">\(\mathbb R^2\)</span>-т хэрхэн нөлөөлөхийг авч үзэж тайлбарлая. <span class="math inline">\(w_i=Ae_i\)</span> нь <span class="math inline">\(A\)</span>-гийн баганууд байг. Вектор нэмэх параллелограммын дүрмээр <span class="math inline">\(A\)</span> нь нэгдүгээр мөчийн <span class="math inline">\(S\)</span> мужийг <span class="math inline">\(w_1\)</span>, <span class="math inline">\(w_2\)</span> векторуудаар хашигдах секторт дүрсэлнэ. <span class="math inline">\(w_i\)</span>-ийн координатын вектор <span class="math inline">\(A\)</span>-гийн <span class="math inline">\(i\)</span>-р багана. <span class="math inline">\(A\)</span>-гийн элементүүд эерэг тул <span class="math inline">\(w_i\)</span> векторууд нэгдүгээр мөчид оршино. Иймээс <span class="math inline">\(A\)</span> нь нэгдүгээр мөчийг өөрт нь дүрсэлнэ. <span class="math inline">\(S\supseteq AS\)</span>. Энэ агуулагдалд <span class="math inline">\(A\)</span>-г хэрэглэвэл <span class="math inline">\(AS\supseteq A^2S\)</span> гэх мэтээр <span class="math display">\[S\supseteq AS\supseteq A^2S\supseteq A^3S\supseteq\cdots\tag{4.4.10}\]</span> гарна. Үүнийг <span class="math inline">\(A=\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}\)</span> матрицын хувьд доор үзүүлэв.</p>
+<p>Дотогшоо үелэн агуулагдах секторуудын огтлолцол нь сектор эсвэл цацраг байна. Манай тохиолдолд <span class="math inline">\(Z=\bigcap A^rS\)</span> огтлолцол цацраг болдог. Энэ нь зөн совингоор үнэмшилтэй бөгөөд хэд хэдэн аргаар харуулж болно. Баталгааг орхиё. <span class="math inline">\(Z=\bigcap A^rS\)</span> хамаарлын хоёр талыг <span class="math inline">\(A\)</span>-гаар үржүүлье. <span class="math display">\[AZ=A\left(\bigcap_{r=0}^{\infty}A^rS\right)=\bigcap_{r=1}^{\infty}A^rS=Z.\]</span> Иймд <span class="math inline">\(Z=AZ\)</span>. Тэгэхээр <span class="math inline">\(Z\)</span> дэх тэг биш векторууд хувийн векторууд юм.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewbox="0 0 424 140" role="img" aria-label="AS, A²S, A³S секторууд y=x цацраг руу нарийсна"><g stroke="currentColor" stroke-width=".65"><g transform="translate(0 0)"><path d="M8 130L128 90L128 10L68 10Z" fill="currentColor" fill-opacity=".22"></path><rect x="8" y="10" width="120" height="120" fill="none"></rect><path d="M8 130L128 10" fill="none"></path><path d="M28 130v-3M8 26h3M44 130v-3M8 42h3M60 130v-3M8 58h3M76 130v-3M8 74h3M92 130v-3M8 90h3M108 130v-3M8 106h3"></path><text x="110" y="38" stroke="none" fill="currentColor" font-size="10">Z</text></g><g transform="translate(140 0)"><path d="M8 130L128 53.63636363636364L128 10L101.33333333333333 10Z" fill="currentColor" fill-opacity=".22"></path><rect x="8" y="10" width="120" height="120" fill="none"></rect><path d="M8 130L128 10M8 130L128 90M8 130L68 10" fill="none"></path><path d="M28 130v-3M8 26h3M44 130v-3M8 42h3M60 130v-3M8 58h3M76 130v-3M8 74h3M92 130v-3M8 90h3M108 130v-3M8 106h3"></path></g><g transform="translate(280 0)"><path d="M8 130L128 30.42553191489361L128 10L116.83720930232558 10Z" fill="currentColor" fill-opacity=".22"></path><rect x="8" y="10" width="120" height="120" fill="none"></rect><path d="M8 130L128 10M8 130L128 90M8 130L68 10M8 130L128 53.63636363636364M8 130L101.33333333333333 10" fill="none"></path><path d="M28 130v-3M8 26h3M44 130v-3M8 42h3M60 130v-3M8 58h3M76 130v-3M8 74h3M92 130v-3M8 90h3M108 130v-3M8 106h3"></path></g></g></svg>
+<p><strong>(4.4.11)</strong> Эерэг матрицаар давтан үржүүлэхэд гарах нэгдүгээр мөчийн дүрүүд.</p>
+</section>
+<section id="характеристик-олон-гишүүнт" class="level2">
+<h2 class="anchored" data-anchor-id="характеристик-олон-гишүүнт">4.5 Характеристик олон гишүүнт</h2>
+<p>Энэ хэсэгт дурын шугаман операторын хувийн векторуудыг олно. <span class="math inline">\(T\)</span> шугаман операторын хувийн вектор гэдэг нь ямар нэг <span class="math inline">\(\lambda\in F\)</span>-ийн хувьд <span class="math display">\[T(v)=\lambda v\tag{4.5.1}\]</span> байх тэг биш <span class="math inline">\(v\)</span> вектор гэдгийг саная. <span class="math inline">\(\lambda\)</span>-г мэдэхгүй үед операторын матриц төвөгтэй бол хувийн векторыг шууд олоход бэрх. Арга нь өөр бодлого бодох, тухайлбал эхлээд <em>хувийн утгуудыг</em> олох явдал. <span class="math inline">\(\lambda\)</span> хувийн утгыг тогтоосны дараа (4.5.1) тэгшитгэл <span class="math inline">\(v\)</span>-ийн координатуудын хувьд шугаман болох тул бодоход бэрхшээлгүй.</p>
+<p>Эхлээд (4.5.1)-ийг <span class="math display">\[[\lambda I-T](v)=0\tag{4.5.2}\]</span> хэлбэрээр бичье. Энд <span class="math inline">\(I\)</span> нь адилтгал оператор, <span class="math inline">\(\lambda I-T\)</span> нь <span class="math display">\[[\lambda I-T](v)=\lambda v-T(v)\tag{4.5.3}\]</span> гэж тодорхойлогдох шугаман оператор. <span class="math inline">\(\lambda I-T\)</span> үнэхээр шугаман оператор болохыг шалгахад хялбар. (4.5.2)-ыг ингэж дахин томьёолж болно. <span class="math display">\[
+\begin{gathered}
+\text{Тэг биш }v\text{ вектор }\lambda\text{ хувийн утгатай хувийн вектор байх}\\
+\text{зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь }\lambda I-T\text{-ийн цөмд орох явдал.}
+\end{gathered}
+\tag{4.5.4}
+\]</span></p>
+<p><strong>Мөрдлөгөө 4.5.5.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span>-ийн хувийн утгууд нь <span class="math inline">\(\lambda I-T\)</span> оператор сингуляр буюу тэг огторгуй нь тэг биш байх <span class="math inline">\(F\)</span> дэх <span class="math inline">\(\lambda\)</span> скалярууд юм.</li>
+<li><strong>(b)</strong> Дараах нөхцөлүүд эквивалент.
+<ul>
+<li><span class="math inline">\(T\)</span> сингуляр оператор.</li>
+<li><span class="math inline">\(T\)</span> нь тэгтэй тэнцүү хувийн утгатай.</li>
+<li><span class="math inline">\(A\)</span> нь дурын суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц бол <span class="math inline">\(\det A=0\)</span>. <span class="math inline">\(\square\)</span></li>
+</ul></li>
+</ul>
+<p><span class="math inline">\(A\)</span> нь ямар нэг суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц бол <span class="math inline">\(\lambda I-T\)</span>-ийн матриц нь <span class="math inline">\(\lambda I-A\)</span>. Иймд <span class="math inline">\(\lambda I-T\)</span> сингуляр байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(\det(\lambda I-A)=0\)</span>. Энэ тодорхойлогчийг <span class="math inline">\(\lambda\)</span>-г тодорхойгүй хувьсагч гэж үзэж тооцож болох бөгөөд ингэснээр наад зах нь зарчмын хувьд хувийн утга, хувийн векторыг олох арга гарна.</p>
+<p>Жишээ нь <span class="math inline">\(A=\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}\)</span> байг. Түүний <span class="math inline">\(\mathbb R^2\)</span> дээрх үйлчлэлийг (4.4.11) зурагт үзүүлсэн. Тэгвэл <span class="math display">\[\lambda I-A=\begin{bmatrix}\lambda-3&amp;-2\\-1&amp;\lambda-4\end{bmatrix}\]</span> бөгөөд <span class="math display">\[\det(\lambda I-A)=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2).\]</span> Тодорхойлогч <span class="math inline">\(\lambda=5\)</span> эсвэл <span class="math inline">\(2\)</span> үед тэг болно. Иймээс <span class="math inline">\(A\)</span>-гийн хувийн утгууд нь <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>. Хувийн векторуудыг олохын тулд <span class="math inline">\([5I-A]X=0\)</span> ба <span class="math inline">\([2I-A]X=0\)</span> хоёр системийг бодно. Шийдүүд скаляр үржигдэхүүний нарийвчлалтайгаар тодорхойлогдоно. <span class="math display">\[v_1=\begin{bmatrix}1\\1\end{bmatrix},\qquad v_2=\begin{bmatrix}2\\-1\end{bmatrix}.\tag{4.5.6}\]</span></p>
+<p>Одоо дурын хэмжээтэй, элементүүд нь тодорхойгүй матрицын хувьд ижил тооцоог авч үзье. <span class="math inline">\(\lambda\)</span> тэмдгийг <span class="math inline">\(t\)</span> хувьсагчаар солих уламжлалтай. <span class="math inline">\(tI-A\)</span> матрицыг байгуулна. <span class="math display">\[
+tI-A=\begin{bmatrix}
+(t-a_{11})&amp;-a_{12}&amp;\cdots&amp;-a_{1n}\\
+-a_{21}&amp;(t-a_{22})&amp;\cdots&amp;-a_{2n}\\
+\vdots&amp;&amp;&amp;\vdots\\
+-a_{n1}&amp;\cdots&amp;\cdots&amp;(t-a_{nn})
+\end{bmatrix}.
+\tag{4.5.7}
+\]</span> Тодорхойлогчийн бүрэн задаргаа (1-р бүлгийн (1.6.4)) нь <span class="math inline">\(\det(tI-A)\)</span> бол коэффициентүүд нь <span class="math inline">\(F\)</span>-ийн скаляр элементүүд байх <span class="math inline">\(t\)</span>-ийн <span class="math inline">\(n\)</span> зэргийн олон гишүүнт гэдгийг харуулна.</p>
+<p><strong>Тодорхойлолт 4.5.8.</strong> <span class="math inline">\(T\)</span> шугаман операторын <em>характеристик олон гишүүнт</em> гэдэг нь <span class="math display">\[p(t)=\det(tI-A)\]</span> олон гишүүнт юм. Энд <span class="math inline">\(A\)</span> нь ямар нэг суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц.</p>
+<p><span class="math inline">\(T\)</span>-ийн хувийн утгуудыг (4.5.5), (4.5.8)-ыг нэгтгэж тодорхойлно.</p>
+<p><strong>Мөрдлөгөө 4.5.9.</strong> Шугаман операторын хувийн утгууд нь түүний характеристик олон гишүүнтийн язгуурууд юм. <span class="math inline">\(\square\)</span></p>
+<p><strong>Мөрдлөгөө 4.5.10.</strong> <span class="math inline">\(A\)</span> нь диагоналийн элементүүд нь <span class="math inline">\(a_{11},\ldots,a_{nn}\)</span> байх дээд эсвэл доод гурвалжин <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт <span class="math inline">\((t-a_{11})\cdots(t-a_{nn})\)</span>. <span class="math inline">\(A\)</span>-гийн диагоналийн элементүүд нь түүний хувийн утгууд юм.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(A\)</span> дээд гурвалжин бол <span class="math inline">\(tI-A\)</span> мөн дээд гурвалжин. <span class="math inline">\(tI-A\)</span>-гийн диагоналийн элементүүд <span class="math inline">\(t-a_{ii}\)</span>. Гурвалжин матрицын тодорхойлогч нь диагоналийн элементүүдийн үржвэр. <span class="math inline">\(\square\)</span></p>
+<p><strong>Өгүүлэмж 4.5.11.</strong> <span class="math inline">\(T\)</span> операторын характеристик олон гишүүнт суурийн сонголтоос хамаарахгүй.</p>
+<p><em>Баталгаа.</em> Хоёр дахь суурьд <span class="math inline">\(A'=P^{-1}AP\)</span> матриц харгалзана (4.3.5). Тэгвэл <span class="math display">\[tI-A'=tI-P^{-1}AP=P^{-1}(tI-A)P.\]</span> Иймд <span class="math display">\[\det(tI-A')=\det P^{-1}\det(tI-A)\det P=\det(tI-A).\]</span> <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(2\times2\)</span> хэмжээтэй <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> матрицын характеристик олон гишүүнт нь <span class="math display">\[
+p(t)=\det(tI-A)=\det\begin{bmatrix}t-a&amp;-b\\-c&amp;t-d\end{bmatrix}
+=t^2-(\operatorname{tr}A)t+\det A,
+\tag{4.5.12}
+\]</span> энд <span class="math inline">\(\operatorname{tr}A=a+d\)</span>.</p>
+<p><span class="math inline">\(n\times n\)</span> матрицын характеристик олон гишүүнтийн хэсэгчилсэн дүрслэлийг дараах өгүүлэмж өгнө. Үүнийг тооцоогоор батална. Үлдсэн коэффициентүүдийг тодорхойлоход төдийлөн хэцүү биш ч тэдгээрийн ил томьёог тун ховор хэрэглэнэ.</p>
+<p><strong>Өгүүлэмж 4.5.13.</strong> <span class="math inline">\(n\times n\)</span> матрицын характеристик олон гишүүнт дараах хэлбэртэй. <span class="math display">\[p(t)=t^n-(\operatorname{tr}A)t^{n-1}+(\text{завсрын гишүүд})+(-1)^n\det A.\]</span> Энд <span class="math inline">\(\operatorname{tr}A\)</span> буюу <span class="math inline">\(A\)</span>-гийн <em>мөр</em> (<em>trace</em>) нь диагоналийн элементүүдийн нийлбэр. <span class="math display">\[\operatorname{tr}A=a_{11}+a_{22}+\cdots+a_{nn}.\]</span> <span class="math inline">\(\square\)</span></p>
+<p>Өгүүлэмж 4.5.11-ээр характеристик олон гишүүнтийн бүх коэффициент сууриас үл хамаарна. Жишээ нь <span class="math inline">\(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}A\)</span>.</p>
+<p>Характеристик олон гишүүнт, мөр, тодорхойлогч нь сууриас үл хамаарах учраас зөвхөн <span class="math inline">\(T\)</span> оператороос хамаарна. Иймээс <span class="math inline">\(T\)</span> шугаман операторын <em>характеристик олон гишүүнт</em>, <em>мөр</em>, <em>тодорхойлогч</em> гэсэн нэр томьёог тодорхойлж болно. Эдгээр нь дурын суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матрицыг ашиглан олсон хэмжигдэхүүнүүд юм.</p>
+<p><strong>Өгүүлэмж 4.5.14.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(V\)</span> нь <span class="math inline">\(n\)</span> хэмжээст бол <span class="math inline">\(T\)</span> хамгийн ихдээ <span class="math inline">\(n\)</span> хувийн утгатай.</li>
+<li><strong>(b)</strong> <span class="math inline">\(F\)</span> нь комплекс тооны талбар, <span class="math inline">\(V\ne\{0\}\)</span> бол <span class="math inline">\(T\)</span> дор хаяж нэг хувийн утгатай, иймд дор хаяж нэг хувийн вектортой.</li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> Хувийн утгууд нь <span class="math inline">\(n\)</span> зэргийн характеристик олон гишүүнтийн язгуурууд. <span class="math inline">\(n\)</span> зэргийн олон гишүүнт хамгийн ихдээ <span class="math inline">\(n\)</span> язгууртай. Дурын <span class="math inline">\(F\)</span> талбарын коэффициенттэй олон гишүүнтийн хувьд энэ нь үнэн ((12.2.20)-ыг хар).</p>
+<p><strong>(b)</strong> Алгебрийн үндсэн теоремоор комплекс коэффициенттэй, эерэг зэрэгтэй олон гишүүнт бүр дор хаяж нэг комплекс язгууртай. Энэ теоремын баталгаа 15-р бүлэгт бий (15.10.1). <span class="math inline">\(\square\)</span></p>
+<p>Жишээ нь <span class="math inline">\(\mathbb R^2\)</span>-ыг цагийн зүүний эсрэг <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлэхийг төлөөлсөн (4.2.2) матрицыг <span class="math inline">\(R_\theta\)</span> гэе. Түүний характеристик олон гишүүнт <span class="math inline">\(p(t)=t^2-(2\cos\theta)t+1\)</span> нь <span class="math inline">\(\theta\ne0,\pi\)</span> үед бодит язгуургүй, тиймээс бодит хувийн утгагүй. Үүнийг өмнө нь ажигласан. Гэхдээ <span class="math inline">\(R_\theta\)</span>-гаар тодорхойлогдох <span class="math inline">\(\mathbb C^2\)</span> дээрх оператор <span class="math inline">\(e^{\pm i\theta}\)</span> комплекс хувийн утгуудтай.</p>
+<p><em>Тэмдэглэл.</em> <span class="math inline">\(p(t)\)</span> олон гишүүнтийн язгууруудын тухай, эсвэл матриц буюу шугаман операторын хувийн утгуудын тухай ярихдаа давхар язгуурт харгалзах давталтуудыг багтаана гэж үзнэ. Энэ нэр томьёо нарийн биш ч хэрэглэхэд эвтэйхэн. <span class="math inline">\(\square\)</span></p>
+<p><strong>Мөрдлөгөө 4.5.15.</strong> <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын хувийн утгууд бол <span class="math inline">\(\det A\)</span> нь <span class="math inline">\(\lambda_1\cdots\lambda_n\)</span> үржвэр, <span class="math inline">\(\operatorname{tr}A\)</span> нь <span class="math inline">\(\lambda_1+\cdots+\lambda_n\)</span> нийлбэр юм.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(p(t)\)</span> нь <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт байг. Тэгвэл <span class="math display">\[(t-\lambda_1)\cdots(t-\lambda_n)=p(t)=t^n-(\operatorname{tr}A)t^{n-1}+\cdots\pm\det A.\]</span> <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="гурвалжин-ба-диагональ-хэлбэрүүд" class="level2">
+<h2 class="anchored" data-anchor-id="гурвалжин-ба-диагональ-хэлбэрүүд">4.6 Гурвалжин ба диагональ хэлбэрүүд</h2>
+<p>Энэ хэсэгт комплекс вектор огторгуйн «ихэнх» шугаман операторын хувьд түүний матриц диагональ болох суурь оршдогийг харуулна. 4.5-р хэсгийн төгсгөлд тэмдэглэсэн гол баримт нь эерэг зэргийн комплекс олон гишүүнт бүр язгууртай явдал юм. Эндээс шугаман оператор бүр дор хаяж нэг хувийн вектортой гэж гарна.</p>
+<p><strong>Өгүүлэмж 4.6.1.</strong></p>
+<ul>
+<li><strong>(a) Вектор огторгуйн хэлбэр.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст комплекс <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. Түүнтэй харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц дээд гурвалжин байх <span class="math inline">\(\mathbf B\)</span> суурь оршино.</li>
+<li><strong>(b) Матрицын хэлбэр.</strong> Комплекс <span class="math inline">\(n\times n\)</span> матриц <span class="math inline">\(A\)</span> бүр дээд гурвалжин матрицтай төсөөтэй. Өөрөөр хэлбэл, <span class="math inline">\(P^{-1}AP\)</span> нь дээд гурвалжин байх <span class="math inline">\(P\in GL_n(\mathbb C)\)</span> оршино.</li>
+</ul>
+<p><em>Баталгаа.</em> (4.3.5)-аар хоёр өгүүлбэр эквивалент. Матрицтай ажиллая. <span class="math inline">\(V=\mathbb C^n\)</span> байг. Өгүүлэмж 4.5.14<strong>(b)</strong>-ээр <span class="math inline">\(V\)</span> нь <span class="math inline">\(A\)</span>-гийн нэг хувийн вектор агуулна. Түүнийг <span class="math inline">\(v_1\)</span>, хувийн утгыг нь <span class="math inline">\(\lambda\)</span> гэе. <span class="math inline">\((v_1)\)</span>-ийг <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> суурь болгон өргөтгөнө. Шинэ <span class="math inline">\(A'=P^{-1}AP\)</span> матриц <span class="math display">\[A'=\begin{bmatrix}\lambda&amp;*\\0&amp;D\end{bmatrix}\tag{4.6.2}\]</span> блок хэлбэртэй. Энд <span class="math inline">\(D\)</span> нь <span class="math inline">\((n-1)\times(n-1)\)</span> матриц ((4.4.6)-г хар). <span class="math inline">\(n\)</span>-ээр индукц хэрэглэн <span class="math inline">\(Q^{-1}DQ\)</span> нь дээд гурвалжин байх <span class="math inline">\(Q\in GL_{n-1}(\mathbb C)\)</span> матриц оршдогийг баталсан гэж үзэж болно. <span class="math display">\[Q_1=\begin{bmatrix}1&amp;0\\0&amp;Q\end{bmatrix}\quad\text{гэвэл}\quad
+A''=Q_1^{-1}A'Q_1=\begin{bmatrix}\lambda&amp;*\\0&amp;Q^{-1}DQ\end{bmatrix}.\]</span> Энэ нь дээд гурвалжин бөгөөд <span class="math inline">\(A''=(PQ_1)^{-1}A(PQ_1)\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Мөрдлөгөө 4.6.3.</strong> Өгүүлэмж 4.6.1 дэх «дээд гурвалжин» хэллэгийг «доод гурвалжин» гэж сольсон ч хүчинтэй.</p>
+<p>(4.6.1)<strong>(a)</strong>-гийн <span class="math inline">\(\mathbf B\)</span> суурийг урвуу дарааллаар жагсаахад доод гурвалжин хэлбэр гарна. <span class="math inline">\(\square\)</span></p>
+<p>Өгүүлэмж 4.6.1-ийн баталгаанд чухал нь комплекс олон гишүүнт бүр язгууртай байдаг явдал. Характеристик олон гишүүнтийн бүх язгуур тухайн талбарт ордог бол ижил баталгаа дурын <span class="math inline">\(F\)</span> талбар дээр үйлчилнэ.</p>
+<p><strong>Мөрдлөгөө 4.6.4.</strong></p>
+<ul>
+<li><strong>(a) Вектор огторгуйн хэлбэр.</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор бөгөөд <span class="math inline">\(T\)</span>-ийн характеристик олон гишүүнт <span class="math inline">\(F\)</span> талбар дээр шугаман үржигдэхүүнүүдийн үржвэр болдог гэж үзье. Түүнтэй харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц дээд (эсвэл доод) гурвалжин байх <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B\)</span> суурь оршино.</li>
+<li><strong>(b) Матрицын хэлбэр.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(F\)</span>-ийн элементүүдтэй <span class="math inline">\(n\times n\)</span> матриц бөгөөд характеристик олон гишүүнт нь шугаман үржигдэхүүнүүдийн үржвэр байг. <span class="math inline">\(P^{-1}AP\)</span> нь дээд (эсвэл доод) гурвалжин байх <span class="math inline">\(P\in GL_n(F)\)</span> матриц оршино.</li>
+</ul>
+<p>Баталгаа ижил. Зөвхөн индукцийн алхамд (4.6.2)-д гардаг <span class="math inline">\(D\)</span> матрицын характеристик олон гишүүнт <span class="math inline">\(p(t)/(t-\lambda)\)</span> болохыг шалгана. Энд <span class="math inline">\(p(t)\)</span> нь <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт. Тэгвэл характеристик олон гишүүнт шугаман үржигдэхүүнүүдэд задарна гэсэн таамаглал <span class="math inline">\(A\)</span>-гаас <span class="math inline">\(D\)</span>-д шилжинэ. <span class="math inline">\(\square\)</span></p>
+<p>Одоо ямар <span class="math inline">\(A\)</span> матриц <em>диагональ</em> матрицтай төсөөтэйг асууя. Ийм матрицуудыг <em>диагональчлагдах матриц</em> гэнэ. (4.4.8)<strong>(b)</strong>-д үзсэнээр эдгээр нь хувийн векторуудаас бүрдэх суурьтай матрицууд юм. Үүнтэй адил хувийн векторуудаас бүрдэх суурьтай шугаман операторыг <em>диагональчлагдах оператор</em> гэнэ. Диагоналийн элементүүдийн дарааллаас бусдыг <span class="math inline">\(T\)</span> шугаман оператор тогтооно. Тэдгээр элемент нь хувийн утгууд юм.</p>
+<p>Доорх Теорем 4.6.6 асуултад хэсэгчилсэн хариу өгнө. Илүү бүрэн хариуг дараагийн хэсэгт өгнө.</p>
+<p><strong>Өгүүлэмж 4.6.5.</strong> <span class="math inline">\(v_1,\ldots,v_r\)</span> нь ялгаатай <span class="math inline">\(\lambda_1,\ldots,\lambda_r\)</span> хувийн утгад харгалзах <span class="math inline">\(T\)</span> шугаман операторын хувийн векторууд байг. <span class="math inline">\((v_1,\ldots,v_r)\)</span> олонлог үл хамаарна.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(r\)</span>-ээр индукц хэрэглэе. Хувийн вектор тэг байж болохгүй тул <span class="math inline">\(r=1\)</span> үед өгүүлбэр үнэн. Хамаарал илтгэх <span class="math display">\[0=a_1v_1+\cdots+a_rv_r\]</span> тэгшитгэл өгөгдсөн гэж үзье. Бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(a_i=0\)</span> болохыг харуулах ёстой. <span class="math inline">\(T\)</span> операторыг хэрэглэвэл <span class="math display">\[0=T(0)=a_1T(v_1)+\cdots+a_rT(v_r)=a_1\lambda_1v_1+\cdots+a_r\lambda_rv_r.\]</span> Энэ нь <span class="math inline">\((v_1,\ldots,v_r)\)</span>-ийн хоёр дахь хамаарал. Эхний хамаарлыг <span class="math inline">\(\lambda_r\)</span>-ээр үржүүлээд хоёр дахь хамаарлыг хасаж, <span class="math inline">\(v_r\)</span>-ийг арилгана. <span class="math display">\[0=a_1(\lambda_r-\lambda_1)v_1+\cdots+a_{r-1}(\lambda_r-\lambda_{r-1})v_{r-1}.\]</span> Индукцээр <span class="math inline">\((v_1,\ldots,v_{r-1})\)</span> үл хамаарах гэж үзэж болно. Иймээс <span class="math inline">\(i&lt;r\)</span> байх бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(a_i(\lambda_r-\lambda_i)\)</span> коэффициент тэг. <span class="math inline">\(\lambda_i\)</span>-ууд ялгаатай учраас <span class="math inline">\(i&lt;r\)</span> үед <span class="math inline">\(\lambda_r-\lambda_i\)</span> тэг биш. Тэгэхээр <span class="math inline">\(a_1=\cdots=a_{r-1}=0\)</span>. Анхны хамаарал <span class="math inline">\(0=a_rv_r\)</span> болж хялбаршина. Хувийн вектор тэг байж болохгүй тул <span class="math inline">\(a_r\)</span> бас тэг. <span class="math inline">\(\square\)</span></p>
+<p>Дараах теорем (4.4.8), (4.6.5)-ыг нэгтгэснээр гарна.</p>
+<p><strong>Теорем 4.6.6.</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх <span class="math inline">\(n\)</span> хэмжээст <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. Түүний характеристик олон гишүүнт <span class="math inline">\(F\)</span> дотор <span class="math inline">\(n\)</span> ялгаатай язгууртай бол <span class="math inline">\(T\)</span>-ийн матриц диагональ болох <span class="math inline">\(V\)</span>-ийн суурь оршино. <span class="math inline">\(\square\)</span></p>
+<p><em>Тэмдэглэл.</em> Диагональчлах нь үр дүнтэй арга. Диагональчлагдах оператор өгөгдвөл хувийн векторуудаас бүрдэх суурьтай ажиллахыг шууд бодох хэрэгтэй.</p>
+<p>Диагональчлах жишээ болгон <span class="math display">\[A=\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}\tag{4.6.7}\]</span> бодит матрицыг авч үзье. Хувийн векторуудыг (4.5.6)-д тооцсон. Тэдгээр нь <span class="math inline">\(\mathbb R^2\)</span>-ийн <span class="math inline">\(\mathbf B=(v_1,v_2)\)</span> суурийг бүрдүүлнэ. (3.5.13)-аар стандарт <span class="math inline">\(\mathbf E\)</span> суурийг энэ <span class="math inline">\(\mathbf B\)</span> суурьтай холбох матриц <span class="math display">\[P=[\mathbf B]=\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix},\qquad
+P^{-1}=\tfrac13\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}.\tag{4.6.8}\]</span> Тэгээд <span class="math display">\[
+P^{-1}AP=\tfrac13\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}
+\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}
+\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}
+=\begin{bmatrix}5&amp;\\&amp;2\end{bmatrix}=\Lambda.
+\tag{4.6.9}
+\]</span></p>
+<p>Дараах өгүүлэмж нь Өгүүлэмж 4.4.8-ын өөр нэг хувилбар. Баталгааг орхино.</p>
+<p><strong>Өгүүлэмж 4.6.10.</strong> <span class="math inline">\(F\)</span> талбар байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(F^n\)</span> дээрх шугаман оператор байг. <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> нь <span class="math inline">\(T\)</span>-ийн хувийн векторуудаас бүрдэх суурь, <span class="math inline">\(P=[\mathbf B]\)</span> бол <span class="math inline">\(\Lambda=P^{-1}AP=[\mathbf B]^{-1}A[\mathbf B]\)</span> нь диагональ.</li>
+<li><strong>(b)</strong> <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> нь <span class="math inline">\(F^n\)</span>-ийн суурь, <span class="math inline">\(\Lambda\)</span> нь заавал ялгаатай байх албагүй <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> диагональ элементүүдтэй диагональ матриц байг. <span class="math inline">\(i=1,\ldots,n\)</span> бүрийн хувьд <span class="math inline">\(v_i\)</span> нь <span class="math inline">\(\lambda_i\)</span> хувийн утгатай <span class="math inline">\(A\)</span>-гийн хувийн вектор байх цорын ганц <span class="math inline">\(A\)</span> матриц бий. Тэр нь <span class="math inline">\([\mathbf B]\Lambda[\mathbf B]^{-1}\)</span> юм. <span class="math inline">\(\square\)</span></li>
+</ul>
+<p><span class="math inline">\([\mathbf B]^{-1}A[\mathbf B]=\Lambda\)</span> тэгшитгэлийг <span class="math display">\[A[\mathbf B]=[\mathbf B]\Lambda\tag{4.6.11}\]</span> гэж бичихэд эвтэйхэн.</p>
+<p>Теорем 4.6.6-ын нэг хэрэглээ нь диагональчлагдах матрицын зэргийг тооцох. Дараах леммийн тэгшитгэлүүдийн зүүн талыг задлан <span class="math inline">\(PP^{-1}\)</span>-ийг хураахад илэрхий гардаг ч тусад нь тэмдэглэх хэрэгтэй.</p>
+<p><strong>Лемм 4.6.12.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(P\)</span> нь <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(P\)</span> урвуутай бол <span class="math inline">\((P^{-1}AP)(P^{-1}BP)=P^{-1}(AB)P\)</span>, мөн бүх <span class="math inline">\(k\ge1\)</span>-ийн хувьд <span class="math inline">\((P^{-1}AP)^k=P^{-1}A^kP\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Иймээс <span class="math inline">\(A\)</span>, <span class="math inline">\(P\)</span>, <span class="math inline">\(\Lambda\)</span> нь (4.6.9)-ийнхтэй адил бол <span class="math display">\[
+A^k=P\Lambda^kP^{-1}=\tfrac13\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}
+\begin{bmatrix}5&amp;\\&amp;2\end{bmatrix}^k\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}
+=\tfrac13\begin{bmatrix}5^k+2^{k+1}&amp;2\cdot5^k-2^{k+1}\\5^k-2^k&amp;2\cdot5^k+2^k\end{bmatrix}.
+\]</span></p>
+<p><span class="math inline">\(f(t)=a_0+a_1t+\cdots+a_nt^n\)</span> нь <span class="math inline">\(F\)</span>-ийн коэффициенттэй <span class="math inline">\(t\)</span>-ийн олон гишүүнт, <span class="math inline">\(A\)</span> нь <span class="math inline">\(F\)</span>-ийн элементүүдтэй <span class="math inline">\(n\times n\)</span> матриц бол <span class="math inline">\(t\)</span>-ийн оронд <span class="math inline">\(A\)</span>-г хэлбэрийн хувьд орлуулж гаргасан матрицыг <span class="math inline">\(f(A)\)</span> гэж тэмдэглэнэ. <span class="math display">\[f(A)=a_0I+a_1A+\cdots+a_nA^n.\tag{4.6.13}\]</span> Тогтмол <span class="math inline">\(a_0\)</span> гишүүнийг <span class="math inline">\(a_0I\)</span>-ээр сольсон. Тэгвэл <span class="math inline">\(A=P\Lambda P^{-1}\)</span> бол <span class="math display">\[f(A)=f(P\Lambda P^{-1})=a_0I+a_1P\Lambda P^{-1}+\cdots+a_nP\Lambda^nP^{-1}=Pf(\Lambda)P^{-1}.\tag{4.6.14}\]</span></p>
+<p>Шугаман операторуудад төстэй тэмдэглэгээ хэрэглэнэ. <span class="math inline">\(T\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх вектор огторгуйн шугаман оператор бол <span class="math inline">\(V\)</span> дээрх шугаман оператор <span class="math inline">\(f(T)\)</span>-г <span class="math display">\[f(T)=a_0I+a_1T+\cdots+a_nT^n\tag{4.6.15}\]</span> гэж тодорхойлно. Энд <span class="math inline">\(I\)</span> нь адилтгал оператор. <span class="math inline">\(f(T)\)</span> оператор векторт <span class="math inline">\(f(T)v=a_0v+a_1Tv+\cdots+a_nT^nv\)</span> дүрмээр үйлчилнэ. (Хэт олон хаалт хэрэглэхээс зайлсхийж <span class="math inline">\(T(v)\)</span>-ийг <span class="math inline">\(Tv\)</span> гэж бичсэн.)</p>
+</section>
+<section id="жорданы-хэлбэр" class="level2">
+<h2 class="anchored" data-anchor-id="жорданы-хэлбэр">4.7 Жорданы хэлбэр</h2>
+<p>Төгсгөлөг хэмжээст комплекс <span class="math inline">\(V\)</span> вектор огторгуйн <span class="math inline">\(T\)</span> шугаман оператор өгөгдсөн гэж үзье. Характеристик олон гишүүнтийн язгуурууд ялгаатай бол хувийн векторуудаас бүрдэх суурь оршдог бөгөөд <span class="math inline">\(T\)</span>-ийн тэр суурьтай харьцуулсан матриц диагональ болохыг үзсэн. Энд хувийн утгуудыг ялгаатай гэж үзэлгүйгээр юу хийж болохыг асууна. Характеристик олон гишүүнт давхар язгууртай үед хувийн векторуудаас бүрдэх суурь ихэнхдээ байхгүй ч матрицыг нэлээд энгийн хэлбэрт оруулж болдгийг үзнэ.</p>
+<p><span class="math inline">\(T\)</span> шугаман операторын <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн вектор нь <span class="math inline">\((T-\lambda I)v=0\)</span> байх тэг биш <span class="math inline">\(v\)</span> вектор юм. (Энд <span class="math inline">\(T-\lambda I\)</span>-ийн оронд <span class="math inline">\(T-\lambda\)</span> гэж бичнэ.) <span class="math inline">\(T\)</span> оператор хангалттай олон хувийн векторгүй байж болох тул ерөнхийлсөн хувийн векторуудтай ажиллана.</p>
+<ul>
+<li><span class="math inline">\(T\)</span> шугаман операторын <span class="math inline">\(\lambda\)</span> хувийн утгатай <em>ерөнхийлсөн хувийн вектор</em> гэдэг нь ямар нэг <span class="math inline">\(k&gt;0\)</span>-ийн хувьд <span class="math inline">\((T-\lambda)^kx=0\)</span> байх тэг биш <span class="math inline">\(x\)</span> вектор. Түүний <em>илтгэгч</em> гэдэг нь <span class="math inline">\((T-\lambda)^dx=0\)</span> байх хамгийн бага бүхэл <span class="math inline">\(d\)</span> тоо.</li>
+</ul>
+<p><strong>Өгүүлэмж 4.7.1.</strong> <span class="math inline">\(x\)</span> нь <span class="math inline">\(\lambda\)</span> хувийн утга, <span class="math inline">\(d\)</span> илтгэгчтэй <span class="math inline">\(T\)</span>-ийн ерөнхийлсөн хувийн вектор байг. <span class="math inline">\(j\ge0\)</span> үед <span class="math inline">\(u_j=(T-\lambda)^jx\)</span> гэе. <span class="math inline">\(\mathbf B=(u_0,\ldots,u_{d-1})\)</span>, <span class="math inline">\(X=\operatorname{Span}\mathbf B\)</span> байг. Тэгвэл <span class="math inline">\(X\)</span> нь <span class="math inline">\(T\)</span>-инвариант дэд огторгуй бөгөөд <span class="math inline">\(\mathbf B\)</span> нь <span class="math inline">\(X\)</span>-ийн суурь.</p>
+<p>Баталгаанд дараах леммийг хэрэглэнэ.</p>
+<p><strong>Лемм 4.7.2.</strong> Дээрх <span class="math inline">\(u_j\)</span> векторуудаар байгуулсан, <span class="math inline">\(j\le d-1\)</span>, <span class="math inline">\(c_j\ne0\)</span> байх <span class="math inline">\(y=c_ju_j+\cdots+c_{d-1}u_{d-1}\)</span> шугаман хослол нь <span class="math inline">\(\lambda\)</span> хувийн утга ба <span class="math inline">\(d-j\)</span> илтгэгчтэй ерөнхийлсөн хувийн вектор.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(x\)</span>-ийн илтгэгч <span class="math inline">\(d\)</span> тул <span class="math inline">\((T-\lambda)^{d-1}x=u_{d-1}\ne0\)</span>. Иймээс <span class="math inline">\((T-\lambda)^{d-j-1}y=c_ju_{d-1}\)</span> тэг биш, харин <span class="math inline">\((T-\lambda)^{d-j}y=0\)</span>. Тэгэхээр <span class="math inline">\(y\)</span> нь өгүүлсэн ёсоор <span class="math inline">\(\lambda\)</span> хувийн утга ба <span class="math inline">\(d-j\)</span> илтгэгчтэй ерөнхийлсөн хувийн вектор. <span class="math inline">\(\square\)</span></p>
+<p><em>Өгүүлэмжийн баталгаа.</em> Дараахыг анзааръя. <span class="math display">\[
+Tu_j=
+\begin{cases}
+\lambda u_j+u_{j+1},&amp;j&lt;d-1,\\
+\lambda u_j,&amp;j=d-1,\\
+0,&amp;j&gt;d-1.
+\end{cases}
+\tag{4.7.3}
+\]</span> Иймд бүх <span class="math inline">\(j\)</span>-ийн хувьд <span class="math inline">\(Tu_j\)</span> нь <span class="math inline">\(X\)</span> дэд огторгуйд орно. Энэ нь <span class="math inline">\(X\)</span> инвариант болохыг харуулна. Дараа нь тодорхойлолтоор <span class="math inline">\(\mathbf B\)</span> нь <span class="math inline">\(X\)</span>-ийг үүсгэнэ. <span class="math inline">\(\mathbf B\)</span>-ийн коэффициентүүд нь бүгд тэг байх тохиолдлоос бусад шугаман хослол бүр ерөнхийлсөн хувийн вектор, иймд тэг биш болохыг лемм харуулна. Иймээс <span class="math inline">\(\mathbf B\)</span> үл хамаарах олонлог. <span class="math inline">\(\square\)</span></p>
+<p><strong>Мөрдлөгөө 4.7.4.</strong> <span class="math inline">\(x\)</span> нь <span class="math inline">\(\lambda\)</span> хувийн утгатай <span class="math inline">\(T\)</span>-ийн ерөнхийлсөн хувийн вектор байг. Тэгвэл <span class="math inline">\(\lambda\)</span> нь ердийн хувийн утга буюу <span class="math inline">\(T\)</span>-ийн характеристик олон гишүүнтийн язгуур юм.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(x\)</span>-ийн илтгэгч <span class="math inline">\(d\)</span> бол дээрх тэмдэглэгээгээр <span class="math inline">\(u_{d-1}\)</span> нь <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн вектор. <span class="math inline">\(\square\)</span></p>
+<p>(4.7.3) томьёо Өгүүлэмж 4.7.1-ийн <span class="math inline">\(\mathbf B\)</span> суурь дээрх <span class="math inline">\(T\)</span>-ийн үйлчлэлийг дүрслэх матрицыг тодорхойлно. Энэ нь <span class="math inline">\(d\times d\)</span> хэмжээтэй <span class="math inline">\(J_\lambda\)</span> <em>Жорданы блок</em> юм. <span class="math inline">\(d\)</span>-ийн бага утгуудын хувьд Жорданы блокуудыг доор үзүүлэв. <span class="math display">\[
+J_\lambda=[\lambda],\quad
+\begin{bmatrix}\lambda&amp;\\1&amp;\lambda\end{bmatrix},\quad
+\begin{bmatrix}\lambda&amp;&amp;\\1&amp;\lambda&amp;\\&amp;1&amp;\lambda\end{bmatrix},\quad
+\begin{bmatrix}\lambda&amp;&amp;&amp;\\1&amp;\lambda&amp;&amp;\\&amp;1&amp;\lambda&amp;\\&amp;&amp;1&amp;\lambda\end{bmatrix},\quad\ldots
+\tag{4.7.5}
+\]</span> <span class="math inline">\(\lambda=0\)</span> үед Жорданы блокийн үйлчлэл онцгой энгийн. <span class="math inline">\(d\times d\)</span> хэмжээтэй <span class="math inline">\(J_0\)</span> блок нь <span class="math inline">\(\mathbb C^d\)</span>-ийн стандарт суурь дээр <span class="math display">\[e_1\longmapsto e_2\longmapsto\cdots\longmapsto e_d\longmapsto0\tag{4.7.6}\]</span> гэж үйлчилнэ. <span class="math inline">\(1\times1\)</span> хэмжээтэй <span class="math inline">\(J_0\)</span> Жорданы блок тэг.</p>
+<p>Доорх Жорданы задралын теорем нь дурын комплекс <span class="math inline">\(n\times n\)</span> матриц диагональ дээрээ (4.7.5) Жорданы блокуудтай <span class="math inline">\(J\)</span> матрицтай төсөөтэй, өөрөөр хэлбэл <em>Жорданы хэлбэртэй</em> гэж өгүүлнэ. <span class="math display">\[J=\begin{bmatrix}J_1&amp;&amp;&amp;\\&amp;J_2&amp;&amp;\\&amp;&amp;\ddots&amp;\\&amp;&amp;&amp;J_\ell\end{bmatrix}.\tag{4.7.7}\]</span> Энд <span class="math inline">\(J_i=J_{\lambda_i}\)</span>. <span class="math inline">\(J_i\)</span> блокууд янз бүрийн <span class="math inline">\(d_i\)</span> хэмжээтэй байж болох бөгөөд <span class="math inline">\(\sum d_i=n\)</span>. Диагоналийн <span class="math inline">\(\lambda_i\)</span> элементүүд заавал ялгаатай байх албагүй. <span class="math inline">\(J\)</span> матрицын характеристик олон гишүүнт нь <span class="math display">\[p(t)=(t-\lambda_1)^{d_1}(t-\lambda_2)^{d_2}\cdots(t-\lambda_\ell)^{d_\ell}.\tag{4.7.8}\]</span> <span class="math inline">\(2\times2\)</span>, <span class="math inline">\(3\times3\)</span> хэмжээтэй Жорданы хэлбэрүүд нь <span class="math display">\[
+\begin{bmatrix}\lambda_1&amp;\\&amp;\lambda_2\end{bmatrix},\quad
+\begin{bmatrix}\lambda_1&amp;\\1&amp;\lambda_1\end{bmatrix};
+\quad
+\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\lambda_2&amp;\\&amp;&amp;\lambda_3\end{bmatrix},\quad
+\begin{bmatrix}\lambda_1&amp;&amp;\\1&amp;\lambda_1&amp;\\&amp;&amp;\lambda_2\end{bmatrix},\quad
+\begin{bmatrix}\lambda_1&amp;&amp;\\1&amp;\lambda_1&amp;\\&amp;1&amp;\lambda_1\end{bmatrix}.
+\tag{4.7.9}
+\]</span> Энд <span class="math inline">\(\lambda_i\)</span> скалярууд тэнцүү ч байж болно, ялгаатай ч байж болно. Дөрөв дэх матрицад блокуудыг эсрэг дарааллаар жагсааж болно.</p>
+<p><strong>Теорем 4.7.10. Жорданы задрал.</strong></p>
+<ul>
+<li><strong>(a) Вектор огторгуйн хэлбэр.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст комплекс <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. Түүнтэй харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц (4.7.7) Жорданы хэлбэртэй байх <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B\)</span> суурь оршино.</li>
+<li><strong>(b) Матрицын хэлбэр.</strong> <span class="math inline">\(A\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(P^{-1}AP\)</span> нь Жорданы хэлбэртэй байх урвуутай комплекс <span class="math inline">\(P\)</span> матриц оршино.</li>
+</ul>
+<p>Мөн <span class="math inline">\(T\)</span> операторын буюу <span class="math inline">\(A\)</span> матрицын Жорданы хэлбэр нь блокуудын дарааллаас бусдаар цорын ганц байна.</p>
+<p><em>Баталгаа.</em> Энэ баталгаа Филипповынх [Filippov]. <span class="math inline">\(V\)</span>-ийн хэмжээсээр индукц хэрэглэн <span class="math inline">\(T\)</span>-ийн дурын жинхэнэ инвариант дэд огторгуй дээрх хязгаарлалтын хувьд теорем үнэн гэж үзэж болно. Иймд <span class="math inline">\(V\)</span> нь <span class="math inline">\(r&gt;1\)</span> байх <span class="math inline">\(V_1\oplus\cdots\oplus V_r\)</span> жинхэнэ <span class="math inline">\(T\)</span>-инвариант дэд огторгуйнуудын шууд нийлбэр бол теорем <span class="math inline">\(T\)</span>-ийн хувьд үнэн.</p>
+<p><span class="math inline">\(i=1,\ldots,r\)</span> бүрд <span class="math inline">\(v_i\)</span> ерөнхийлсөн хувийн векторууд байгаа гэж үзье. <span class="math inline">\(V_i\)</span> нь <span class="math inline">\(x=v_i\)</span> үед Өгүүлэмж 4.7.1-ээр тодорхойлсон дэд огторгуй байг. Хэрэв <span class="math inline">\(V\)</span> нь <span class="math inline">\(V_1\oplus\cdots\oplus V_r\)</span> шууд нийлбэр бол теорем <span class="math inline">\(V\)</span>-ийн хувьд үнэн. Энэ үед <span class="math inline">\(v_1,\ldots,v_r\)</span> нь <span class="math inline">\(T\)</span>-ийн <em>Жорданы үүсгэгчид</em> гэж хэлнэ. Жорданы үүсгэгчдийн олонлог оршдогийг харуулна.</p>
+<p><em>Алхам 1.</em> <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(\lambda\)</span> хувийн утгыг сонгож <span class="math inline">\(T\)</span> операторыг <span class="math inline">\(T-\lambda I\)</span>-ээр солино. <span class="math inline">\(A\)</span> нь ямар нэг суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц бол мөн тэр суурьтай харьцуулсан <span class="math inline">\(T-\lambda I\)</span>-ийн матриц <span class="math inline">\(A-\lambda I\)</span> байна. <span class="math inline">\(A\)</span>, <span class="math inline">\(A-\lambda I\)</span> хоёрын нэг нь Жорданы хэлбэртэй бол нөгөө нь мөн Жорданы хэлбэртэй. Иймээс <span class="math inline">\(T\)</span>-г <span class="math inline">\(T-\lambda I\)</span>-ээр солихыг зөвшөөрнө. Ийнхүү сольсны дараа мөн <span class="math inline">\(T\)</span> гэж нэрлэх оператор маань тэг хувийн утгатай болно. Энэ нь тэмдэглэгээг хялбарчилна.</p>
+<p><em>Алхам 2.</em> <span class="math inline">\(0\)</span> нь <span class="math inline">\(T\)</span>-ийн хувийн утга гэж үзье. <span class="math inline">\(K_i\)</span>, <span class="math inline">\(U_i\)</span> нь <span class="math inline">\(T^i\)</span> операторын цөм ба дүрийг харгалзан тэмдэглэг. Тэгвэл <span class="math inline">\(K_1\subseteq K_2\subseteq\cdots\)</span>, <span class="math inline">\(U_1\supseteq U_2\supseteq\cdots\)</span>. <span class="math inline">\(V\)</span> төгсгөлөг хэмжээст тул дэд огторгуйн эдгээр гинж гүйцэд их <span class="math inline">\(m\)</span>-ээс эхлэн тогтмол болно. <span class="math inline">\(K_m=K_{m+1}=\cdots\)</span>, <span class="math inline">\(U_m=U_{m+1}=\cdots\)</span>. <span class="math inline">\(K=K_m\)</span>, <span class="math inline">\(U=U_m\)</span> гэе. <span class="math inline">\(K\)</span>, <span class="math inline">\(U\)</span> нь инвариант дэд огторгуй бөгөөд <span class="math inline">\(V\)</span> нь <span class="math inline">\(K\oplus U\)</span> шууд нийлбэр болохыг шалгана.</p>
+<p><span class="math inline">\(TK_m\subseteq K_{m-1}\subseteq K_m\)</span>, <span class="math inline">\(TU_m=U_{m+1}=U_m\)</span> тул дэд огторгуйнууд инвариант. <span class="math inline">\(V=K\oplus U\)</span> гэдгийг харуулахын тулд <span class="math inline">\(K\cap U=\{0\}\)</span> гэдгийг харуулахад хангалттай (Өгүүлэмж 4.3.1<strong>(b)</strong>-г хар). <span class="math inline">\(z\in K\cap U\)</span> байг. Тэгвэл <span class="math inline">\(T^mz=0\)</span> бөгөөд ямар нэг <span class="math inline">\(v\in V\)</span>-ийн хувьд <span class="math inline">\(z=T^mv\)</span>. Иймд <span class="math inline">\(T^{2m}v=0\)</span>, тэгэхээр <span class="math inline">\(v\in K_{2m}\)</span>. Гэтэл <span class="math inline">\(K_{2m}=K_m\)</span>. Иймээс <span class="math inline">\(T^mv=0\)</span>, өөрөөр хэлбэл <span class="math inline">\(z=0\)</span>.</p>
+<p><span class="math inline">\(T\)</span> нь тэг хувийн утгатай тул <span class="math inline">\(K\)</span> тэг дэд огторгуй биш. Иймээс <span class="math inline">\(U\)</span>-ийн хэмжээс <span class="math inline">\(V\)</span>-ийнхээс бага. Индукцийн таамаглалаар теорем <span class="math inline">\(T|_U\)</span>-ийн хувьд үнэн. Харамсалтай нь <span class="math inline">\(U\)</span> тэг байж болох тул <span class="math inline">\(K\)</span> дээр энэ үндэслэлийг хэрэглэж болохгүй. Иймээс <span class="math inline">\(T|_K\)</span>-д Жорданы хэлбэр оршдогийг батлах шаардлага үлдэнэ. <span class="math inline">\(V\)</span>-г <span class="math inline">\(K\)</span>-ээр, <span class="math inline">\(T\)</span>-г <span class="math inline">\(T|_K\)</span>-аар сольё.</p>
+<ul>
+<li>Ямар нэг эерэг бүхэл <span class="math inline">\(r\)</span>-ийн хувьд <span class="math inline">\(T^r\)</span> оператор тэг бол <span class="math inline">\(V\)</span> вектор огторгуй дээрх <span class="math inline">\(T\)</span> шугаман операторыг <em>нильпотент</em> гэнэ.</li>
+</ul>
+<p>Ингээд баталгааг нильпотент операторын тохиолдолд шилжүүллээ.</p>
+<p><em>Алхам 3.</em> <span class="math inline">\(T\)</span> операторыг нильпотент гэж үзье. Тэг биш вектор бүр <span class="math inline">\(0\)</span> хувийн утгатай ерөнхийлсөн хувийн вектор болно. <span class="math inline">\(N\)</span>, <span class="math inline">\(W\)</span> нь харгалзан <span class="math inline">\(T\)</span>-ийн цөм ба дүр байг. <span class="math inline">\(T\)</span> нильпотент тул <span class="math inline">\(N\ne\{0\}\)</span>. Иймээс <span class="math inline">\(W\)</span>-ийн хэмжээс <span class="math inline">\(V\)</span>-ийнхээс бага. Индукцээр операторын <span class="math inline">\(W\)</span> дээрх хязгаарлалтын хувьд теорем үнэн. Тэгэхээр <span class="math inline">\(T|_W\)</span>-ийн <span class="math inline">\(w_1,\ldots,w_r\)</span> Жорданы үүсгэгчид оршино. <span class="math inline">\(e_i\)</span> нь <span class="math inline">\(w_i\)</span>-ийн илтгэгч, <span class="math inline">\(W_i\)</span> нь Өгүүлэмж 4.7.1-ийн адил <span class="math inline">\(w_i\)</span> ерөнхийлсөн хувийн вектороор байгуулсан дэд огторгуйг тэмдэглэг. Иймд <span class="math inline">\(W=W_1\oplus\cdots\oplus W_r\)</span>.</p>
+<p><span class="math inline">\(i\)</span> бүрд <span class="math inline">\(Tv_i=w_i\)</span> байх <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(v_i\)</span> элементийг сонгоё. <span class="math inline">\(v_i\)</span>-ийн <span class="math inline">\(d_i\)</span> илтгэгч <span class="math inline">\(e_i+1\)</span>-тэй тэнцүү байна. <span class="math inline">\(V_i\)</span> нь (4.7.1)-ийн адил <span class="math inline">\(v_i\)</span> вектороор байгуулсан дэд огторгуйг тэмдэглэг. Тэгвэл <span class="math inline">\(TV_i=W_i\)</span>. <span class="math inline">\(U\)</span> нь <span class="math inline">\(V_1+\cdots+V_r\)</span> нийлбэр байг. <span class="math inline">\(V_i\)</span> бүр инвариант дэд огторгуй тул <span class="math inline">\(U\)</span> мөн инвариант. Одоо <span class="math inline">\(v_1,\ldots,v_r\)</span> нь <span class="math inline">\(T|_U\)</span> хязгаарлалтын Жорданы үүсгэгчид буюу <span class="math inline">\(V_i\)</span> дэд огторгуйнууд үл хамаарахыг шалгана.</p>
+<p>Хоёр зүйлийг анзааръя. Нэгдүгээрт, <span class="math inline">\(TV_i=W_i\)</span> учраас <span class="math inline">\(TU=W\)</span>. Хоёрдугаарт, <span class="math inline">\(V_i\cap N\subseteq W_i\)</span>. Лемм 4.7.2-оор <span class="math inline">\(V_i\cap N\)</span> нь сүүлчийн суурийн вектор <span class="math inline">\(T^{d_i-1}v_i\)</span>-ээр үүсгэгдсэн. <span class="math inline">\(d_i-1=e_i\)</span> эерэг тул <span class="math inline">\(T^{d_i-1}v_i\)</span> нь <span class="math inline">\(W_i\)</span> дүрд орно.</p>
+<p><span class="math inline">\(\widetilde v_i\in V_i\)</span> байх <span class="math inline">\(\widetilde v_1+\cdots+\widetilde v_r=0\)</span> хамаарал өгөгдсөн гэж үзье. Бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(\widetilde v_i=0\)</span> болохыг харуулах ёстой. <span class="math inline">\(\widetilde w_i=T\widetilde v_i\)</span> гэе. Тэгвэл <span class="math inline">\(\widetilde w_1+\cdots+\widetilde w_r=0\)</span>, мөн <span class="math inline">\(\widetilde w_i\in W_i\)</span>. <span class="math inline">\(W_i\)</span> дэд огторгуйнууд үл хамаарах тул бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(\widetilde w_i=0\)</span>. Иймээс <span class="math inline">\(T\widetilde v_i=0\)</span>, өөрөөр хэлбэл <span class="math inline">\(\widetilde v_i\in V_i\cap N\)</span>. Тэгэхээр <span class="math inline">\(\widetilde v_i\in W_i\)</span>. <span class="math inline">\(W_i\)</span> дэд огторгуйнууд үл хамаарах баримтыг дахин хэрэглэвэл бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(\widetilde v_i=0\)</span> гэж дүгнэнэ.</p>
+<p><em>Алхам 4.</em> <span class="math inline">\(T|_U\)</span>-ийн Жорданы үүсгэгчдийн <span class="math inline">\(\{v_1,\ldots,v_r\}\)</span> олонлогт <span class="math inline">\(N\)</span>-ийн зарим элементийг нэмээд <span class="math inline">\(T\)</span>-ийн Жорданы үүсгэгчдийн олонлог гаргаж болохыг харуулъя.</p>
+<p><span class="math inline">\(v\)</span> нь <span class="math inline">\(V\)</span>-ийн дурын элемент бөгөөд <span class="math inline">\(Tv=w\)</span> байг. <span class="math inline">\(TU=W\)</span> тул <span class="math inline">\(Tu=w\)</span> байх <span class="math inline">\(u\in U\)</span> оршино. Тэгвэл <span class="math inline">\(z=v-u\)</span> нь <span class="math inline">\(N\)</span>-д орно, мөн <span class="math inline">\(v=u+z\)</span>. Иймээс <span class="math inline">\(U+N=V\)</span>. Тийм учраас <span class="math inline">\(U\)</span>-ийн суурь дээр <span class="math inline">\(N\)</span>-ийн зарим <span class="math inline">\(z_1,\ldots,z_\ell\)</span> элементийг нэмж <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B\)</span> суурь болгон өргөтгөнө (Өгүүлэмж 3.4.16<strong>(a)</strong>-г хар). <span class="math inline">\(N'\)</span> нь <span class="math inline">\((z_1,\ldots,z_\ell)\)</span>-ээр үүсгэгдсэн огторгуй байг. Тэгвэл <span class="math inline">\(U\cap N'=\{0\}\)</span>, <span class="math inline">\(U+N'=V\)</span>. Иймээс <span class="math inline">\(V\)</span> нь <span class="math inline">\(U\oplus N'\)</span> шууд нийлбэр.</p>
+<p><span class="math inline">\(T\)</span> оператор <span class="math inline">\(N'\)</span> дээр тэг тул <span class="math inline">\(N'\)</span> инвариант дэд огторгуй. <span class="math inline">\(T|_{N'}\)</span>-ийн матриц нь Жорданы хэлбэртэй тэг матриц бөгөөд Жорданы блокууд нь <span class="math inline">\(1\times1\)</span> хэмжээтэй тэг матрицууд юм. Иймээс <span class="math inline">\(\{v_1,\ldots,v_r;z_1,\ldots,z_\ell\}\)</span> нь <span class="math inline">\(T\)</span>-ийн Жорданы үүсгэгчдийн олонлог. <span class="math inline">\(\square\)</span></p>
+<p>Хувийн утгууд мэдэгдэж байвал <span class="math inline">\(T\)</span> операторын Жорданы хэлбэрийг тогтооход хэцүү биш. Уг шинжилгээ хэлбэрийн цорын ганц байдлыг мөн батална. Гэхдээ <span class="math inline">\(V\)</span>-ийн тохирох суурийг олох ажил нүсэр байж болох тул боломжтой бол үүнээс зайлсхийх нь дээр.</p>
+<p>Жорданы хэлбэрийг тогтоохын тулд <span class="math inline">\(\lambda\)</span> хувийн утгыг сонгож <span class="math inline">\(T\)</span>-г <span class="math inline">\(T-\lambda I\)</span>-ээр сольж <span class="math inline">\(\lambda=0\)</span> тохиолдолд шилжинэ. <span class="math inline">\(K_i\)</span> нь <span class="math inline">\(T^i\)</span>-ийн цөм, <span class="math inline">\(k_i\)</span> нь <span class="math inline">\(K_i\)</span>-ийн хэмжээс байг. <span class="math inline">\(\lambda=0\)</span> байх ганц <span class="math inline">\(d\times d\)</span> хэмжээтэй Жорданы блокийн хувьд эдгээр хэмжээс нь <span class="math display">\[k_i^{\text{блок}}=\begin{cases}i,&amp;i\le d,\\d,&amp;i\ge d.\end{cases}\]</span> Ерөнхий <span class="math inline">\(T\)</span> операторын <span class="math inline">\(k_i\)</span> хэмжээсүүдийг <span class="math inline">\(\lambda=0\)</span> байх блок бүрийн <span class="math inline">\(k_i^{\text{блок}}\)</span> тоог нэмж олно. Иймд <span class="math inline">\(k_1\)</span> нь <span class="math inline">\(\lambda=0\)</span> байх блокуудын тоо, <span class="math inline">\(k_2-k_1\)</span> нь <span class="math inline">\(\lambda=0\)</span> бөгөөд хэмжээ нь <span class="math inline">\(d\ge2\)</span> байх блокуудын тоо гэх мэт.</p>
+<p>Хоёр энгийн жишээ өгье. <span class="math display">\[A=\begin{bmatrix}0&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;-1&amp;0\end{bmatrix},\qquad
+B=\begin{bmatrix}1&amp;-1&amp;1\\2&amp;-2&amp;2\\-1&amp;1&amp;-1\end{bmatrix}.\]</span> Энд <span class="math inline">\(A^3=0\)</span>, харин <span class="math inline">\(A^2\ne0\)</span>. <span class="math inline">\(v\)</span> нь <span class="math inline">\(A^2v\ne0\)</span> байх вектор, жишээ нь <span class="math inline">\(v=e_1\)</span> бол <span class="math inline">\((v,Tv,T^2v)\)</span> нь суурь болно. Жорданы хэлбэр нь ганц <span class="math inline">\(3\times3\)</span> блокоос бүрдэнэ.</p>
+<p>Харин <span class="math inline">\(B^2=0\)</span>. Дахин <span class="math inline">\(v=e_1\)</span> гэж авахад <span class="math inline">\((v,Tv)\)</span> олонлог үл хамаарах бөгөөд энэ нь <span class="math inline">\(2\times2\)</span> блок өгнө. Жорданы хэлбэрийг олохын тулд <span class="math inline">\(N\)</span>-ээс нэг вектор, жишээ нь <span class="math inline">\(v'=e_2+e_3\)</span>-ыг нэмэх хэрэгтэй. Энэ нь тэгтэй тэнцэх <span class="math inline">\(1\times1\)</span> блок өгнө. Хайж буй суурь <span class="math inline">\((v,Tv,v')\)</span> юм.</p>
+<p>Жорданы хэлбэрийг <span class="math inline">\(J=D+N\)</span> гэж бичих нь олонтаа ашигтай. Энд <span class="math inline">\(D\)</span> нь матрицын диагональ хэсэг, <span class="math inline">\(N\)</span> нь диагоналийн доорх хэсэг. Нэг Жорданы блокийн хувьд <span class="math inline">\(D=\lambda I\)</span>, <span class="math inline">\(N=J_0\)</span> байна. <span class="math inline">\(3\times3\)</span> блокийн хувьд доор үзүүлэв. <span class="math display">\[
+J_\lambda=\begin{bmatrix}\lambda&amp;&amp;\\1&amp;\lambda&amp;\\&amp;1&amp;\lambda\end{bmatrix}
+=\begin{bmatrix}\lambda&amp;&amp;\\0&amp;\lambda&amp;\\&amp;0&amp;\lambda\end{bmatrix}
++\begin{bmatrix}0&amp;&amp;\\1&amp;0&amp;\\&amp;1&amp;0\end{bmatrix}
+=\lambda I+J_0=D+N.
+\]</span> <span class="math inline">\(D\)</span>, <span class="math inline">\(N\)</span> солбицдог тул <span class="math inline">\(J=D+N\)</span> гэж бичих нь эвтэйхэн. <span class="math inline">\(J\)</span>-ийн зэргүүдийг биномын задаргаагаар тооцож болно. <span class="math display">\[J^r=(D+N)^r=D^r+\binom r1D^{r-1}N+\binom r2D^{r-2}N^2+\cdots.\tag{4.7.11}\]</span> <span class="math inline">\(J\)</span> нь <span class="math inline">\(n\times n\)</span> матриц бол <span class="math inline">\(N^n=0\)</span>. Иймээс энэ задаргаа хамгийн олондоо <span class="math inline">\(n\)</span> гишүүнтэй. Ганц блокийн хувьд томьёо <span class="math display">\[J^r=(\lambda I+J_0)^r=\lambda^rI+\binom r1\lambda^{r-1}J_0+\binom r2\lambda^{r-2}J_0^2+\cdots\tag{4.7.12}\]</span> болно.</p>
+<p><strong>Мөрдлөгөө 4.7.13.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст комплекс вектор огторгуйн шугаман оператор байг. Дараах нөхцөлүүд эквивалент.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span> нь диагональчлагдах оператор.</li>
+<li><strong>(b)</strong> Ерөнхийлсөн хувийн вектор бүр хувийн вектор.</li>
+<li><strong>(c)</strong> <span class="math inline">\(T\)</span>-ийн Жорданы хэлбэрийн бүх блок <span class="math inline">\(1\times1\)</span> хэмжээтэй.</li>
+</ul>
+<p>Төстэй өгүүлбэрүүд комплекс квадрат <span class="math inline">\(A\)</span> матрицын хувьд мөн үнэн.</p>
+<p><em>Баталгаа.</em> <strong>(a)</strong> <span class="math inline">\(\Rightarrow\)</span> <strong>(b)</strong>. <span class="math inline">\(T\)</span> диагональчлагддаг гэж үзье. Тухайлбал <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> диагональ элементтэй диагональ <span class="math inline">\(\Lambda\)</span> матриц байг. <span class="math inline">\(v\)</span> нь <span class="math inline">\(V\)</span> дэх ерөнхийлсөн хувийн вектор буюу ямар нэг <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(k&gt;0\)</span>-ийн хувьд <span class="math inline">\((T-\lambda)^kv=0\)</span> байг. <span class="math inline">\(T\)</span>-г <span class="math inline">\(T-\lambda\)</span>-аар сольж <span class="math inline">\(T^kv=0\)</span> тохиолдолд шилжье. <span class="math inline">\(X=(x_1,\ldots,x_n)^{\mathrm t}\)</span> нь <span class="math inline">\(v\)</span>-ийн координатын вектор байг. <span class="math inline">\(T^kv\)</span>-ийн координатууд <span class="math inline">\(\lambda_i^kx_i\)</span> байна. <span class="math inline">\(T^kv=0\)</span> тул <span class="math inline">\(\lambda_i=0\)</span> эсвэл <span class="math inline">\(x_i=0\)</span>. Аль ч тохиолдолд <span class="math inline">\(\lambda_ix_i=0\)</span>. Иймд <span class="math inline">\(Tv=0\)</span>.</p>
+<p><strong>(b)</strong> <span class="math inline">\(\Rightarrow\)</span> <strong>(c)</strong>. Эсрэг нөхцөлөөр батална. <span class="math inline">\(T\)</span>-ийн Жорданы хэлбэрт <span class="math inline">\(k&gt;1\)</span> байх <span class="math inline">\(k\times k\)</span> хэмжээтэй Жорданы блок байвал <span class="math inline">\(J_\lambda-\lambda I\)</span>-ийн (4.7.6) үйлчлэлээс хувийн вектор биш ерөнхийлсөн хувийн вектор байгааг харна. Иймээс <strong>(c)</strong> худал бол <strong>(b)</strong> мөн худал. Эцэст нь <strong>(c)</strong> <span class="math inline">\(\Rightarrow\)</span> <strong>(a)</strong> болох нь илэрхий. <span class="math inline">\(\square\)</span></p>
+<p>Жорданы хэлбэрийн нэг хэрэглээг үзье.</p>
+<p><strong>Теорем 4.7.14.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст комплекс <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. <span class="math inline">\(T\)</span>-ийн ямар нэг эерэг зэрэг адилтгал буюу <span class="math inline">\(T^r=I\)</span> бол <span class="math inline">\(T\)</span> диагональчлагдана.</p>
+<p><em>Баталгаа.</em> Ерөнхийлсөн хувийн вектор бүр хувийн вектор болохыг харуулахад хангалттай. Ингэхийн тулд <span class="math inline">\(v\ne0\)</span> бөгөөд <span class="math inline">\((T-\lambda I)^2v=0\)</span> гэж үзээд <span class="math inline">\((T-\lambda I)v=0\)</span> болохыг харуулна. <span class="math inline">\(\lambda\)</span> хувийн утга, <span class="math inline">\(T^r=I\)</span> учраас <span class="math inline">\(\lambda^r=1\)</span>. <span class="math inline">\(t^r-1\)</span> олон гишүүнтийг <span class="math inline">\(t-\lambda\)</span>-д хуваая. <span class="math display">\[t^r-1=(t^{r-1}+\lambda t^{r-2}+\cdots+\lambda^{r-2}t+\lambda^{r-1})(t-\lambda).\]</span> <span class="math inline">\(t\)</span>-ийн оронд <span class="math inline">\(T\)</span>-г орлуулж, операторуудыг <span class="math inline">\(v\)</span>-д хэрэглэнэ. <span class="math inline">\(w=(T-\lambda)v\)</span> гэе. <span class="math inline">\(T^r-I=0\)</span> тул <span class="math display">\[
+\begin{aligned}
+0=(T^r-I)v&amp;=(T^{r-1}+\lambda T^{r-2}+\cdots+\lambda^{r-2}T+\lambda^{r-1}I)(T-\lambda)v\\
+&amp;=(T^{r-1}+\lambda T^{r-2}+\cdots+\lambda^{r-2}T+\lambda^{r-1}I)w\\
+&amp;=r\lambda^{r-1}w.
+\end{aligned}
+\]</span> (Сүүлчийн тэнцэтгэлд <span class="math inline">\(Tw=\lambda w\)</span> гэдгийг ашигласан.) <span class="math inline">\(r\lambda^{r-1}w=0\)</span> тул <span class="math inline">\(w=0\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Энэ хэсгийн үр дүнг түр эргэн санацгаая. <span class="math inline">\(V\)</span> нь комплекс тоон дээрх вектор огторгуй гэсэн таамаглалыг хаана хэрэглэсэн бэ? Хариу нь характеристик олон гишүүнт хангалттай олон язгууртайг баталгаажуулахад л хэрэглэсэн явдал.</p>
+<p><strong>Мөрдлөгөө 4.7.15.</strong> <span class="math inline">\(V\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх төгсгөлөг хэмжээст вектор огторгуй, <span class="math inline">\(T\)</span> нь характеристик олон гишүүнт нь <span class="math inline">\(F\)</span> дээр шугаман үржигдэхүүнүүдэд задардаг <span class="math inline">\(V\)</span> дээрх шугаман оператор байг. Жорданы задралын Теорем 4.7.10 нь <span class="math inline">\(T\)</span>-ийн хувьд хүчинтэй. <span class="math inline">\(\square\)</span></p>
+<p>Баталгаа нь <span class="math inline">\(F=\mathbb C\)</span> тохиолдлын баталгаатай ижил.</p>
+<p><strong>Мөрдлөгөө 4.7.16.</strong> <span class="math inline">\(T\)</span> нь тэг характеристиктай <span class="math inline">\(F\)</span> талбар дээрх төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. Ямар нэг <span class="math inline">\(r\ge1\)</span>-ийн хувьд <span class="math inline">\(T^r=I\)</span> бөгөөд <span class="math inline">\(t^r-1\)</span> олон гишүүнт <span class="math inline">\(F\)</span> дээр шугаман үржигдэхүүнүүдэд задардаг гэж үзье. Тэгвэл <span class="math inline">\(T\)</span> диагональчлагдана. <span class="math inline">\(\square\)</span></p>
+<p>Тэг характеристикийн таамаглал Теорем 4.7.14-ийн баталгааны сүүлчийн алхамд хэрэгтэй. Тэр алхамд <span class="math inline">\(r\lambda^{r-1}w=0\)</span> хамаарлаас <span class="math inline">\(w=0\)</span> гэж дүгнэхийг хүссэн. Тэгээс ялгаатай характеристиктай үед теорем худал.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 140 47" width="180" role="img" aria-label="Ивонн Вердьегийн зурагт тааврын бүдүүвч"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 29q5-8 10-8 5 0 11 7l-3 4-9 3-9-4zm4-5 1-4 4 2 1-6 5 7m-9 2q5-3 9 0"></path><path d="M33 15q7-4 15-1m-15 4q8-4 16 0m-17 6q7-7 15 0-7-3-15 0zm24-9q7-4 15-1m-15 4q8-4 16 0m-17 6q7-7 15 0-7-3-15 0z"></path><path d="M81 16l3-2 8 16 7-16 8-10 2 2-8 13-6 16-4 3-4-4zm5 2 6 15"></path><path d="M116 40q-3-2 2-7l4-9q1-6 6-10 5-3 8 2 3 6-2 12l-5 5-4 7q-3 3-5 0m3-2 6-11q6-9 1-10-4 0-6 7m-3 9 4-4-1-4 3-3"></path></g><g fill="currentColor"><circle cx="39" cy="22" r="2"></circle><circle cx="62" cy="22" r="2"></circle></g></svg>
+<blockquote class="blockquote">
+<p>— Ивонн Вердье<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</blockquote>
+</section>
+<section id="дасгалууд" class="level2">
+<h2 class="anchored" data-anchor-id="дасгалууд">Дасгалууд</h2>
+<section id="р-хэсэг.-хэмжээсийн-томьёо" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-хэмжээсийн-томьёо">1-р хэсэг. Хэмжээсийн томьёо</h3>
+<p><strong>1.1.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\ell\times m\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times p\)</span> матриц байг. <span class="math inline">\(M\mapsto AMB\)</span> дүрэм <span class="math inline">\(m\times n\)</span> матрицын <span class="math inline">\(F^{m\times n}\)</span> огторгуйгаас <span class="math inline">\(F^{\ell\times p}\)</span> огторгуй руу шугаман хувиргалт тодорхойлдгийг батал.</p>
+<p><strong>1.2.</strong> <span class="math inline">\(v_1,\ldots,v_n\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн элементүүд байг. <span class="math inline">\(\varphi(X)=v_1x_1+\cdots+v_nx_n\)</span> дүрмээр тодорхойлсон <span class="math inline">\(\varphi:F^n\to V\)</span> дүрслэл шугаман хувиргалт болохыг батал.</p>
+<p><strong>1.3.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(m\times n\)</span> матриц байг. Хэмжээсийн томьёог ашиглан <span class="math inline">\(AX=0\)</span> шугаман системийн шийдийн огторгуйн хэмжээс дор хаяж <span class="math inline">\(n-m\)</span> болохыг батал.</p>
+<p><strong>1.4.</strong> Ранг нь <span class="math inline">\(1\)</span> байх <span class="math inline">\(m\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц бүр <span class="math inline">\(A=XY^{\mathrm t}\)</span> хэлбэртэй болохыг батал. Энд <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> нь харгалзан <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span> хэмжээст багана векторууд. Эдгээр вектор хэр зэрэг цорын ганц утгатай тодорхойлогдох вэ?</p>
+<p><strong>1.5.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span> нь <span class="math inline">\(F\)</span> талбар дээрх вектор огторгуйнууд байг. Векторын хосууд дээрх <span class="math inline">\((u,w)+(u',w')=(u+u',w+w')\)</span> ба <span class="math inline">\(c(u,w)=(cu,cw)\)</span> хоёр үйлдэл <span class="math inline">\(U\times W\)</span> үржвэр олонлогийг вектор огторгуй болгодгийг харуул. Үүнийг <em>үржвэр огторгуй</em> гэнэ.</li>
+<li><strong>(b)</strong> <span class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн дэд огторгуйнууд байг. <span class="math inline">\(T(u,w)=u+w\)</span> гэж тодорхойлсон <span class="math inline">\(T:U\times W\to V\)</span> дүрслэл шугаман хувиргалт болохыг харуул.</li>
+<li><strong>(c)</strong> <span class="math inline">\(T\)</span>-ийн хэмжээсийн томьёог <span class="math inline">\(V\)</span>-ийн дэд огторгуйнуудын хэмжээсээр илэрхийл.</li>
+</ul>
+</section>
+<section id="р-хэсэг.-шугаман-хувиргалтын-матриц" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-шугаман-хувиргалтын-матриц">2-р хэсэг. Шугаман хувиргалтын матриц</h3>
+<p><strong>2.1.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(2\times2\)</span> матриц байг. <span class="math inline">\(2\times2\)</span> матрицын <span class="math inline">\(F^{2\times2}\)</span> огторгуй дээрх <span class="math inline">\(T:M\mapsto AMB\)</span> операторын матрицыг <span class="math inline">\(F^{2\times2}\)</span>-ийн <span class="math inline">\((e_{11},e_{12},e_{21},e_{22})\)</span> суурьтай харьцуулан тодорхойл.</p>
+<p><strong>2.2.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(n\times n\)</span> матриц, <span class="math inline">\(V\)</span> нь <span class="math inline">\(n\)</span> хэмжээст мөр векторуудын огторгуй байг. «<span class="math inline">\(A\)</span>-гаар баруунаас үржүүлэх» шугаман операторын матриц <span class="math inline">\(V\)</span>-ийн стандарт суурьтай харьцуулахад ямар байх вэ?</p>
+<p><strong>2.3.</strong> <span class="math inline">\(y=x\)</span> шулууныг <span class="math inline">\(y=3x\)</span> шулуунд дүрсэлдэг бүх бодит <span class="math inline">\(2\times2\)</span> матрицыг ол.</p>
+<p><strong>2.4.</strong> Теорем 4.2.10<strong>(b)</strong>-г мөрийн болон баганын үйлдлийг ашиглан батал.</p>
+<p><strong>2.5.</strong><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <span class="math inline">\(A\)</span> нь <span class="math inline">\(r\)</span> рангтай <span class="math inline">\(m\times n\)</span> матриц, <span class="math inline">\(I\)</span> нь харгалзах мөрүүд нь үл хамаарах <span class="math inline">\(r\)</span> мөрийн индексийн олонлог, <span class="math inline">\(J\)</span> нь харгалзах баганууд нь үл хамаарах <span class="math inline">\(r\)</span> баганын индексийн олонлог байг. <span class="math inline">\(A\)</span>-гаас <span class="math inline">\(I\)</span> дэх мөрүүд болон <span class="math inline">\(J\)</span> дэх багануудыг авч гаргасан <span class="math inline">\(r\times r\)</span> дэд матрицыг <span class="math inline">\(M\)</span> гэе. <span class="math inline">\(M\)</span> урвуутай болохыг батал.</p>
+</section>
+<section id="р-хэсэг.-шугаман-операторууд" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-шугаман-операторууд">3-р хэсэг. Шугаман операторууд</h3>
+<p><strong>3.1.</strong> <span class="math inline">\(\mathbb R^n\)</span> дээр <span class="math display">\[T(x_1,\ldots,x_n)^{\mathrm t}=(x_1+x_n,x_2+x_{n-1},\ldots,x_n+x_1)^{\mathrm t}\]</span> гэж тодорхойлсон <span class="math inline">\(T\)</span> шугаман операторын цөм ба дүрийн хэмжээсийг ол.</p>
+<p><strong>3.2.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> нь <span class="math inline">\(c\ne0\)</span> байх бодит матриц байг. Элементар матрицаар коньюгацлах замаар «<span class="math inline">\(a\)</span>» элементийг тэг болгож болдгийг харуул.</li>
+<li><strong>(b)</strong> <span class="math inline">\(c=0\)</span> байх ямар матрицууд «<span class="math inline">\(a\)</span>» элемент нь тэгтэй матрицтай төсөөтэй вэ?</li>
+</ul>
+<p><strong>3.3.</strong> <span class="math inline">\(T:V\to V\)</span> нь хоёр хэмжээст огторгуй дээрх шугаман оператор бөгөөд скаляраар үржүүлэх үйлдэл биш гэж үзье. <span class="math inline">\((v,T(v))\)</span> нь <span class="math inline">\(V\)</span>-ийн суурь болох <span class="math inline">\(v\in V\)</span> вектор оршдогийг баталж, уг суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матрицыг дүрсэл.</p>
+<p><strong>3.4.</strong> <span class="math inline">\(B\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матриц байг. Бүх <span class="math inline">\(n\times n\)</span> матрицын огторгуй дээр <span class="math inline">\(T(A)=AB-BA\)</span> гэж тодорхойлсон <span class="math inline">\(T\)</span> шугаман оператор сингуляр гэсэн өгүүлбэрийг батал эсвэл няцаа.</p>
+</section>
+<section id="р-хэсэг.-хувийн-векторууд" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-хувийн-векторууд">4-р хэсэг. Хувийн векторууд</h3>
+<p><strong>4.1.</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуй дээрх шугаман оператор, <span class="math inline">\(\lambda\)</span> нь скаляр байг. <em>Хувийн огторгуй</em> <span class="math inline">\(V^{(\lambda)}\)</span> нь <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн векторууд болон тэг вектороос бүрдэх олонлог юм. <span class="math inline">\(V^{(\lambda)}\)</span> нь <span class="math inline">\(T\)</span>-инвариант дэд огторгуй болохыг батал.</p>
+<p><strong>4.2.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст <span class="math inline">\(V\)</span> вектор огторгуй дээрх шугаман оператор бөгөөд <span class="math inline">\(T^2\)</span> нь адилтгал оператор байг. <span class="math inline">\(V\)</span> дэх дурын <span class="math inline">\(v\)</span> векторын хувьд <span class="math inline">\(v-Tv\)</span> нь <span class="math inline">\(-1\)</span> хувийн утгатай хувийн вектор эсвэл тэг вектор болохыг батал. 4.1-р дасгалын тэмдэглэгээгээр <span class="math inline">\(V\)</span> нь <span class="math inline">\(V^{(1)}\)</span>, <span class="math inline">\(V^{(-1)}\)</span> хувийн огторгуйнуудын шууд нийлбэр болохыг батал.</li>
+<li><strong>(b)</strong> Энэ аргыг ерөнхийлж <span class="math inline">\(T^4=I\)</span> байх <span class="math inline">\(T\)</span> шугаман оператор нь комплекс вектор огторгуйг дөрвөн хувийн огторгуйн шууд нийлбэр болгон задалдгийг батал.</li>
+</ul>
+<p><strong>4.3.</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. <span class="math inline">\(W_1\)</span>, <span class="math inline">\(W_2\)</span> нь <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(T\)</span>-инвариант дэд огторгуйнууд бол <span class="math inline">\(W_1+W_2\)</span>, <span class="math inline">\(W_1\cap W_2\)</span> мөн <span class="math inline">\(T\)</span>-инвариант болохыг батал.</p>
+<p><strong>4.4.</strong> <span class="math inline">\(2\times2\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц нь <span class="math inline">\(2\)</span> хувийн утгатай <span class="math inline">\(v_1=(1,1)^{\mathrm t}\)</span> хувийн вектор, мөн <span class="math inline">\(3\)</span> хувийн утгатай <span class="math inline">\(v_2=(1,2)^{\mathrm t}\)</span> хувийн вектортой. <span class="math inline">\(A\)</span>-г тодорхойл.</p>
+<p><strong>4.5.</strong> Матриц нь дараах хэлбэртэй бодит шугаман операторын бүх инвариант дэд огторгуйг ол. <span class="math display">\[\text{(a) }\begin{bmatrix}1&amp;1\\&amp;1\end{bmatrix},\qquad
+\text{(b) }\begin{bmatrix}1&amp;&amp;\\&amp;2&amp;\\&amp;&amp;3\end{bmatrix}.\]</span></p>
+<p><strong>4.6.</strong> <span class="math inline">\(P\)</span> нь хамгийн ихдээ <span class="math inline">\(n\)</span> зэрэгтэй <span class="math inline">\(p(x)=a_0+a_1x+\cdots+a_nx^n\)</span> олон гишүүнтүүдийн бодит вектор огторгуй байг. <span class="math inline">\(\dfrac d{dx}\)</span> уламжлалыг <span class="math inline">\(P\)</span> дээрх шугаман оператор гэж үзэж <span class="math inline">\(D\)</span>-ээр тэмдэглэе.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(D\)</span> нь нильпотент оператор буюу гүйцэд их <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(D^k=0\)</span> болохыг батал.</li>
+<li><strong>(b)</strong> Тохиромжтой суурьтай харьцуулсан <span class="math inline">\(D\)</span>-ийн матрицыг ол.</li>
+<li><strong>(c)</strong> <span class="math inline">\(P\)</span>-ийн бүх <span class="math inline">\(D\)</span>-инвариант дэд огторгуйг тодорхойл.</li>
+</ul>
+<p><strong>4.7.</strong> <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> нь бодит <span class="math inline">\(2\times2\)</span> матриц байг. <span class="math inline">\(X\)</span> багана вектор нь <span class="math inline">\(A\)</span>-гаар зүүнээс үржүүлэх үйлдлийн хувийн вектор байх нөхцөл нь <span class="math inline">\(AX=Y\)</span> вектор <span class="math inline">\(X\)</span>-ийн скаляр үржвэр байх явдал. Энэ нь <span class="math inline">\(s=x_2/x_1\)</span> ба <span class="math inline">\(s'=y_2/y_1\)</span> налалтууд тэнцүү гэсэн үг.</p>
+<ul>
+<li><strong>(a)</strong> Энэ тэнцлийг илэрхийлэх <span class="math inline">\(s\)</span>-ийн тэгшитгэлийг ол.</li>
+<li><strong>(b)</strong> <span class="math inline">\(A\)</span>-гийн элементүүд эерэг бодит тоо гэж үзье. Нэгдүгээр мөчид нэг хувийн вектор, мөн хоёрдугаар мөчид нэг хувийн вектор байдгийг батал.</li>
+</ul>
+<p><strong>4.8.</strong> <span class="math inline">\(T\)</span> нь тэг биш вектор бүр нь хувийн вектор болдог төгсгөлөг хэмжээст вектор огторгуйн шугаман оператор байг. <span class="math inline">\(T\)</span> нь скаляраар үржүүлэх үйлдэл болохыг батал.</p>
+</section>
+<section id="р-хэсэг.-характеристик-олон-гишүүнт" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-характеристик-олон-гишүүнт">5-р хэсэг. Характеристик олон гишүүнт</h3>
+<p><strong>5.1.</strong> Дараах матрицуудын характеристик олон гишүүнт, комплекс хувийн утга ба хувийн векторуудыг ол. <span class="math display">\[
+\text{(a) }\begin{bmatrix}-2&amp;2\\-2&amp;3\end{bmatrix},\qquad
+\text{(b) }\begin{bmatrix}1&amp;i\\-i&amp;1\end{bmatrix},\qquad
+\text{(c) }\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}.
+\]</span></p>
+<p><strong>5.2.</strong> Доорх матрицын характеристик олон гишүүнт <span class="math inline">\(t^3-4t-1\)</span>. Дутуу элементүүдийг ол. <span class="math display">\[\begin{bmatrix}0&amp;1&amp;2\\1&amp;1&amp;0\\1&amp;*&amp;*\end{bmatrix}.\]</span></p>
+<p><strong>5.3.</strong> Дараах нөхцөлийг хангадаг <span class="math inline">\(T\)</span> шугаман оператор ямар комплекс хувийн утгатай байж болох вэ?</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T^r=I\)</span>.</li>
+<li><strong>(b)</strong> <span class="math inline">\(T^2-5T+6I=0\)</span>.</li>
+</ul>
+<p><strong>5.4.</strong> Дараах <span class="math inline">\(k\times k\)</span> матрицын характеристик олон гишүүнтийн рекурсив хамаарлыг олж, <span class="math inline">\(k\le5\)</span> үед олон гишүүнтийг тооц. <span class="math display">\[
+\begin{bmatrix}
+0&amp;1&amp;&amp;&amp;&amp;\\
+1&amp;0&amp;1&amp;&amp;&amp;\\
+&amp;1&amp;\ddots&amp;\ddots&amp;&amp;\\
+&amp;&amp;\ddots&amp;\ddots&amp;\ddots&amp;\\
+&amp;&amp;&amp;\ddots&amp;\ddots&amp;1\\
+&amp;&amp;&amp;&amp;1&amp;0
+\end{bmatrix}.
+\]</span></p>
+<p><strong>5.5.</strong> Ямар бодит <span class="math inline">\(2\times2\)</span> матриц бодит хувийн утгатай вэ? Диагоналиас гадуурх хоёр элемент ижил тэмдэгтэй бол хувийн утгууд бодит болохыг батал.</p>
+<p><strong>5.6.</strong> <span class="math inline">\(V\)</span> нь <span class="math inline">\((v_0,\ldots,v_n)\)</span> суурьтай вектор огторгуй, <span class="math inline">\(a_0,\ldots,a_n\)</span> нь скалярууд байг. <span class="math inline">\(i&lt;n\)</span> үед <span class="math inline">\(T(v_i)=v_{i+1}\)</span>, мөн <span class="math inline">\(T(v_n)=a_0v_0+a_1v_1+\cdots+a_nv_n\)</span> дүрмээр <span class="math inline">\(V\)</span> дээр <span class="math inline">\(T\)</span> шугаман оператор тодорхойл. Өгөгдсөн суурьтай харьцуулсан <span class="math inline">\(T\)</span>-ийн матриц болон характеристик олон гишүүнтийг ол.</p>
+<p><strong>5.7.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(A^{\mathrm t}\)</span> хоёр ижил хувийн векторуудтай юу? Ижил хувийн утгуудтай юу?</p>
+<p><strong>5.8.</strong> <span class="math inline">\(A=(a_{ij})\)</span> нь <span class="math inline">\(3\times3\)</span> матриц байг. Характеристик олон гишүүнт дэх <span class="math inline">\(t\)</span>-ийн коэффициент нь ижил индекс бүхий мөр, багануудаас авсан дараах <span class="math inline">\(2\times2\)</span> миноруудын нийлбэр болохыг батал. <span class="math display">\[
+\det\begin{bmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{bmatrix}
++\det\begin{bmatrix}a_{11}&amp;a_{13}\\a_{31}&amp;a_{33}\end{bmatrix}
++\det\begin{bmatrix}a_{22}&amp;a_{23}\\a_{32}&amp;a_{33}\end{bmatrix}.
+\]</span></p>
+<p><strong>5.9.</strong> Бүх <span class="math inline">\(m\times n\)</span> матрицын <span class="math inline">\(F^{m\times n}\)</span> огторгуй дээр <span class="math inline">\(m\times m\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицаар зүүнээс үржүүлэх шугаман операторыг авч үз. Энэ операторын мөр болон тодорхойлогчийг тодорхойл.</p>
+<p><strong>5.10.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times n\)</span> матрицууд байг. <span class="math inline">\(F^{n\times n}\)</span> огторгуй дээр <span class="math inline">\(M\mapsto AMB\)</span> дүрмээр тодорхойлсон операторын мөр болон тодорхойлогчийг ол.</p>
+</section>
+<section id="р-хэсэг.-гурвалжин-ба-диагональ-хэлбэрүүд" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-гурвалжин-ба-диагональ-хэлбэрүүд">6-р хэсэг. Гурвалжин ба диагональ хэлбэрүүд</h3>
+<p><strong>6.1.</strong> <span class="math inline">\(A\)</span> нь характеристик олон гишүүнт нь шугаман үржигдэхүүнүүдэд задардаг <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(p(t)=(t-\lambda_1)\cdots(t-\lambda_n)\)</span>. <span class="math inline">\(\operatorname{tr}A=\lambda_1+\cdots+\lambda_n\)</span>, <span class="math inline">\(\det A=\lambda_1\cdots\lambda_n\)</span> болохыг батал.</p>
+<p><strong>6.2.</strong> Комплекс <span class="math inline">\(n\times n\)</span> матриц <span class="math inline">\(A\)</span> нь ялгаатай <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> хувийн утгатай бөгөөд <span class="math inline">\(v_1,\ldots,v_n\)</span> нь эдгээр хувийн утгад харгалзах хувийн векторууд байг.</p>
+<ul>
+<li><strong>(a)</strong> Хувийн вектор бүр <span class="math inline">\(v_i\)</span> векторуудын аль нэгийн скаляр үржвэр болохыг харуул.</li>
+<li><strong>(b)</strong> Хувийн утгууд, хувийн векторуудаас матрицыг хэрхэн сэргээн олохыг харуул.</li>
+</ul>
+<p><strong>6.3.</strong> <span class="math inline">\(T\)</span> нь ижил <span class="math inline">\(\lambda\)</span> хувийн утгатай, шугаман үл хамаарах хоёр хувийн вектортой шугаман оператор байг. <span class="math inline">\(\lambda\)</span> нь <span class="math inline">\(T\)</span>-ийн характеристик олон гишүүнтийн давхар язгуур болохыг батал.</p>
+<p><strong>6.4.</strong> <span class="math inline">\(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\)</span> байг. <span class="math inline">\(P^{-1}AP\)</span> нь диагональ байх <span class="math inline">\(P\)</span> матриц олж, <span class="math inline">\(A^{30}\)</span> матрицын томьёог ол.</p>
+<p><strong>6.5.</strong> Тохиолдол бүрд <span class="math inline">\(P^{-1}AP\)</span> диагональ болох комплекс <span class="math inline">\(P\)</span> матрицыг ол. <span class="math display">\[
+\text{(a) }\begin{bmatrix}1&amp;i\\-i&amp;1\end{bmatrix},\qquad
+\text{(b) }\begin{bmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{bmatrix},\qquad
+\text{(c) }\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}.
+\]</span></p>
+<p><strong>6.6.</strong> <span class="math inline">\(A\)</span> диагональчлагддаг гэж үзье. Тусгай шугаман бүлгийн <span class="math inline">\(P\)</span> матрицаар диагональчилж болох уу?</p>
+<p><strong>6.7.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times n\)</span> матрицууд бөгөөд <span class="math inline">\(A\)</span> сингуляр биш бол <span class="math inline">\(AB\)</span> нь <span class="math inline">\(BA\)</span>-тай төсөөтэй болохыг батал.</p>
+<p><strong>6.8.</strong> Ямар нэг эерэг <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(T^k=0\)</span> бол <span class="math inline">\(T\)</span> шугаман оператор нильпотент. <span class="math inline">\(T\)</span> нильпотент байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(T\)</span>-ийн матриц дээд гурвалжин бөгөөд диагоналийн элементүүд нь тэг болох <span class="math inline">\(V\)</span>-ийн суурь орших явдал гэдгийг батал.</p>
+<p><strong>6.9.</strong> <span class="math inline">\(A^2=I\)</span> байх бүх бодит <span class="math inline">\(2\times2\)</span> матрицыг олж, <span class="math inline">\(\mathbb R^2\)</span> дээр зүүнээс үржүүлэхэд хэрхэн үйлчлэхийг геометрийн утгаар дүрсэл.</p>
+<p><strong>6.10.</strong> <span class="math inline">\(M\)</span> нь диагональ дээрээ хоёр блоктой <span class="math inline">\(M=\begin{bmatrix}A&amp;0\\0&amp;D\end{bmatrix}\)</span> матриц байг. <span class="math inline">\(M\)</span> диагональчлагдах зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(A\)</span>, <span class="math inline">\(D\)</span> хоёул диагональчлагдах явдал гэдгийг батал.</p>
+<p><strong>6.11.</strong> <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\)</span> нь <span class="math inline">\(\lambda\)</span> хувийн утгатай <span class="math inline">\(2\times2\)</span> матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\((b,\lambda-a)^{\mathrm t}\)</span> вектор тэг биш бол хувийн вектор болохыг харуул.</li>
+<li><strong>(b)</strong> <span class="math inline">\(b\ne0\)</span> бөгөөд <span class="math inline">\(A\)</span> ялгаатай хувийн утгуудтай гэж үзээд <span class="math inline">\(P^{-1}AP\)</span> нь диагональ байх <span class="math inline">\(P\)</span> матрицыг ол.</li>
+</ul>
+</section>
+<section id="р-хэсэг.-жорданы-хэлбэр" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-жорданы-хэлбэр">7-р хэсэг. Жорданы хэлбэр</h3>
+<p><strong>7.1.</strong> <span class="math inline">\(\begin{bmatrix}1&amp;1&amp;0\\0&amp;1&amp;0\\0&amp;1&amp;1\end{bmatrix}\)</span> матрицын Жорданы хэлбэрийг тодорхойл.</p>
+<p><strong>7.2.</strong> <span class="math inline">\(A=\begin{bmatrix}1&amp;1&amp;1\\-1&amp;-1&amp;-1\\1&amp;1&amp;1\end{bmatrix}\)</span> нь <em>идемпотент матриц</em>, өөрөөр хэлбэл <span class="math inline">\(A^2=A\)</span> болохыг баталж, Жорданы хэлбэрийг ол.</p>
+<p><strong>7.3.</strong> <span class="math inline">\(V\)</span> нь <span class="math inline">\(5\)</span> хэмжээст комплекс вектор огторгуй, <span class="math inline">\(T\)</span> нь <span class="math inline">\(V\)</span> дээрх характеристик олон гишүүнт нь <span class="math inline">\((t-\lambda)^5\)</span> байх шугаман оператор байг. <span class="math inline">\(T-\lambda I\)</span> операторын ранг <span class="math inline">\(2\)</span> гэж үзье. <span class="math inline">\(T\)</span>-ийн боломжит Жорданы хэлбэрүүд юу вэ?</p>
+<p><strong>7.4.</strong></p>
+<ul>
+<li><strong>(a)</strong> Характеристик олон гишүүнт нь <span class="math inline">\((t+2)^2(t-5)^3\)</span> байх матрицын боломжит бүх Жорданы хэлбэрийг тодорхойл.</li>
+<li><strong>(b)</strong> Характеристик олон гишүүнт нь <span class="math inline">\((t+2)^2(t-5)^3\)</span> бөгөөд <span class="math inline">\(-2\)</span> хувийн утгын хувийн огторгуй нэг хэмжээст, <span class="math inline">\(5\)</span> хувийн утгын хувийн огторгуй хоёр хэмжээст бол матриц ямар Жорданы хэлбэртэй байж болох вэ?</li>
+</ul>
+<p><strong>7.5.</strong> Бүх хувийн вектор нь нэг векторын скаляр үржвэр болох <span class="math inline">\(A\)</span> матрицын Жорданы хэлбэр юу вэ?</p>
+<p><strong>7.6.</strong> Жорданы хэлбэр нь нэг блокоос бүрдэх шугаман операторын бүх инвариант дэд огторгуйг тодорхойл.</p>
+<p><strong>7.7.</strong> <span class="math inline">\(A^2=A\)</span> байх комплекс квадрат <span class="math inline">\(A\)</span> матриц бүр диагональчлагдах уу?</p>
+<p><strong>7.8.</strong> Комплекс квадрат <span class="math inline">\(A\)</span> матриц бүр өөрийн хөрвүүлсэн матрицтай төсөөтэй юу?</p>
+<p><strong>7.9.</strong> Элементүүд нь <span class="math inline">\(\mathbb F_p\)</span>-д ордог, ямар нэг зэрэг нь нэгж матрицтай тэнцүү, <span class="math inline">\(\mathbb F_p\)</span> дотор хувийн утгатай боловч диагональчлагддаггүй <span class="math inline">\(2\times2\)</span> матриц ол.</p>
+</section>
+<section id="төрөл-бүрийн-бодлого" class="level3">
+<h3 class="anchored" data-anchor-id="төрөл-бүрийн-бодлого">Төрөл бүрийн бодлого</h3>
+<p><strong>M.1.</strong> <span class="math inline">\(v=(a_1,\ldots,a_n)\)</span> нь бодит мөр вектор байг. <span class="math inline">\(v\)</span>-ийн элементүүдийг боломжит бүх аргаар сэлгэж гаргасан мөрүүдтэй <span class="math inline">\(n!\times n\)</span> хэмжээтэй <span class="math inline">\(M\)</span> матрицыг байгуулж болно. Мөрүүдийг дурын дарааллаар жагсааж болно. Жишээ нь <span class="math inline">\(n=3\)</span> үед <span class="math inline">\(M\)</span> нь <span class="math display">\[\begin{bmatrix}
+a_1&amp;a_2&amp;a_3\\
+a_1&amp;a_3&amp;a_2\\
+a_2&amp;a_3&amp;a_1\\
+a_2&amp;a_1&amp;a_3\\
+a_3&amp;a_1&amp;a_2\\
+a_3&amp;a_2&amp;a_1
+\end{bmatrix}\]</span> байж болно. Ийм матрицын боломжит рангуудыг тодорхойл.</p>
+<p><strong>M.2.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(n\)</span> ялгаатай <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> хувийн утгатай комплекс <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(\lambda_1\)</span> хамгийн их модультай хувийн утга, өөрөөр хэлбэл бүх <span class="math inline">\(i&gt;1\)</span>-ийн хувьд <span class="math inline">\(|\lambda_1|&gt;|\lambda_i|\)</span> гэж үзье.</p>
+<ul>
+<li><strong>(a)</strong> Ихэнх <span class="math inline">\(X\)</span> векторын хувьд <span class="math inline">\(X_k=\lambda_1^{-k}A^kX\)</span> дараалал <span class="math inline">\(\lambda_1\)</span> хувийн утгатай хувийн вектор руу нийлдэгийг баталж, энэ нь үнэн байх <span class="math inline">\(X\)</span>-д тавих нөхцөлийг нарийн дүрсэл.</li>
+<li><strong>(b)</strong> <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> хувийн утгуудыг ялгаатай гэж таамаглалгүйгээр мөн адил батал.</li>
+</ul>
+<p><strong>M.3.</strong> M.2-р дасгалд тулгуурласан аргаар <span class="math inline">\(\begin{bmatrix}3&amp;1\\3&amp;4\end{bmatrix}\)</span> матрицын хамгийн их хувийн утгыг гурван орны нарийвчлалтай тооц.</p>
+<p><strong>M.4.</strong> <span class="math inline">\(X=(x_1,x_2,\ldots)\)</span> нь төгсгөлгүй бодит мөр вектор, <span class="math inline">\(A=(a_{ij})\)</span>, <span class="math inline">\(0&lt;i,j&lt;\infty\)</span> нь төгсгөлгүй бодит матриц бол <span class="math inline">\(XA\)</span> матрицын үржвэрийг тодорхойлж болох ч байж болно, болохгүй ч байж болно. Ямар <span class="math inline">\(A\)</span>-гийн хувьд бүх төгсгөлгүй мөр векторын <span class="math inline">\(\mathbb R^\infty\)</span> огторгуй (3.7.1) дээр баруунаас үржүүлэхийг тодорхойлж болох вэ? <span class="math inline">\(Z\)</span> огторгуй (3.7.2) дээр ямар байх вэ?</p>
+<p><strong>*M.5.</strong> <span class="math inline">\(\varphi:F^n\to F^m\)</span> нь <span class="math inline">\(m\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицаар зүүнээс үржүүлэх дүрслэл байг.</p>
+<ul>
+<li><strong>(a)</strong> Дараах нөхцөлүүд эквивалент болохыг батал.
+<ul>
+<li><span class="math inline">\(A\)</span> нь баруун урвуутай, өөрөөр хэлбэл <span class="math inline">\(AB=I\)</span> байх <span class="math inline">\(B\)</span> матрицтай.</li>
+<li><span class="math inline">\(\varphi\)</span> сюръекц.</li>
+<li><span class="math inline">\(A\)</span>-гийн ранг <span class="math inline">\(m\)</span>.</li>
+</ul></li>
+<li><strong>(b)</strong> Дараах нөхцөлүүд эквивалент болохыг батал.
+<ul>
+<li><span class="math inline">\(A\)</span> нь зүүн урвуутай, өөрөөр хэлбэл <span class="math inline">\(BA=I\)</span> байх <span class="math inline">\(B\)</span> матрицтай.</li>
+<li><span class="math inline">\(\varphi\)</span> инъекц.</li>
+<li><span class="math inline">\(A\)</span>-гийн ранг <span class="math inline">\(n\)</span>.</li>
+</ul></li>
+</ul>
+<p><strong>M.6.</strong> Характеристик олон гишүүнт ашиглалгүйгээр <span class="math inline">\(n\)</span> хэмжээст вектор огторгуй дээрх шугаман оператор хамгийн олондоо <span class="math inline">\(n\)</span> ялгаатай хувийн утгатай болохыг батал.</p>
+<p><strong>*M.7.</strong> <em>(Операторын зэргүүд.)</em> <span class="math inline">\(T\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн шугаман оператор байг. <span class="math inline">\(K_r\)</span>, <span class="math inline">\(W_r\)</span> нь харгалзан <span class="math inline">\(T^r\)</span>-ийн цөм ба дүрийг тэмдэглэг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(K_1\subseteq K_2\subseteq\cdots\)</span>, мөн <span class="math inline">\(W_1\supseteq W_2\supseteq\cdots\)</span> болохыг харуул.</li>
+<li><strong>(b)</strong> <span class="math inline">\(r\)</span>-ийн тодорхой нэг утгад дараах нөхцөлүүд биелж ч болно, биелэхгүй ч байж болно. <span class="math display">\[(1)\ K_r=K_{r+1},\qquad (2)\ W_r=W_{r+1},\qquad (3)\ W_r\cap K_1=\{0\},\qquad (4)\ W_1+K_r=V.\]</span> <span class="math inline">\(V\)</span> төгсгөлөг хэмжээст үед (1)–(4) нөхцөлүүдийн хоорондох бүх импликацыг ол.</li>
+<li><strong>(c)</strong> <span class="math inline">\(V\)</span> төгсгөлгүй хэмжээст үед мөн адил шинжил.</li>
+</ul>
+<p><strong>M.8.</strong> <span class="math inline">\(T\)</span> нь төгсгөлөг хэмжээст комплекс <span class="math inline">\(V\)</span> вектор огторгуй дээрх шугаман оператор байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(\lambda\)</span> нь <span class="math inline">\(T\)</span>-ийн хувийн утга, <span class="math inline">\(V_\lambda\)</span> нь <span class="math inline">\(\lambda\)</span> хувийн утгатай ерөнхийлсөн хувийн векторууд болон тэг векторын олонлог байг. <span class="math inline">\(V_\lambda\)</span> нь <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(T\)</span>-инвариант дэд огторгуй болохыг батал. (Уг дэд огторгуйг <em>ерөнхийлсөн хувийн огторгуй</em> гэнэ.)</li>
+<li><strong>(b)</strong> <span class="math inline">\(V\)</span> нь ерөнхийлсөн хувийн огторгуйнуудынхаа шууд нийлбэр болохыг батал.</li>
+</ul>
+<p><strong>M.9.</strong> <span class="math inline">\(V\)</span> нь төгсгөлөг хэмжээст вектор огторгуй байг. <span class="math inline">\(T^2=T\)</span> бол <span class="math inline">\(T:V\to V\)</span> шугаман операторыг <em>проекц</em> гэнэ. (Заавал «ортогональ проекц» байх албагүй.) <span class="math inline">\(K\)</span>, <span class="math inline">\(W\)</span> нь <span class="math inline">\(T\)</span> шугаман операторын цөм ба дүр байг. Дараахыг батал.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(T\)</span> нь <span class="math inline">\(W\)</span> дээрх проекц байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(T\)</span>-ийн <span class="math inline">\(W\)</span> дээрх хязгаарлалт адилтгал дүрслэл байх явдал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(T\)</span> проекц бол <span class="math inline">\(V\)</span> нь <span class="math inline">\(W\oplus K\)</span> шууд нийлбэр.</li>
+<li><strong>(c)</strong> <span class="math inline">\(T\)</span> проекцын мөр нь түүний рангтай тэнцүү.</li>
+</ul>
+<p><strong>M.10.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь харгалзан <span class="math inline">\(m\times n\)</span>, <span class="math inline">\(n\times m\)</span> матрицууд байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(\lambda\)</span> нь <span class="math inline">\(m\times m\)</span> хэмжээтэй <span class="math inline">\(AB\)</span> матрицын тэг биш хувийн утга бол <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(BA\)</span> матрицын хувийн утга мөн болохыг батал. <span class="math inline">\(\lambda=0\)</span> үед энэ нь заавал үнэн биш болохыг жишээгээр харуул.</li>
+<li><strong>(b)</strong> <span class="math inline">\(I_m-AB\)</span> урвуутай байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(I_n-BA\)</span> урвуутай байх явдал гэдгийг батал.</li>
+</ul>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Герман хэлний «eigen» үг ойролцоогоор «шинж чанарыг илтгэх» гэсэн утгатай. Хувийн вектор, хувийн утгыг заримдаа характеристик вектор, характеристик утга гэдэг.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Энэ зурагт тааврын талаар асуусан олон цахим захиа надад ирсэн. Антропологич Ивонн болон түүний нөхөр, математикч Жан-Луи хоёр миний дотнын найзууд байсан бөгөөд 1989 онд харамсалтайгаар нас барсан. Тэдний дурсгалд зориулж эш татсан хүмүүсийн дунд Ивонныг оруулсан. Валентины мэндчилгээний түүх нь Ивонны олон сонирхлын нэг байв. Тэр энэ зурагт тааврыг Валентины мэндчилгээ болгон илгээсэн юм.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Роберт ДеМарко санал болгосон.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./3.html" class="pagination-link" aria-label="3-р бүлэг. Вектор огторгуй">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3-р бүлэг. Вектор огторгуй</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
