@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; {.unnumbered}Вектор огторгуй – Алгебр</title>
+<title>1&nbsp; 3.1 \mathbb R^n-ийн дэд огторгуйнууд – Алгебр</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -292,7 +292,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./3.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">{.unnumbered}Вектор огторгуй</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./3.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">3.1 <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд огторгуйнууд</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -333,19 +333,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Матриц</span></a>
+ <span class="menu-text">2. Матриц</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Бүлэг</span></a>
+ <span class="menu-text">2. Бүлэг</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./3.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">{.unnumbered}Вектор огторгуй</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">3.1 <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд огторгуйнууд</span></span></a>
   </div>
 </li>
     </ul>
@@ -358,25 +358,24 @@ window.Quarto = {
     <h2 id="toc-title">Дэд гарчиг</h2>
    
   <ul>
-  <li><a href="#mathbb-rn-ийн-дэд-огторгуйнууд" id="toc-mathbb-rn-ийн-дэд-огторгуйнууд" class="nav-link active" data-scroll-target="#mathbb-rn-ийн-дэд-огторгуйнууд"><span class="header-section-number">1.1</span> 3.1 <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд огторгуйнууд</a></li>
-  <li><a href="#талбарууд" id="toc-талбарууд" class="nav-link" data-scroll-target="#талбарууд"><span class="header-section-number">1.2</span> 3.2 Талбарууд</a></li>
-  <li><a href="#вектор-огторгуйнууд" id="toc-вектор-огторгуйнууд" class="nav-link" data-scroll-target="#вектор-огторгуйнууд"><span class="header-section-number">1.3</span> 3.3 Вектор огторгуйнууд</a></li>
-  <li><a href="#суурь-ба-хэмжээс" id="toc-суурь-ба-хэмжээс" class="nav-link" data-scroll-target="#суурь-ба-хэмжээс"><span class="header-section-number">1.4</span> 3.4 Суурь ба хэмжээс</a></li>
-  <li><a href="#сууриар-тооцоо-хийх" id="toc-сууриар-тооцоо-хийх" class="nav-link" data-scroll-target="#сууриар-тооцоо-хийх"><span class="header-section-number">1.5</span> 3.5 Сууриар тооцоо хийх</a>
+  <li><a href="#талбарууд" id="toc-талбарууд" class="nav-link active" data-scroll-target="#талбарууд"><span class="header-section-number">1.1</span> 3.2 Талбарууд</a></li>
+  <li><a href="#вектор-огторгуйнууд" id="toc-вектор-огторгуйнууд" class="nav-link" data-scroll-target="#вектор-огторгуйнууд"><span class="header-section-number">1.2</span> 3.3 Вектор огторгуйнууд</a></li>
+  <li><a href="#суурь-ба-хэмжээс" id="toc-суурь-ба-хэмжээс" class="nav-link" data-scroll-target="#суурь-ба-хэмжээс"><span class="header-section-number">1.3</span> 3.4 Суурь ба хэмжээс</a></li>
+  <li><a href="#сууриар-тооцоо-хийх" id="toc-сууриар-тооцоо-хийх" class="nav-link" data-scroll-target="#сууриар-тооцоо-хийх"><span class="header-section-number">1.4</span> 3.5 Сууриар тооцоо хийх</a>
   <ul class="collapse">
-  <li><a href="#суурь-солих" id="toc-суурь-солих" class="nav-link" data-scroll-target="#суурь-солих"><span class="header-section-number">1.5.1</span> Суурь солих</a></li>
+  <li><a href="#суурь-солих" id="toc-суурь-солих" class="nav-link" data-scroll-target="#суурь-солих"><span class="header-section-number">1.4.1</span> Суурь солих</a></li>
   </ul></li>
-  <li><a href="#шууд-нийлбэрүүд" id="toc-шууд-нийлбэрүүд" class="nav-link" data-scroll-target="#шууд-нийлбэрүүд"><span class="header-section-number">1.6</span> 3.6 Шууд нийлбэрүүд</a></li>
-  <li><a href="#төгсгөлгүй-хэмжээст-огторгуйнууд" id="toc-төгсгөлгүй-хэмжээст-огторгуйнууд" class="nav-link" data-scroll-target="#төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.7</span> 3.7 Төгсгөлгүй хэмжээст огторгуйнууд</a></li>
-  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд"><span class="header-section-number">1.8</span> Дасгалууд</a>
+  <li><a href="#шууд-нийлбэрүүд" id="toc-шууд-нийлбэрүүд" class="nav-link" data-scroll-target="#шууд-нийлбэрүүд"><span class="header-section-number">1.5</span> 3.6 Шууд нийлбэрүүд</a></li>
+  <li><a href="#төгсгөлгүй-хэмжээст-огторгуйнууд" id="toc-төгсгөлгүй-хэмжээст-огторгуйнууд" class="nav-link" data-scroll-target="#төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.6</span> 3.7 Төгсгөлгүй хэмжээст огторгуйнууд</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд"><span class="header-section-number">1.7</span> Дасгалууд</a>
   <ul class="collapse">
-  <li><a href="#р-хэсэг.-талбарууд" id="toc-р-хэсэг.-талбарууд" class="nav-link" data-scroll-target="#р-хэсэг.-талбарууд"><span class="header-section-number">1.8.1</span> 2-р хэсэг. Талбарууд</a></li>
-  <li><a href="#р-хэсэг.-вектор-огторгуйнууд" id="toc-р-хэсэг.-вектор-огторгуйнууд" class="nav-link" data-scroll-target="#р-хэсэг.-вектор-огторгуйнууд"><span class="header-section-number">1.8.2</span> 3-р хэсэг. Вектор огторгуйнууд</a></li>
-  <li><a href="#р-хэсэг.-суурь-ба-хэмжээс" id="toc-р-хэсэг.-суурь-ба-хэмжээс" class="nav-link" data-scroll-target="#р-хэсэг.-суурь-ба-хэмжээс"><span class="header-section-number">1.8.3</span> 4-р хэсэг. Суурь ба хэмжээс</a></li>
-  <li><a href="#р-хэсэг.-сууриар-тооцоо-хийх" id="toc-р-хэсэг.-сууриар-тооцоо-хийх" class="nav-link" data-scroll-target="#р-хэсэг.-сууриар-тооцоо-хийх"><span class="header-section-number">1.8.4</span> 5-р хэсэг. Сууриар тооцоо хийх</a></li>
-  <li><a href="#р-хэсэг.-шууд-нийлбэрүүд" id="toc-р-хэсэг.-шууд-нийлбэрүүд" class="nav-link" data-scroll-target="#р-хэсэг.-шууд-нийлбэрүүд"><span class="header-section-number">1.8.5</span> 6-р хэсэг. Шууд нийлбэрүүд</a></li>
-  <li><a href="#р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" id="toc-р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" class="nav-link" data-scroll-target="#р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.8.6</span> 7-р хэсэг. Төгсгөлгүй хэмжээст огторгуйнууд</a></li>
-  <li><a href="#төрөл-бүрийн-бодлого" id="toc-төрөл-бүрийн-бодлого" class="nav-link" data-scroll-target="#төрөл-бүрийн-бодлого"><span class="header-section-number">1.8.7</span> Төрөл бүрийн бодлого</a></li>
+  <li><a href="#р-хэсэг.-талбарууд" id="toc-р-хэсэг.-талбарууд" class="nav-link" data-scroll-target="#р-хэсэг.-талбарууд"><span class="header-section-number">1.7.1</span> 2-р хэсэг. Талбарууд</a></li>
+  <li><a href="#р-хэсэг.-вектор-огторгуйнууд" id="toc-р-хэсэг.-вектор-огторгуйнууд" class="nav-link" data-scroll-target="#р-хэсэг.-вектор-огторгуйнууд"><span class="header-section-number">1.7.2</span> 3-р хэсэг. Вектор огторгуйнууд</a></li>
+  <li><a href="#р-хэсэг.-суурь-ба-хэмжээс" id="toc-р-хэсэг.-суурь-ба-хэмжээс" class="nav-link" data-scroll-target="#р-хэсэг.-суурь-ба-хэмжээс"><span class="header-section-number">1.7.3</span> 4-р хэсэг. Суурь ба хэмжээс</a></li>
+  <li><a href="#р-хэсэг.-сууриар-тооцоо-хийх" id="toc-р-хэсэг.-сууриар-тооцоо-хийх" class="nav-link" data-scroll-target="#р-хэсэг.-сууриар-тооцоо-хийх"><span class="header-section-number">1.7.4</span> 5-р хэсэг. Сууриар тооцоо хийх</a></li>
+  <li><a href="#р-хэсэг.-шууд-нийлбэрүүд" id="toc-р-хэсэг.-шууд-нийлбэрүүд" class="nav-link" data-scroll-target="#р-хэсэг.-шууд-нийлбэрүүд"><span class="header-section-number">1.7.5</span> 6-р хэсэг. Шууд нийлбэрүүд</a></li>
+  <li><a href="#р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" id="toc-р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" class="nav-link" data-scroll-target="#р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.7.6</span> 7-р хэсэг. Төгсгөлгүй хэмжээст огторгуйнууд</a></li>
+  <li><a href="#төрөл-бүрийн-бодлого" id="toc-төрөл-бүрийн-бодлого" class="nav-link" data-scroll-target="#төрөл-бүрийн-бодлого"><span class="header-section-number">1.7.7</span> Төрөл бүрийн бодлого</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -387,7 +386,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">{.unnumbered}Вектор огторгуй</span></h1>
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">3.1 <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд огторгуйнууд</span></h1>
 </div>
 
 
@@ -404,12 +403,13 @@ window.Quarto = {
 </header>
 
 
+<ol type="1">
+<li>Вектор огторгуй {.unnumbered}</li>
+</ol>
 <blockquote class="blockquote">
 <p>Үргэлж хамгийн энгийн жишээнээс эхэл.</p>
 <p>— Давид Хильберт</p>
 </blockquote>
-<section id="mathbb-rn-ийн-дэд-огторгуйнууд" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="mathbb-rn-ийн-дэд-огторгуйнууд"><span class="header-section-number">1.1</span> 3.1 <span class="math inline">\(\mathbb R^n\)</span>-ийн дэд огторгуйнууд</h2>
 <p>Энэ бүлгийн сэдэв болох вектор огторгуйн үндсэн загварууд нь <span class="math inline">\(n\)</span> хэмжээст бодит векторуудын <span class="math inline">\(\mathbb R^n\)</span> огторгуйн дэд огторгуйнууд юм. Тэдгээрийг энэ хэсэгт авч үзнэ. Вектор огторгуйн тодорхойлолтыг 3.3-р хэсэгт өгнө.</p>
 <p>Мөр вектор бага зай эзэлдэг ч матриц үржүүлэх тодорхойлолтоос шалтгаалан багана вектортой ажиллах нь илүү эвтэйхэн. Зай хэмнэхийн тулд заримдаа матрицын хөрвүүлэлтийг хэрэглэж багана векторыг <span class="math inline">\((a_1,\ldots,a_n)^{\mathrm t}\)</span> хэлбэрээр бичнэ. 1-р бүлэгт дурдсанчлан багана вектор болон түүнтэй ижил координаттай <span class="math inline">\(\mathbb R^n\)</span>-ийн цэгийг ялгаж үзэхгүй. Багана векторыг гол төлөв <span class="math inline">\(v\)</span>, <span class="math inline">\(w\)</span> гэх мэт жижиг үсгээр тэмдэглэнэ. <span class="math inline">\(v\)</span> нь <span class="math inline">\((a_1,\ldots,a_n)^{\mathrm t}\)</span>-тэй тэнцүү бол <span class="math inline">\((a_1,\ldots,a_n)^{\mathrm t}\)</span>-ийг <span class="math inline">\(v\)</span>-ийн <em>координатын вектор</em> гэнэ.</p>
 <p>Вектор дээрх хоёр үйлдлийг авч үзье. <span class="math display">\[
@@ -446,9 +446,8 @@ c\begin{bmatrix}a_1\\\vdots\\a_n\end{bmatrix}
 <p>Вектор нэмэх параллелограммын дүрмээс вектор бүр <span class="math inline">\(c_1w_1+c_2w_2\)</span> шугаман хослол болохыг геометрийн аргаар ч харж болно.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="340" viewbox="0 0 340 170" role="img" aria-label="Вектор нэмэх параллелограмм"><defs><marker id="arr31" markerwidth="7" markerheight="7" refx="6" refy="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"></path></marker></defs><g stroke="currentColor" fill="none" marker-end="url(#arr31)"><path d="M99 151L58 73"></path><path d="M99 151L267 91"></path><path d="M58 73L226 13"></path><path d="M267 91L226 13"></path><path d="M99 151L226 13"></path></g><g fill="currentColor" font-family="serif" font-size="13"><text x="18" y="76">c₂w₂</text><text x="270" y="96">c₁w₁</text><text x="233" y="17">c₁w₁ + c₂w₂</text><text x="60" y="115">w₂</text><text x="173" y="133">w₁</text></g><g stroke="currentColor" fill="none" marker-end="url(#arr31)"><path d="M99 151L79 112"></path><path d="M99 151L184 121"></path></g></svg>
 <p><span class="math inline">\(\mathbb R^2\)</span>-ийн дэд огторгуйнуудын дээрх дүрслэлийг 3.4-р хэсэгт хэмжээсийн ойлголтоор тодруулна.</p>
-</section>
-<section id="талбарууд" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="талбарууд"><span class="header-section-number">1.2</span> 3.2 Талбарууд</h2>
+<section id="талбарууд" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="талбарууд"><span class="header-section-number">1.1</span> 3.2 Талбарууд</h2>
 <p>1-р бүлгийн эхэнд дурдсанчлан матрицын үйлдлийн тухай өгүүлсэн зүйлс үндсэндээ бодит тооны хувьд ч, комплекс матрицын хувьд ч үнэн. Өөр олон тоон систем мөн адил тохирно. Эдгээр тоон системийг дүрслэхийн тулд хэрэгтэй «скаляруудын» шинж чанарыг жагсаахад талбарын ойлголтод хүрнэ. Бүлгийн гол сэдэв болох вектор огторгуйг үзэхээс өмнө талбаруудыг танилцуулъя.</p>
 <p>Комплекс тооны <span class="math inline">\(\mathbb C\)</span> талбарын дэд талбарууд нь дүрслэхэд хамгийн энгийн талбарууд. <span class="math inline">\(\mathbb C\)</span>-ийн <em>дэд талбар</em> гэдэг нь нэмэх, хасах, үржүүлэх, хуваах дөрвөн үйлдлийн хувьд битүү бөгөөд <span class="math inline">\(1\)</span>-ийг агуулдаг дэд олонлог юм. Өөрөөр хэлбэл, <span class="math inline">\(F\)</span> нь дараах шинжүүдийг хангадаг бол <span class="math inline">\(\mathbb C\)</span>-ийн дэд талбар гэнэ <strong>(3.2.1)</strong> <span class="math inline">\((+,-,\times,\div,1)\)</span>.</p>
 <ul>
@@ -533,8 +532,8 @@ GL_2(\mathbb F_2)=\left\{
 <p><span class="math inline">\(7\)</span> модулиар <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> гэсэн хоёр анхдагч язгуур, <span class="math inline">\(11\)</span> модулиар дөрвөн анхдагч язгуур бий. Зураасуудыг орхивол <span class="math inline">\(7\)</span> модулиарх <span class="math inline">\(3\)</span> анхдагч язгуурын <span class="math inline">\(3^0,3^1,3^2,\ldots\)</span> зэргүүд <span class="math inline">\(\mathbb F_7\)</span>-ийн тэг биш элементүүдийг дараах дарааллаар жагсаана. <span class="math display">\[\mathbb F_7^\times=\{1,3,2,6,4,5\}=\{1,3,2,-1,-3,-2\}.\tag{3.2.12}\]</span></p>
 <p>Иймд <span class="math inline">\(\mathbb F_p\)</span>-ийн тэг биш элементүүдийг нэмэх болон үржүүлэх аргаар хоёр янзаар жагсааж болно. <span class="math inline">\(\alpha\)</span> нь <span class="math inline">\(p\)</span> модулиарх анхдагч язгуур бол <span class="math display">\[\mathbb F_p^\times=\{1,2,3,\ldots,p-1\}=\{1,\alpha,\alpha^2,\ldots,\alpha^{p-2}\}.\tag{3.2.13}\]</span></p>
 </section>
-<section id="вектор-огторгуйнууд" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="вектор-огторгуйнууд"><span class="header-section-number">1.3</span> 3.3 Вектор огторгуйнууд</h2>
+<section id="вектор-огторгуйнууд" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="вектор-огторгуйнууд"><span class="header-section-number">1.2</span> 3.3 Вектор огторгуйнууд</h2>
 <p>Зарим жишээ болон талбарын ойлголттой болсон тул вектор огторгуйг тодорхойлъё.</p>
 <p><strong>Тодорхойлолт 3.3.1.</strong> <span class="math inline">\(F\)</span> талбар дээрх <em>вектор огторгуй</em> <span class="math inline">\(V\)</span> гэдэг нь зохиомжийн дараах хоёр хуультай олонлог юм.</p>
 <ul>
@@ -569,8 +568,8 @@ GL_2(\mathbb F_2)=\left\{
 <li><strong>(b)</strong> (3.3.2)<strong>(a)</strong>-гийн адил комплекс тоонуудын олонлогийг бодит вектор огторгуй гэж үзвэл <span class="math inline">\((a,b)^{\mathrm t}\mapsto a+bi\)</span> дүрмээр өгсөн <span class="math inline">\(\varphi:\mathbb R^2\to\mathbb C\)</span> дүрслэл изоморфизм юм. <span class="math inline">\(\square\)</span></li>
 </ul>
 </section>
-<section id="суурь-ба-хэмжээс" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="суурь-ба-хэмжээс"><span class="header-section-number">1.4</span> 3.4 Суурь ба хэмжээс</h2>
+<section id="суурь-ба-хэмжээс" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="суурь-ба-хэмжээс"><span class="header-section-number">1.3</span> 3.4 Суурь ба хэмжээс</h2>
 <p>Вектор огторгуйн нэмэх болон скаляраар үржүүлэх үйлдэлтэй ажиллахад хэрэглэдэг нэр томьёог авч үзье. Шинэ ойлголтууд нь <em>үүсгэсэн огторгуй</em>, <em>шугаман үл хамаарал</em>, <em>суурь</em> юм.</p>
 <p>Энд векторуудын <em>эрэмбэлсэн олонлогтой</em> ажиллана. Эрэмбэлээгүй олонлогийг тахир хаалтад, эрэмбэлсэн олонлогийг дугуй хаалтад бичиж ялгана. Иймд эрэмбэлсэн <span class="math inline">\((v,w)\)</span> олонлог нь эрэмбэлсэн <span class="math inline">\((w,v)\)</span> олонлогоос ялгаатай. Харин эрэмбэлээгүй <span class="math inline">\(\{v,w\}\)</span> ба <span class="math inline">\(\{w,v\}\)</span> олонлог тэнцүү. Эрэмбэлсэн олонлогод давталт зөвшөөрнө. Иймээс <span class="math inline">\((v,v,w)\)</span> нь эрэмбэлсэн олонлог бөгөөд <span class="math inline">\((v,w)\)</span>-ээс ялгаатай. Харин эрэмбэлээгүй олонлогийн тохиролцоогоор <span class="math inline">\(\{v,v,w\}\)</span> ба <span class="math inline">\(\{v,w\}\)</span> нь нэг олонлогийг тэмдэглэнэ.</p>
 <ul>
@@ -663,8 +662,8 @@ A_4=\begin{bmatrix}1\\1\\3\end{bmatrix}.
 <p><em>Баталгаа.</em> <span class="math inline">\(W\)</span>-ийн векторуудаас тогтсон, хоосон ч байж болох дурын үл хамаарах <span class="math inline">\(L\)</span> олонлогоос эхэлье. <span class="math inline">\(L\)</span> нь <span class="math inline">\(W\)</span>-г үүсгэхгүй бол <span class="math inline">\(L\)</span>-ийн үүсгэсэн огторгуйд орохгүй <span class="math inline">\(W\)</span>-ийн <span class="math inline">\(v\)</span> векторыг сонгоно. Тэгвэл <span class="math inline">\(L'=(L,v)\)</span> үл хамаарна (3.4.15). <span class="math inline">\(L\)</span>-ийг <span class="math inline">\(L'\)</span>-ээр солино.</p>
 <p><span class="math inline">\(L\)</span> нь <span class="math inline">\(W\)</span>-ийн үл хамаарах дэд олонлог бол <span class="math inline">\(V\)</span>-ийн дэд олонлог гэж үзэхэд ч үл хамаарах нь илэрхий. Иймээс Теорем 3.4.18-аар <span class="math inline">\(|L|\le\dim V\)</span>. Тэгэхээр <span class="math inline">\(L\)</span>-д элемент нэмэх үйл явц дуусах ёстой бөгөөд дуусахад <span class="math inline">\(W\)</span>-ийн суурь гарна. <span class="math inline">\(L\)</span> хамгийн ихдээ <span class="math inline">\(\dim V\)</span> элементтэй тул <span class="math inline">\(\dim W\le\dim V\)</span>. <span class="math inline">\(|L|=\dim V\)</span> бол Өгүүлэмж 3.4.21<strong>(c)</strong>-ээр <span class="math inline">\(L\)</span> нь <span class="math inline">\(V\)</span>-ийн суурь. Иймээс <span class="math inline">\(W=V\)</span>. <span class="math inline">\(\square\)</span></p>
 </section>
-<section id="сууриар-тооцоо-хийх" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="сууриар-тооцоо-хийх"><span class="header-section-number">1.5</span> 3.5 Сууриар тооцоо хийх</h2>
+<section id="сууриар-тооцоо-хийх" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="сууриар-тооцоо-хийх"><span class="header-section-number">1.4</span> 3.5 Сууриар тооцоо хийх</h2>
 <p>Суурийн зорилго нь тооцоо хийх арга өгөх явдал бөгөөд энэ хэсэгт түүнийг хэрхэн хэрэглэхийг сурна. Векторыг сууриар хэрхэн илэрхийлэх, нэг вектор огторгуйн ялгаатай сууриудыг хэрхэн холбох гэсэн хоёр сэдвийг авч үзнэ.</p>
 <p><span class="math inline">\(F\)</span> талбар дээрх <span class="math inline">\(V\)</span> вектор огторгуйн <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> суурь өгөгдсөн гэж үзье. Энэ нь <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(v\)</span> вектор бүрийг яг нэг аргаар (3.4.14) <span class="math display">\[v=v_1x_1+\cdots+v_nx_n,\qquad x_i\in F\tag{3.5.1}\]</span> гэсэн хослол болгон бичиж болно гэсэн үг. <span class="math inline">\(x_i\)</span> скалярууд нь <span class="math inline">\(v\)</span>-ийн <em>координатууд</em> бөгөөд <span class="math display">\[X=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}\tag{3.5.2}\]</span> багана вектор нь <span class="math inline">\(\mathbf B\)</span> суурьтай харьцуулсан <span class="math inline">\(v\)</span>-ийн <em>координатын вектор</em> юм.</p>
 <p>Жишээлбэл, <span class="math inline">\((\cos t,\sin t)\)</span> нь <span class="math inline">\(y''=-y\)</span> дифференциал тэгшитгэлийн шийдийн огторгуйн суурь. Уг дифференциал тэгшитгэлийн шийд бүр энэ суурийн шугаман хослол. Өөр нэг <span class="math inline">\(f(t)\)</span> шийд өгөгдвөл <span class="math inline">\(f(t)=(\cos t)x_1+(\sin t)x_2\)</span> болохоор <span class="math inline">\(f\)</span>-ийн <span class="math inline">\((x_1,x_2)^{\mathrm t}\)</span> координатын векторыг олно. <span class="math inline">\(X\)</span>-ийг олоход <span class="math inline">\(f\)</span>-ийн тухай бүхнийг мэдэх шаардлагагүй нь илэрхий. Хоёр коэффициентийг тогтооход хүрэлцэх хэмжээний мэдээлэл л хэрэгтэй. <span class="math inline">\(f\)</span>-ийн ихэнх шинж нь дифференциал тэгшитгэлийг хангадаг гэдэгт нь далд агуулагдана.</p>
@@ -687,8 +686,8 @@ A_4=\begin{bmatrix}1\\1\\3\end{bmatrix}.
 \begin{bmatrix}y_2'\\2y_1'+4y_2'\\-y_1'-y_2'\end{bmatrix}.
 \tag{3.5.6}
 \]</span></p>
-<section id="суурь-солих" class="level3" data-number="1.5.1">
-<h3 data-number="1.5.1" class="anchored" data-anchor-id="суурь-солих"><span class="header-section-number">1.5.1</span> Суурь солих</h3>
+<section id="суурь-солих" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="суурь-солих"><span class="header-section-number">1.4.1</span> Суурь солих</h3>
 <p>Нэг <span class="math inline">\(V\)</span> вектор огторгуйн <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> ба <span class="math inline">\(\mathbf B'=(v_1',\ldots,v_n')\)</span> гэсэн хоёр суурь өгөгдсөн гэж үзье. Хоёр тооцоо хиймээр байна. Нэгдүгээрт, хоёр суурь хэрхэн холбогдох вэ? Хоёрдугаарт, <span class="math inline">\(V\)</span> дэх <span class="math inline">\(v\)</span> вектор суурь тус бүрд харгалзах координаттай бөгөөд тэдгээр нь ялгаатай байна. Тэгэхээр координатын хоёр вектор хоорондоо хэрхэн холбогдох вэ? Эдгээр нь суурь солих тооцоонууд бөгөөд дараагийн бүлгүүдэд маш чухал. Тэмдэглэгээг нягт зохион байгуулахгүй бол ийм тооцоо тун будлиантай болж болно.</p>
 <p><span class="math inline">\(\mathbf B\)</span>-г хуучин суурь, <span class="math inline">\(\mathbf B'\)</span>-ийг шинэ суурь гэж үзье. Шинэ <span class="math inline">\(\mathbf B'\)</span> суурийн вектор бүр хуучин <span class="math inline">\(\mathbf B\)</span> суурийн шугаман хослол болохыг анзааръя. Энэ хослолыг <span class="math display">\[v_j'=v_1p_{1j}+v_2p_{2j}+\cdots+v_np_{nj}\tag{3.5.7}\]</span> гэж бичнэ. <span class="math inline">\(P_j=(p_{1j},\ldots,p_{nj})^{\mathrm t}\)</span> багана вектор нь хуучин сууриар дүрсэлсэн шинэ <span class="math inline">\(v_j'\)</span> суурийн векторын координатын вектор юм. Эдгээр багана вектороор квадрат <span class="math inline">\(P\)</span> матрицыг байгуулж, <span class="math inline">\(\mathbf B'=\mathbf BP\)</span> матрицын тэгшитгэлийг гаргана. <span class="math display">\[
 \mathbf B'=(v_1',\ldots,v_n')=(v_1,\ldots,v_n)[P]=\mathbf BP.
@@ -718,8 +717,8 @@ P=\begin{bmatrix}-1&amp;-1\\1&amp;2\end{bmatrix}.
 \]</span> Өөрөөр хэлбэл, <span class="math inline">\(\mathbf B=\mathbf E[\mathbf B]\)</span>. Иймээс <span class="math inline">\([\mathbf B]\)</span> нь стандарт <span class="math inline">\(\mathbf E\)</span> сууриас <span class="math inline">\(\mathbf B\)</span> суурьт шилжих суурь солих матриц юм.</p>
 </section>
 </section>
-<section id="шууд-нийлбэрүүд" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="шууд-нийлбэрүүд"><span class="header-section-number">1.6</span> 3.6 Шууд нийлбэрүүд</h2>
+<section id="шууд-нийлбэрүүд" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="шууд-нийлбэрүүд"><span class="header-section-number">1.5</span> 3.6 Шууд нийлбэрүүд</h2>
 <p>Векторуудын олонлогийн үл хамаарах чанар ба үүсгэсэн огторгуйн ойлголттой төстэй ойлголтууд дэд огторгуйнуудад бий. <span class="math inline">\(W_1,\ldots,W_k\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн дэд огторгуйнууд байг. <span class="math inline">\(w_i\)</span> нь <span class="math inline">\(W_i\)</span>-д орох <span class="math display">\[v=w_1+\cdots+w_k\tag{3.6.1}\]</span> нийлбэр хэлбэрээр бичиж болох <span class="math inline">\(v\)</span> векторуудын олонлогийг дэд огторгуйнуудын <em>нийлбэр</em> буюу тэдгээрийн <em>үүсгэсэн огторгуй</em> гээд <span class="math inline">\(W_1+\cdots+W_k\)</span> гэж тэмдэглэнэ. <span class="math display">\[W_1+\cdots+W_k=\{v\in V\mid v=w_1+\cdots+w_k,\ w_i\in W_i\}.\tag{3.6.2}\]</span></p>
 <p>Дэд огторгуйнуудын нийлбэр нь <span class="math inline">\(W_1,\ldots,W_k\)</span> дэд огторгуйг бүгдийг агуулсан хамгийн бага дэд огторгуй юм. Энэ нь векторуудын олонлогоор үүсгэгдсэн огторгуйтай төстэй.</p>
 <p><span class="math inline">\(w_i\in W_i\)</span> байх <span class="math inline">\(w_1+\cdots+w_k\)</span> нийлбэр, бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(w_i=0\)</span> байх тривиал нийлбэрээс бусад үед тэг болдоггүй бол <span class="math inline">\(W_1,\ldots,W_k\)</span> дэд огторгуйнуудыг <em>үл хамаарах</em> гэнэ. Өөрөөр хэлбэл, дараах нөхцөл биелбэл эдгээр огторгуй үл хамаарна. <span class="math display">\[w_1+\cdots+w_k=0,\quad w_i\in W_i\quad\Longrightarrow\quad\text{бүх }i\text{-ийн хувьд }w_i=0.\tag{3.6.3}\]</span></p>
@@ -751,8 +750,8 @@ V=W_1\oplus\cdots\oplus W_k
 <p><span class="math inline">\((\mathbf U,\mathbf V,\mathbf W)\)</span> үл хамаарах бөгөөд <span class="math inline">\(W_1+W_2\)</span>-г үүсгэдгийг харуулах хэрэгтэй. <span class="math inline">\(W_1+W_2\)</span>-ийн элемент <span class="math inline">\(w'\)</span> нь <span class="math inline">\(W_1\)</span> дэх <span class="math inline">\(w\)</span>, <span class="math inline">\(W_2\)</span> дахь <span class="math inline">\(w''\)</span>-ийн <span class="math inline">\(w+w''\)</span> нийлбэр хэлбэртэй. <span class="math inline">\(w\)</span>-г <span class="math inline">\(W_1\)</span>-ийн <span class="math inline">\((\mathbf U,\mathbf V)\)</span> сууриар <span class="math display">\[w=u_1x_1+\cdots+u_kx_k+v_1y_1+\cdots+v_my_m\]</span> гэж бичье. <span class="math inline">\(w''\)</span>-ийг <span class="math inline">\(W_2\)</span>-ийн <span class="math inline">\((\mathbf U,\mathbf W)\)</span> суурийн хослол болгон бичвэл <span class="math inline">\(w'=w+w''=\mathbf U(X+X')+\mathbf VY+\mathbf WZ\)</span> болно.</p>
 <p>Дараа нь <span class="math inline">\((\mathbf U,\mathbf V,\mathbf W)\)</span>-ийн элементүүдийн <span class="math inline">\(\mathbf UX+\mathbf VY+\mathbf WZ=0\)</span> шугаман хамаарал өгөгдсөн гэж үзье. Үүнийг <span class="math inline">\(\mathbf UX+\mathbf VY=-\mathbf WZ\)</span> гэж бичнэ. Тэгшитгэлийн зүүн тал <span class="math inline">\(W_1\)</span>-д, баруун тал <span class="math inline">\(W_2\)</span>-т орно. Иймээс <span class="math inline">\(-\mathbf WZ\)</span> нь <span class="math inline">\(W_1\cap W_2\)</span>-т орно. Тэгэхээр энэ нь <span class="math inline">\(\mathbf U\)</span> суурийн <span class="math inline">\(\mathbf UX'\)</span> шугаман хослол юм. Эндээс <span class="math inline">\(\mathbf UX'+\mathbf WZ=0\)</span>. <span class="math inline">\((\mathbf U,\mathbf W)\)</span> нь <span class="math inline">\(W_2\)</span>-ийн суурь тул үл хамаарах. Иймд <span class="math inline">\(X'\)</span>, <span class="math inline">\(Z\)</span> тэг байна. Өгөгдсөн хамаарал <span class="math inline">\(\mathbf UX+\mathbf VY=0\)</span> болж хялбаршина. Гэхдээ <span class="math inline">\((\mathbf U,\mathbf V)\)</span> мөн үл хамаарах тул <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> тэг. Хамаарал тривиал байжээ. <span class="math inline">\(\square\)</span></p>
 </section>
-<section id="төгсгөлгүй-хэмжээст-огторгуйнууд" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.7</span> 3.7 Төгсгөлгүй хэмжээст огторгуйнууд</h2>
+<section id="төгсгөлгүй-хэмжээст-огторгуйнууд" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.6</span> 3.7 Төгсгөлгүй хэмжээст огторгуйнууд</h2>
 <p>Ямар ч төгсгөлөг векторын олонлогоор үүсгэхэд хэт том вектор огторгуйг <em>төгсгөлгүй хэмжээст</em> гэнэ. Тэдгээрийг бид төдийлөн олон хэрэглэхгүй ч математик анализад чухал учраас энд товч авч үзнэ.</p>
 <p>Төгсгөлгүй хэмжээст огторгуйн хамгийн энгийн жишээнүүдийн нэг нь төгсгөлгүй бодит мөр векторуудын <span class="math inline">\(\mathbb R^\infty\)</span> огторгуй юм. <span class="math display">\[(a)=(a_1,a_2,a_3,\ldots).\tag{3.7.1}\]</span> Төгсгөлгүй векторыг бодит тоонуудын <span class="math inline">\(a_1,a_2,\ldots\)</span> дараалал гэж үзэж болно.</p>
 <p><span class="math inline">\(\mathbb R^\infty\)</span> огторгуй олон төгсгөлгүй хэмжээст дэд огторгуйтай. Хэдэн жишээ өгье. Та өөр нэмж хэдийг гаргаж чадна.</p>
@@ -780,10 +779,10 @@ V=W_1\oplus\cdots\oplus W_k
 <p>— Т. Кайлер Янг, бага</p>
 </blockquote>
 </section>
-<section id="дасгалууд" class="level2" data-number="1.8">
-<h2 data-number="1.8" class="anchored" data-anchor-id="дасгалууд"><span class="header-section-number">1.8</span> Дасгалууд</h2>
-<section id="р-хэсэг.-талбарууд" class="level3" data-number="1.8.1">
-<h3 data-number="1.8.1" class="anchored" data-anchor-id="р-хэсэг.-талбарууд"><span class="header-section-number">1.8.1</span> 2-р хэсэг. Талбарууд</h3>
+<section id="дасгалууд" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="дасгалууд"><span class="header-section-number">1.7</span> Дасгалууд</h2>
+<section id="р-хэсэг.-талбарууд" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="р-хэсэг.-талбарууд"><span class="header-section-number">1.7.1</span> 2-р хэсэг. Талбарууд</h3>
 <p><strong>2.1.</strong> <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> нь рационал тоо байх <span class="math inline">\(a+b\sqrt2\)</span> хэлбэрийн тоонууд <span class="math inline">\(\mathbb C\)</span>-ийн дэд талбар үүсгэдгийг батал.</p>
 <p><strong>2.2.</strong> <span class="math inline">\(p=7,11,13,17\)</span> тус бүрийн хувьд <span class="math inline">\(5\)</span>-ын <span class="math inline">\(p\)</span> модулиарх урвууг ол.</p>
 <p><strong>2.3.</strong> Коэффициентүүдийг <span class="math inline">\(\mathbb F_7\)</span> талбарын элементүүд гэж үзэхэд <span class="math display">\[(x^3+3x^2+3x+1)(x^4+4x^3+6x^2+4x+1)\]</span> олон гишүүнтийн үржвэрийг тооц. Хариугаа тайлбарла.</p>
@@ -808,8 +807,8 @@ V=W_1\oplus\cdots\oplus W_k
 <p><em>Санамж.</em> Матриц нэмэх, үржүүлэх үйлдэлд янз бүрийн хууль биелдгийг ашиглавал хийх ажлаа багасгаж болно.</p>
 <p><strong>2.11.</strong> <span class="math inline">\(\{a+bi\mid a,b\in\mathbb F_3\}\)</span> тэмдэгтүүдийн олонлогийн зохиомжийн хуулиудыг комплекс тооны нэмэх ба үржүүлэх үйлдлийг дуурайлган өгвөл есөн элементтэй талбар болохыг батал. Ижил арга <span class="math inline">\(\mathbb F_5\)</span>-ын хувьд үйлчлэх үү? <span class="math inline">\(\mathbb F_7\)</span>-ын хувьд яах вэ? Тайлбарла.</p>
 </section>
-<section id="р-хэсэг.-вектор-огторгуйнууд" class="level3" data-number="1.8.2">
-<h3 data-number="1.8.2" class="anchored" data-anchor-id="р-хэсэг.-вектор-огторгуйнууд"><span class="header-section-number">1.8.2</span> 3-р хэсэг. Вектор огторгуйнууд</h3>
+<section id="р-хэсэг.-вектор-огторгуйнууд" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="р-хэсэг.-вектор-огторгуйнууд"><span class="header-section-number">1.7.2</span> 3-р хэсэг. Вектор огторгуйнууд</h3>
 <p><strong>3.1.</strong></p>
 <ul>
 <li><strong>(a)</strong> Векторыг <span class="math inline">\(F\)</span> талбарын тэг элементээр скаляр үржүүлэхэд тэг вектор гардагийг батал.</li>
@@ -822,8 +821,8 @@ V=W_1\oplus\cdots\oplus W_k
 <li><strong>(c)</strong> Дээд гурвалжин матрицууд.</li>
 </ul>
 </section>
-<section id="р-хэсэг.-суурь-ба-хэмжээс" class="level3" data-number="1.8.3">
-<h3 data-number="1.8.3" class="anchored" data-anchor-id="р-хэсэг.-суурь-ба-хэмжээс"><span class="header-section-number">1.8.3</span> 4-р хэсэг. Суурь ба хэмжээс</h3>
+<section id="р-хэсэг.-суурь-ба-хэмжээс" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="р-хэсэг.-суурь-ба-хэмжээс"><span class="header-section-number">1.7.3</span> 4-р хэсэг. Суурь ба хэмжээс</h3>
 <p><strong>4.1.</strong> <span class="math inline">\(n\times n\)</span> тэгш хэмт матрицуудын (<span class="math inline">\(A^{\mathrm t}=A\)</span>) огторгуйн суурийг ол.</p>
 <p><strong>4.2.</strong> <span class="math inline">\(W\subset\mathbb R^4\)</span> нь <span class="math inline">\(AX=0\)</span> шугаман тэгшитгэлийн системийн шийдийн огторгуй бөгөөд <span class="math display">\[A=\begin{bmatrix}2&amp;1&amp;2&amp;3\\1&amp;1&amp;3&amp;0\end{bmatrix}\]</span> байг. <span class="math inline">\(W\)</span>-ийн суурийг ол.</p>
 <p><strong>4.3.</strong> <span class="math inline">\(x^2\)</span>, <span class="math inline">\(\cos x\)</span>, <span class="math inline">\(e^x\)</span> гурван функц шугаман үл хамаарахыг батал.</p>
@@ -833,8 +832,8 @@ V=W_1\oplus\cdots\oplus W_k
 <p><strong>4.7.</strong> <span class="math inline">\((X_1,\ldots,X_m)\)</span> ба <span class="math inline">\((Y_1,\ldots,Y_n)\)</span> нь харгалзан <span class="math inline">\(\mathbb R^m\)</span>, <span class="math inline">\(\mathbb R^n\)</span>-ийн сууриуд байг. <span class="math inline">\(X_iY_j^{\mathrm t}\)</span> гэсэн <span class="math inline">\(mn\)</span> матриц бүх <span class="math inline">\(m\times n\)</span> матрицын <span class="math inline">\(\mathbb R^{m\times n}\)</span> огторгуйн суурь үүсгэх үү?</p>
 <p><strong>4.8.</strong> <span class="math inline">\(F^n\)</span> дэх <span class="math inline">\((v_1,\ldots,v_n)\)</span> олонлог суурь байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(v_i\)</span>-ийн координатын векторуудаар байгуулсан матриц урвуутай байх явдал гэдгийг батал.</p>
 </section>
-<section id="р-хэсэг.-сууриар-тооцоо-хийх" class="level3" data-number="1.8.4">
-<h3 data-number="1.8.4" class="anchored" data-anchor-id="р-хэсэг.-сууриар-тооцоо-хийх"><span class="header-section-number">1.8.4</span> 5-р хэсэг. Сууриар тооцоо хийх</h3>
+<section id="р-хэсэг.-сууриар-тооцоо-хийх" class="level3" data-number="1.7.4">
+<h3 data-number="1.7.4" class="anchored" data-anchor-id="р-хэсэг.-сууриар-тооцоо-хийх"><span class="header-section-number">1.7.4</span> 5-р хэсэг. Сууриар тооцоо хийх</h3>
 <p><strong>5.1.</strong></p>
 <ul>
 <li><strong>(a)</strong> <span class="math inline">\(\mathbf B=\{(1,2,0)^{\mathrm t},(2,1,2)^{\mathrm t},(3,1,1)^{\mathrm t}\}\)</span> олонлог <span class="math inline">\(\mathbb R^3\)</span>-ийн суурь болохыг батал.</li>
@@ -860,21 +859,21 @@ V=W_1\oplus\cdots\oplus W_k
 </ul>
 <p><strong>5.5.</strong> Дараах огторгуй тус бүрд хэмжээс бүрээр хэдэн дэд огторгуй байх вэ? <strong>(a)</strong> <span class="math inline">\(\mathbb F_p^3\)</span>. <strong>(b)</strong> <span class="math inline">\(\mathbb F_p^4\)</span>.</p>
 </section>
-<section id="р-хэсэг.-шууд-нийлбэрүүд" class="level3" data-number="1.8.5">
-<h3 data-number="1.8.5" class="anchored" data-anchor-id="р-хэсэг.-шууд-нийлбэрүүд"><span class="header-section-number">1.8.5</span> 6-р хэсэг. Шууд нийлбэрүүд</h3>
+<section id="р-хэсэг.-шууд-нийлбэрүүд" class="level3" data-number="1.7.5">
+<h3 data-number="1.7.5" class="anchored" data-anchor-id="р-хэсэг.-шууд-нийлбэрүүд"><span class="header-section-number">1.7.5</span> 6-р хэсэг. Шууд нийлбэрүүд</h3>
 <p><strong>6.1.</strong> Бүх <span class="math inline">\(n\times n\)</span> бодит матрицын <span class="math inline">\(\mathbb R^{n\times n}\)</span> огторгуй нь тэгш хэмт матрицуудын (<span class="math inline">\(A^{\mathrm t}=A\)</span>) огторгуй ба эсрэг тэгш хэмт матрицуудын (<span class="math inline">\(A^{\mathrm t}=-A\)</span>) огторгуйн шууд нийлбэр болохыг батал.</p>
 <p><strong>6.2.</strong> Квадрат матрицын мөр буюу трейс нь диагоналийн элементүүдийн нийлбэр юм. <span class="math inline">\(W_1\)</span> нь мөр нь тэг байх <span class="math inline">\(n\times n\)</span> матрицуудын огторгуй байг. <span class="math inline">\(\mathbb R^{n\times n}=W_1\oplus W_2\)</span> байх <span class="math inline">\(W_2\)</span> дэд огторгуй ол.</p>
 <p><strong>6.3.</strong> <span class="math inline">\(W_1,\ldots,W_k\)</span> нь <span class="math inline">\(V\)</span> вектор огторгуйн дэд огторгуйнууд бөгөөд <span class="math inline">\(V=\sum W_i\)</span> байг. <span class="math inline">\(W_1\cap W_2=0\)</span>, <span class="math inline">\((W_1+W_2)\cap W_3=0,\ldots,(W_1+W_2+\cdots+W_{k-1})\cap W_k=0\)</span> гэж үзье. <span class="math inline">\(V\)</span> нь <span class="math inline">\(W_1,\ldots,W_k\)</span> дэд огторгуйнуудын шууд нийлбэр болохыг батал.</p>
 </section>
-<section id="р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" class="level3" data-number="1.8.6">
-<h3 data-number="1.8.6" class="anchored" data-anchor-id="р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.8.6</span> 7-р хэсэг. Төгсгөлгүй хэмжээст огторгуйнууд</h3>
+<section id="р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд" class="level3" data-number="1.7.6">
+<h3 data-number="1.7.6" class="anchored" data-anchor-id="р-хэсэг.-төгсгөлгүй-хэмжээст-огторгуйнууд"><span class="header-section-number">1.7.6</span> 7-р хэсэг. Төгсгөлгүй хэмжээст огторгуйнууд</h3>
 <p><strong>7.1.</strong> <span class="math inline">\(\mathbf E\)</span> нь <span class="math inline">\(\mathbb R^\infty\)</span> дэх <span class="math inline">\((e_1,e_2,\ldots)\)</span> векторуудын олонлог, <span class="math inline">\(w=(1,1,1,\ldots)\)</span> байг. <span class="math inline">\((w,e_1,e_2,\ldots)\)</span> олонлогоор үүсгэсэн огторгуйг дүрсэл.</p>
 <p><strong>7.2.</strong> <span class="math inline">\(a_i\)</span> нь бодит байх <span class="math inline">\((a)=(\ldots,a_{-1},a_0,a_1,\ldots)\)</span> хоёр тийш төгсгөлгүй мөр векторууд вектор огторгуй үүсгэнэ. Энэ огторгуй <span class="math inline">\(\mathbb R^\infty\)</span>-тэй изоморф болохыг батал.</p>
 <p><strong>*7.3.</strong> Эерэг бүхэл <span class="math inline">\(p\)</span> бүрийн хувьд <span class="math inline">\(\sum|a_i|^p&lt;\infty\)</span> байх дарааллуудын огторгуйг <span class="math inline">\(\ell^p\)</span> гэж тодорхойлж болно. <span class="math inline">\(\ell^p\)</span> нь <span class="math inline">\(\ell^{p+1}\)</span>-ийн жинхэнэ дэд огторгуй болохыг батал.</p>
 <p><strong>*7.4.</strong> <span class="math inline">\(V\)</span> нь тоологдом төгсгөлгүй олонлогоор үүсгэгддэг вектор огторгуй байг. <span class="math inline">\(V\)</span>-ийн үл хамаарах дэд олонлог бүр төгсгөлөг эсвэл тоологдом төгсгөлгүй болохыг батал.</p>
 </section>
-<section id="төрөл-бүрийн-бодлого" class="level3" data-number="1.8.7">
-<h3 data-number="1.8.7" class="anchored" data-anchor-id="төрөл-бүрийн-бодлого"><span class="header-section-number">1.8.7</span> Төрөл бүрийн бодлого</h3>
+<section id="төрөл-бүрийн-бодлого" class="level3" data-number="1.7.7">
+<h3 data-number="1.7.7" class="anchored" data-anchor-id="төрөл-бүрийн-бодлого"><span class="header-section-number">1.7.7</span> Төрөл бүрийн бодлого</h3>
 <p><strong>M.1.</strong> <span class="math inline">\(\det:F^{2\times2}\to F\)</span> тодорхойлогч функцийг авч үз. Энд <span class="math inline">\(F=\mathbb F_p\)</span> нь <span class="math inline">\(p\)</span> эрэмбийн анхны талбар, <span class="math inline">\(F^{2\times2}\)</span> нь <span class="math inline">\(2\times2\)</span> матрицуудын огторгуй. Энэ дүрслэл сюръекц болохыг, тодорхойлогчийн бүх тэг биш утга ижил тооны удаа авдгийг, харин тодорхойлогч нь <span class="math inline">\(0\)</span> байх матриц тодорхойлогч нь <span class="math inline">\(1\)</span> байх матрицаас олон байдгийг харуул.</p>
 <p><strong>M.2.</strong> <span class="math inline">\(A\)</span> нь бодит <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(A\)</span> нь <span class="math display">\[A^N+c_{N-1}A^{N-1}+\cdots+c_1A+c_0=0\]</span> гэсэн тривиал биш олон гишүүнт хамаарлыг хангах бүхэл <span class="math inline">\(N\)</span> тоо оршдогийг батал.</p>
 <p><strong>M.3.</strong> <em>(Олон гишүүнт замууд.)</em></p>
@@ -1429,8 +1428,8 @@ V=W_1\oplus\cdots\oplus W_k
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./2.html" class="pagination-link" aria-label="Бүлэг">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Бүлэг</span>
+      <a href="./2.html" class="pagination-link" aria-label="2. Бүлэг">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Бүлэг</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
