@@ -4,7 +4,7 @@ project:
 lang: mn
 
 book:
-  title: "Номын гарчиг"
+  title: "Алгебр"
   subtitle: "Дэд гарчиг"
   author: "Д.Батнасан"
   #cover-image: images/cover.png
@@ -13,7 +13,9 @@ book:
     logo: images/must-logo.png
   chapters:
     - index.qmd
-    #- 01-introduction.qmd
+    - 1.qmd
+    - 2.qmd
+    - 3.qmd
     #- appendix.qmd
 
 format:
