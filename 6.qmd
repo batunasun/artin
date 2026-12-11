@@ -1,6 +1,6 @@
 <!-- Эх: Artin, Algebra, 6-р бүлэг (хуудасны зургаас; дотоод хэрэглээ). 1-р хэсэг: зураг 1-3, 6.3-ын эхлэл хүртэл. НООРОГ: нэр томьёог хянана. -->
 
-# Тэгш хэм {#sec-symmetry}
+# 6-р бүлэг. Тэгш хэм {#sec-symmetry} {.unnumbered}
 
 > *L'algèbre n'est qu'une géométrie écrite;*\
 > *la géométrie n'est qu'une algèbre figurée.*
