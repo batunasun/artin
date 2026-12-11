@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5-р бүлэг. Шугаман операторын хэрэглээ – Алгебр</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./6.html" rel="next">
+<link href="./4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5.html">5-р бүлэг. Шугаман операторын хэрэглээ</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Алгебр</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-р бүлэг.</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-р бүлэг. Бүлэг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-р бүлэг. Вектор огторгуй</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4-р бүлэг. Шугаман операторууд</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5-р бүлэг. Шугаман операторын хэрэглээ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Тэгш хэм</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#ортогональ-матриц-ба-эргүүлэлт" id="toc-ортогональ-матриц-ба-эргүүлэлт" class="nav-link active" data-scroll-target="#ортогональ-матриц-ба-эргүүлэлт">5.1 Ортогональ матриц ба эргүүлэлт</a></li>
+  <li><a href="#тасралтгүй-чанарыг-хэрэглэх-нь" id="toc-тасралтгүй-чанарыг-хэрэглэх-нь" class="nav-link" data-scroll-target="#тасралтгүй-чанарыг-хэрэглэх-нь">5.2 Тасралтгүй чанарыг хэрэглэх нь</a></li>
+  <li><a href="#дифференциал-тэгшитгэлийн-системүүд" id="toc-дифференциал-тэгшитгэлийн-системүүд" class="nav-link" data-scroll-target="#дифференциал-тэгшитгэлийн-системүүд">5.3 Дифференциал тэгшитгэлийн системүүд</a></li>
+  <li><a href="#матрицын-экспоненциал" id="toc-матрицын-экспоненциал" class="nav-link" data-scroll-target="#матрицын-экспоненциал">5.4 Матрицын экспоненциал</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a>
+  <ul class="collapse">
+  <li><a href="#р-хэсэг.-ортогональ-матриц-ба-эргүүлэлт" id="toc-р-хэсэг.-ортогональ-матриц-ба-эргүүлэлт" class="nav-link" data-scroll-target="#р-хэсэг.-ортогональ-матриц-ба-эргүүлэлт">1-р хэсэг. Ортогональ матриц ба эргүүлэлт</a></li>
+  <li><a href="#р-хэсэг.-тасралтгүй-чанарыг-хэрэглэх-нь" id="toc-р-хэсэг.-тасралтгүй-чанарыг-хэрэглэх-нь" class="nav-link" data-scroll-target="#р-хэсэг.-тасралтгүй-чанарыг-хэрэглэх-нь">2-р хэсэг. Тасралтгүй чанарыг хэрэглэх нь</a></li>
+  <li><a href="#р-хэсэг.-дифференциал-тэгшитгэлийн-системүүд" id="toc-р-хэсэг.-дифференциал-тэгшитгэлийн-системүүд" class="nav-link" data-scroll-target="#р-хэсэг.-дифференциал-тэгшитгэлийн-системүүд">3-р хэсэг. Дифференциал тэгшитгэлийн системүүд</a></li>
+  <li><a href="#р-хэсэг.-матрицын-экспоненциал" id="toc-р-хэсэг.-матрицын-экспоненциал" class="nav-link" data-scroll-target="#р-хэсэг.-матрицын-экспоненциал">4-р хэсэг. Матрицын экспоненциал</a></li>
+  <li><a href="#төрөл-бүрийн-бодлого" id="toc-төрөл-бүрийн-бодлого" class="nav-link" data-scroll-target="#төрөл-бүрийн-бодлого">Төрөл бүрийн бодлого</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">5-р бүлэг. Шугаман операторын хэрэглээ</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Сайн тэмдэглэгээ тархийг хэрэггүй ажлаас чөлөөлж, илүү ахисан бодлогод анхаарлаа төвлөрүүлэх боломж олгодог.</p>
+<p>— Альфред Норт Уайтхед</p>
+</blockquote>
+<section id="ортогональ-матриц-ба-эргүүлэлт" class="level2">
+<h2 class="anchored" data-anchor-id="ортогональ-матриц-ба-эргүүлэлт">5.1 Ортогональ матриц ба эргүүлэлт</h2>
+<p>Энэ хэсэгт скалярын талбар нь бодит тооны талбар байна.</p>
+<p>Уншигчийг <span class="math inline">\(\mathbb R^2\)</span> дэх векторуудын скаляр үржвэртэй танил гэж үзье. <span class="math inline">\(\mathbb R^n\)</span> дэх <span class="math inline">\(X=(x_1,\ldots,x_n)^{\mathrm t}\)</span>, <span class="math inline">\(Y=(y_1,\ldots,y_n)^{\mathrm t}\)</span> багана векторуудын <em>скаляр үржвэрийг</em> <span class="math display">\[(X\cdot Y)=x_1y_1+\cdots+x_ny_n\tag{5.1.1}\]</span> гэж тодорхойлно. Скаляр үржвэрийг мөр вектор ба багана векторын матрицын үржвэр болгон бичихэд эвтэйхэн. <span class="math display">\[(X\cdot Y)=X^{\mathrm t}Y.\tag{5.1.2}\]</span></p>
+<p><span class="math inline">\(\mathbb R^2\)</span> дэх векторуудын хувьд <span class="math display">\[(X\cdot Y)=|X||Y|\cos\theta,\tag{5.1.3}\]</span> энд <span class="math inline">\(\theta\)</span> нь векторуудын хоорондох өнцөг. Энэ томьёо косинусын теоремоос гарна. <span class="math display">\[c^2=a^2+b^2-2ab\cos\theta.\tag{5.1.4}\]</span> Энд <span class="math inline">\(a,b,c\)</span> нь гурвалжны талуудын урт, <span class="math inline">\(\theta\)</span> нь <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> талын хоорондох өнцөг юм. (5.1.3)-ыг гаргахын тулд <span class="math inline">\(0,X,Y\)</span> оройтой гурвалжинд косинусын теорем хэрэглэе. Талуудын урт нь <span class="math inline">\(|X|\)</span>, <span class="math inline">\(|Y|\)</span>, <span class="math inline">\(|X-Y|\)</span> тул косинусын теоремыг <span class="math display">\[((X-Y)\cdot(X-Y))=(X\cdot X)+(Y\cdot Y)-2|X||Y|\cos\theta\]</span> гэж бичиж болно. Зүүн талыг задлахад <span class="math inline">\((X\cdot X)-2(X\cdot Y)+(Y\cdot Y)\)</span> гарна. Үүнийг баруун талтай харьцуулж (5.1.3)-ыг олно. Энэ томьёо <span class="math inline">\(\mathbb R^n\)</span> дэх векторуудад ч хүчинтэй. Гэхдээ өнцөг гэж юу болохыг ойлгох шаардлагатай бөгөөд одоохондоо үүнийг дэлгэрүүлж үзэхгүй ((8.5.2)-ыг хар).</p>
+<p><span class="math inline">\(\mathbb R^2\)</span>, <span class="math inline">\(\mathbb R^3\)</span> дахь векторуудын хувьд хамгийн чухал зүйлс нь дараах юм.</p>
+<ul>
+<li><span class="math inline">\(X\)</span> векторын уртын квадрат <span class="math inline">\(|X|^2\)</span> нь <span class="math inline">\((X\cdot X)=X^{\mathrm t}X\)</span>.</li>
+<li><span class="math inline">\(X\)</span> вектор <span class="math inline">\(Y\)</span> вектортой <em>ортогональ</em> байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(X^{\mathrm t}Y=0\)</span>. Үүнийг <span class="math inline">\(X\perp Y\)</span> гэж бичнэ.</li>
+</ul>
+<p>Эдгээрийг <span class="math inline">\(\mathbb R^n\)</span> дэх векторын <span class="math inline">\(|X|\)</span> урт болон векторуудын ортогональ чанарын тодорхойлолт болгон авъя. <span class="math inline">\(|X|^2=X^{\mathrm t}X=x_1^2+\cdots+x_n^2\)</span> нь квадратуудын нийлбэр тул <span class="math inline">\(X\)</span> тэг вектороос ялгаатай үед <span class="math inline">\(|X|\)</span> эерэг болохыг анзаар.</p>
+<p><strong>Теорем 5.1.5. Пифагорын теорем.</strong> <span class="math inline">\(X\perp Y\)</span>, <span class="math inline">\(Z=X+Y\)</span> бол <span class="math inline">\(|Z|^2=|X|^2+|Y|^2\)</span>.</p>
+<p><span class="math inline">\(Z^{\mathrm t}Z\)</span>-г задалж батална. <span class="math inline">\(X\perp Y\)</span> бол <span class="math inline">\(X^{\mathrm t}Y=Y^{\mathrm t}X=0\)</span>. Иймд <span class="math display">\[
+Z^{\mathrm t}Z=(X+Y)^{\mathrm t}(X+Y)
+=X^{\mathrm t}X+X^{\mathrm t}Y+Y^{\mathrm t}X+Y^{\mathrm t}Y
+=X^{\mathrm t}X+Y^{\mathrm t}Y.
+\]</span> <span class="math inline">\(\square\)</span></p>
+<p>Векторыг жижиг үсгээр тэмдэглэдэг тэмдэглэгээндээ шилжье. <span class="math inline">\(v_1,\ldots,v_k\)</span> нь <span class="math inline">\(\mathbb R^n\)</span> дэх хоорондоо ортогональ векторууд бөгөөд <span class="math inline">\(w=v_1+\cdots+v_k\)</span> бол Пифагорын теоремыг индукцээр хэрэглэж <span class="math display">\[|w|^2=|v_1|^2+\cdots+|v_k|^2\tag{5.1.6}\]</span> гэж гаргана.</p>
+<p><strong>Лемм 5.1.7.</strong> <span class="math inline">\(\mathbb R^n\)</span> дэх хоорондоо ортогональ тэг биш векторуудын дурын <span class="math inline">\((v_1,\ldots,v_k)\)</span> олонлог шугаман үл хамаарна.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(w=c_1v_1+\cdots+c_kv_k\)</span> нь <span class="math inline">\(c_i\)</span> коэффициентүүдийн дор хаяж нэг нь тэг биш байх шугаман хослол байг. <span class="math inline">\(w_i=c_iv_i\)</span> гэе. Тэгвэл <span class="math inline">\(w\)</span> нь хоорондоо ортогональ <span class="math inline">\(w_i\)</span> векторуудын <span class="math inline">\(w_1+\cdots+w_k\)</span> нийлбэр бөгөөд дор хаяж нэг <span class="math inline">\(w_i\)</span> тэг биш. Пифагорын теоремоор <span class="math inline">\(|w|^2=|w_1|^2+\cdots+|w_k|^2&gt;0\)</span>. Иймээс <span class="math inline">\(w\ne0\)</span>. <span class="math inline">\(\square\)</span></p>
+<ul>
+<li><span class="math inline">\(\mathbb R^n\)</span>-ийн <em>ортонормаль суурь</em> <span class="math inline">\(\mathbf B=(v_1,\ldots,v_n)\)</span> нь хоорондоо ортогональ <em>нэгж векторуудаас</em> (нэг урттай векторуудаас) бүрдэх суурь юм. Өөрөөр хэлбэл, <span class="math display">\[(v_i\cdot v_j)=\delta_{ij}\tag{5.1.8}\]</span> бол <span class="math inline">\(\mathbf B\)</span> ортонормаль суурь. Энд <em>Кронекерийн дельта</em> <span class="math inline">\(\delta_{ij}\)</span> нь нэгж матрицын <span class="math inline">\((i,j)\)</span>-р элемент бөгөөд <span class="math inline">\(i=j\)</span> бол <span class="math inline">\(1\)</span>, <span class="math inline">\(i\ne j\)</span> бол <span class="math inline">\(0\)</span>-тэй тэнцүү.</li>
+</ul>
+<p><strong>Тодорхойлолт 5.1.9.</strong> Бодит <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц <span class="math inline">\(A^{\mathrm t}A=I\)</span> нөхцөлийг хангадаг бол <em>ортогональ</em> гэнэ. Өөрөөр хэлбэл, <span class="math inline">\(A\)</span> урвуутай бөгөөд урвуу нь <span class="math inline">\(A^{\mathrm t}\)</span>.</p>
+<p><strong>Лемм 5.1.10.</strong> <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц ортогональ байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь баганууд нь <span class="math inline">\(\mathbb R^n\)</span>-ийн ортонормаль суурь үүсгэх явдал.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(A_i\)</span> нь <span class="math inline">\(A\)</span>-гийн <span class="math inline">\(i\)</span>-р багана байг. Тэгвэл <span class="math inline">\(A_i^{\mathrm t}\)</span> нь <span class="math inline">\(A^{\mathrm t}\)</span>-ийн <span class="math inline">\(i\)</span>-р мөр. <span class="math inline">\(A^{\mathrm t}A\)</span>-гийн <span class="math inline">\((i,j)\)</span>-р элемент <span class="math inline">\(A_i^{\mathrm t}A_j\)</span> тул <span class="math inline">\(A^{\mathrm t}A=I\)</span> байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь бүх <span class="math inline">\(i,j\)</span>-ийн хувьд <span class="math inline">\(A_i^{\mathrm t}A_j=\delta_{ij}\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Ортогональ матрицын дараах шинжүүдийг шалгахад хялбар.</p>
+<p><strong>Өгүүлэмж 5.1.11.</strong></p>
+<ul>
+<li><strong>(a)</strong> Ортогональ матрицуудын үржвэр ортогональ. Ортогональ матрицын урвуу буюу хөрвүүлсэн матриц мөн ортогональ. Ортогональ матрицууд <span class="math inline">\(GL_n\)</span>-ийн <span class="math inline">\(O_n\)</span> дэд бүлгийг үүсгэнэ. Үүнийг <em>ортогональ бүлэг</em> гэнэ.</li>
+<li><strong>(b)</strong> Ортогональ матрицын тодорхойлогч <span class="math inline">\(\pm1\)</span>. Тодорхойлогч нь <span class="math inline">\(1\)</span> байх ортогональ матрицууд <span class="math inline">\(O_n\)</span>-ийн <span class="math inline">\(2\)</span> индекстэй <span class="math inline">\(SO_n\)</span> дэд бүлгийг үүсгэнэ. Үүнийг <em>тусгай ортогональ бүлэг</em> гэнэ. <span class="math inline">\(\square\)</span></li>
+</ul>
+<p><strong>Тодорхойлолт 5.1.12.</strong> <span class="math inline">\(\mathbb R^n\)</span> дээрх <em>ортогональ оператор</em> <span class="math inline">\(T\)</span> гэдэг нь скаляр үржвэрийг хадгалдаг шугаман оператор юм. Дурын <span class="math inline">\(X,Y\)</span> хос векторын хувьд <span class="math display">\[(TX\cdot TY)=(X\cdot Y).\]</span></p>
+<p><strong>Өгүүлэмж 5.1.13.</strong> <span class="math inline">\(\mathbb R^n\)</span> дээрх <span class="math inline">\(T\)</span> шугаман оператор ортогональ байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь векторын уртыг хадгалах явдал. Өөрөөр хэлбэл, бүх <span class="math inline">\(X\)</span> векторын хувьд <span class="math inline">\((TX\cdot TX)=(X\cdot X)\)</span>.</p>
+<p><em>Баталгаа.</em> Уртыг хадгалдаг гэж үзээд <span class="math inline">\(\mathbb R^n\)</span> дэх дурын <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> вектор авъя. Тэгвэл <span class="math display">\[(T(X+Y)\cdot T(X+Y))=((X+Y)\cdot(X+Y)).\]</span> Энэ тэнцэтгэлийн хоёр талыг задлаад ижил гишүүдийг хураахад <span class="math inline">\((TX\cdot TY)=(X\cdot Y)\)</span> гэж гарна. <span class="math inline">\(\square\)</span></p>
+<p><strong>Өгүүлэмж 5.1.14.</strong> <span class="math inline">\(\mathbb R^n\)</span> дээрх <span class="math inline">\(T\)</span> шугаман оператор ортогональ байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь стандарт суурьтай харьцуулсан <span class="math inline">\(A\)</span> матриц нь ортогональ байх явдал.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(A\)</span> нь <span class="math inline">\(T\)</span>-ийн матриц бол <span class="math display">\[(TX\cdot TY)=(AX)^{\mathrm t}(AY)=X^{\mathrm t}(A^{\mathrm t}A)Y.\]</span> Оператор ортогональ байх зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь баруун тал бүх <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-ийн хувьд <span class="math inline">\(X^{\mathrm t}Y\)</span>-тэй тэнцүү байх явдал. Үүнийг <span class="math inline">\(X^{\mathrm t}(A^{\mathrm t}A-I)Y=0\)</span> гэж бичиж болно. Энэ нь <span class="math inline">\(A^{\mathrm t}A-I=0\)</span> үед, зөвхөн тэр үед биелэхийг дараах лемм харуулна. Иймээс <span class="math inline">\(A\)</span> ортогональ. <span class="math inline">\(\square\)</span></p>
+<p><strong>Лемм 5.1.15.</strong> <span class="math inline">\(M\)</span> нь <span class="math inline">\(n\times n\)</span> матриц байг. Бүх <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> багана векторын хувьд <span class="math inline">\(X^{\mathrm t}MY=0\)</span> бол <span class="math inline">\(M=0\)</span>.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(e_i^{\mathrm t}Me_j\)</span> үржвэр <span class="math inline">\(M\)</span>-ийн <span class="math inline">\((i,j)\)</span>-р элементтэй тэнцүү. Жишээ нь <span class="math display">\[[0\ \ 1]\begin{bmatrix}m_{11}&amp;m_{12}\\m_{21}&amp;m_{22}\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=m_{21}.\]</span> Бүх <span class="math inline">\(i,j\)</span>-ийн хувьд <span class="math inline">\(e_i^{\mathrm t}Me_j=0\)</span> бол <span class="math inline">\(M=0\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Одоо ортогональ <span class="math inline">\(2\times2\)</span> матрицуудыг дүрсэлье.</p>
+<ul>
+<li><span class="math inline">\(\mathbb R^2\)</span> дээрх <span class="math inline">\(T\)</span> шугаман оператор нь харгалзан <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span> хувийн утгатай, хоорондоо ортогональ <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> хувийн векторуудтай бол <em>тольдолт</em> гэнэ.</li>
+</ul>
+<p>Ийм оператор <span class="math inline">\(v_1\)</span>-ийг хэвээр үлдээж, түүнд ортогональ <span class="math inline">\(v_2\)</span> векторын тэмдгийг сольдог учраас <span class="math inline">\(v_1\)</span>-ээр үүсгэсэн нэг хэмжээст дэд огторгуйгаар хавтгайг тольдоно. <span class="math inline">\(e_1\)</span> тэнхлэгээр тольдох үйлдлийг <span class="math display">\[S_0=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\tag{5.1.16}\]</span> матриц өгнө.</p>
+<p><strong>Теорем 5.1.17.</strong></p>
+<ul>
+<li><strong>(a)</strong> Тодорхойлогч нь <span class="math inline">\(1\)</span> байх ортогональ <span class="math inline">\(2\times2\)</span> матрицууд нь <span class="math display">\[R=\begin{bmatrix}c&amp;-s\\s&amp;c\end{bmatrix},\qquad c=\cos\theta,\quad s=\sin\theta\tag{5.1.18}\]</span> хэлбэртэй. Энд <span class="math inline">\(\theta\)</span> нь ямар нэг өнцөг. <span class="math inline">\(R\)</span> матриц нь <span class="math inline">\(\mathbb R^2\)</span> хавтгайг координатын эхийг тойруулж цагийн зүүний эсрэг <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлэхийг төлөөлнө.</li>
+<li><strong>(b)</strong> Тодорхойлогч нь <span class="math inline">\(-1\)</span> байх ортогональ <span class="math inline">\(2\times2\)</span> матрицууд нь <span class="math display">\[S=\begin{bmatrix}c&amp;s\\s&amp;-c\end{bmatrix}=RS_0\tag{5.1.19}\]</span> хэлбэртэй. Энд <span class="math inline">\(c\)</span>, <span class="math inline">\(s\)</span> нь дээрхийн адил. <span class="math inline">\(S\)</span> матриц нь <span class="math inline">\(e_1\)</span> тэнхлэгтэй <span class="math inline">\(\frac12\theta\)</span> өнцөг үүсгэдэг <span class="math inline">\(\mathbb R^2\)</span>-ийн нэг хэмжээст дэд огторгуйгаар хавтгайг тольдоно.</li>
+</ul>
+<p><em>Баталгаа.</em> <span class="math inline">\(A=\begin{bmatrix}c&amp;*\\s&amp;*\end{bmatrix}\)</span> нь ортогональ байг. Тэгвэл баганууд нь нэгж вектор (5.1.10) тул <span class="math inline">\((c,s)^{\mathrm t}\)</span> цэг нэгж тойрог дээр оршино. Иймээс ямар нэг <span class="math inline">\(\theta\)</span> өнцгийн хувьд <span class="math inline">\(c=\cos\theta\)</span>, <span class="math inline">\(s=\sin\theta\)</span>. <span class="math inline">\(R\)</span> нь (5.1.18) матриц байх <span class="math inline">\(P=R^{\mathrm t}A\)</span> үржвэрийг авч үзье. <span class="math display">\[P=R^{\mathrm t}A=\begin{bmatrix}1&amp;*\\0&amp;*\end{bmatrix}.\tag{5.1.20}\]</span> <span class="math inline">\(R^{\mathrm t}\)</span> ба <span class="math inline">\(A\)</span> ортогональ тул <span class="math inline">\(P\)</span> мөн ортогональ. Лемм 5.1.10-аар хоёр дахь багана нь эхнийхтэй ортогональ нэгж вектор. Иймээс <span class="math display">\[P=\begin{bmatrix}1&amp;0\\0&amp;\pm1\end{bmatrix}.\tag{5.1.21}\]</span> Буцааж бичвэл <span class="math inline">\(A=RP\)</span>. Иймд <span class="math inline">\(\det A=1\)</span> үед <span class="math inline">\(A=R\)</span>, <span class="math inline">\(\det A=-1\)</span> үед <span class="math inline">\(A=S=RS_0\)</span>.</p>
+<p><span class="math inline">\(R\)</span> нь эргүүлэлтийг төлөөлдгийг үзсэн (4.2.2). Харин <span class="math inline">\(S\)</span> матрицаар тодорхойлогдох операторыг тогтоох хэрэгтэй. <span class="math inline">\(S\)</span>-ийн характеристик олон гишүүнт <span class="math inline">\(t^2-1\)</span> тул хувийн утгууд нь <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>. Эдгээр хувийн утгатай нэгж хувийн векторуудыг <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_2\)</span> гэе. <span class="math inline">\(S\)</span> ортогональ учраас <span class="math display">\[(X_1\cdot X_2)=(SX_1\cdot SX_2)=(X_1\cdot {-X_2})=-(X_1\cdot X_2).\]</span> Иймээс <span class="math inline">\((X_1\cdot X_2)=0\)</span>. Хувийн векторууд ортогональ. <span class="math inline">\(X_1\)</span>-ээр үүссэн шулуун нь тольдолтын шулуун. Энэ шулууныг тогтоохын тулд <span class="math inline">\(X\)</span> нэгж векторыг <span class="math inline">\((c',s')^{\mathrm t}\)</span> гэж бичье. Энд <span class="math inline">\(c'=\cos\alpha\)</span>, <span class="math inline">\(s'=\sin\alpha\)</span>. Тэгвэл <span class="math display">\[SX=\begin{bmatrix}cc'+ss'\\sc'-cs'\end{bmatrix}=\begin{bmatrix}\cos(\theta-\alpha)\\\sin(\theta-\alpha)\end{bmatrix}.\]</span> <span class="math inline">\(\alpha=\frac12\theta\)</span> үед <span class="math inline">\(X\)</span> нь <span class="math inline">\(1\)</span> хувийн утгатай хувийн вектор буюу үл хөдлөх вектор. <span class="math inline">\(\square\)</span></p>
+<p>Дараа нь <span class="math inline">\(3\times3\)</span> хэмжээтэй эргүүлэлтийн матрицуудыг дүрсэлье.</p>
+<p><strong>Тодорхойлолт 5.1.22.</strong> <span class="math inline">\(\mathbb R^3\)</span>-ыг координатын эхийг тойруулан <em>эргүүлэх</em> үйлдэл гэдэг нь дараах шинжтэй <span class="math inline">\(\rho\)</span> шугаман оператор юм.</p>
+<ul>
+<li><span class="math inline">\(\rho\)</span> нь <span class="math inline">\(\rho\)</span>-ийн <em>туйл</em> гэж нэрлэх <span class="math inline">\(u\)</span> нэгж векторыг хэвээр үлдээнэ.</li>
+<li><span class="math inline">\(\rho\)</span> нь <span class="math inline">\(u\)</span>-тай ортогональ хоёр хэмжээст <span class="math inline">\(W\)</span> дэд огторгуйг эргүүлнэ.</li>
+</ul>
+<p><span class="math inline">\(u\)</span>-ээр үүсгэгдсэн <span class="math inline">\(\ell\)</span> шулуун нь <em>эргүүлэлтийн тэнхлэг</em> юм. Адилтгал операторын тэнхлэг тодорхойгүй боловч түүнийг бас эргүүлэлт гэнэ.</p>
+<p><span class="math inline">\(3\times3\)</span> хэмжээтэй <span class="math inline">\(R\)</span> матрицаар үржүүлэх үйлдэл нь <span class="math inline">\(\mathbb R^3\)</span>-ын эргүүлэлт бол <span class="math inline">\(R\)</span>-ийг <em>эргүүлэлтийн матриц</em> гэнэ.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 155 103" width="230" role="img" aria-label="u тэнхлэгийг тойрсон θ өнцгийн эргүүлэлт"><defs><marker id="arrow5123" markerwidth="7" markerheight="6" refx="6" refy="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"></path></marker></defs><g fill="none" stroke="currentColor" stroke-width="1"><path d="M63 82V12M63 82L22 24M63 82L142 61" marker-end="url(#arrow5123)"></path><path d="M63 69l9-2 3 12M63 34Q47 34 36 43" marker-end="url(#arrow5123)"></path></g><g fill="currentColor" font-family="serif" font-size="13" font-style="italic"><text x="143" y="60">u</text><text x="45" y="29">θ</text></g></svg>
+<p><strong>(5.1.23)</strong> <span class="math inline">\(\mathbb R^3\)</span>-ын эргүүлэлт.</p>
+<p>Эргүүлэх өнцгийн тэмдэг <span class="math inline">\(W\)</span> дэд огторгуйг хэрхэн чиглүүлснээс хамаарна. <span class="math inline">\(W\)</span>-г <span class="math inline">\(u\)</span> сумны үзүүр талаас харж чиглүүлье. Зурагт үзүүлсэн <span class="math inline">\(\theta\)</span> өнцөг эерэг. (Энэ нь «баруун гарын дүрэм».)</p>
+<p><span class="math inline">\(u\)</span> нь <span class="math inline">\(e_1\)</span> вектор байхад <span class="math inline">\((e_2,e_3)\)</span> олонлог <span class="math inline">\(W\)</span>-ийн суурь болох бөгөөд <span class="math inline">\(\rho\)</span>-ийн матриц <span class="math display">\[M=\begin{bmatrix}1&amp;0&amp;0\\0&amp;c&amp;-s\\0&amp;s&amp;c\end{bmatrix}\tag{5.1.24}\]</span> хэлбэртэй. Баруун доод <span class="math inline">\(2\times2\)</span> дэд матриц нь (5.1.18) эргүүлэлтийн матриц.</p>
+<ul>
+<li>Адилтгалаас ялгаатай эргүүлэлтийг туйл <span class="math inline">\(u\)</span> ба тэг биш <span class="math inline">\(\theta\)</span> эргүүлэх өнцгөөс бүрдэх <span class="math inline">\((u,\theta)\)</span> хосоор дүрсэлнэ. Үүнийг эргүүлэлтийн <em>спин</em> гэнэ.</li>
+</ul>
+<p><span class="math inline">\((u,\theta)\)</span> спинтэй эргүүлэлтийг <span class="math inline">\(\rho_{(u,\theta)}\)</span> гэж тэмдэглэж болно. Адилтгалаас ялгаатай <span class="math inline">\(\rho\)</span> эргүүлэлт бүр хоёр туйлтай. Тэдгээр нь эргүүлэлтийн <span class="math inline">\(\ell\)</span> тэнхлэг <span class="math inline">\(\mathbb R^3\)</span> дахь нэгж бөмбөрцгийг огтлох цэгүүд юм. Эдгээр нь <span class="math inline">\(\rho\)</span>-ийн <span class="math inline">\(1\)</span> хувийн утгатай нэгж хувийн векторууд. Туйл <span class="math inline">\(u\)</span>-г сонгоход <span class="math inline">\(\ell\)</span> дээр чиглэл тогтоно. Чиглэлийг эсрэгээр солиход эргүүлэх өнцгийн тэмдэг солигдоно. <span class="math inline">\((u,\theta)\)</span> нь <span class="math inline">\(\rho\)</span>-ийн спин бол <span class="math inline">\((-u,-\theta)\)</span> мөн спин. Иймээс эргүүлэлт бүр хоёр спинтэй бөгөөд <span class="math inline">\(\rho_{(u,\theta)}=\rho_{(-u,-\theta)}\)</span>.</p>
+<p><strong>Теорем 5.1.25. Эйлерийн теорем.</strong> <span class="math inline">\(3\times3\)</span> эргүүлэлтийн матрицууд нь тодорхойлогч нь <span class="math inline">\(1\)</span> байх ортогональ <span class="math inline">\(3\times3\)</span> матрицууд буюу <span class="math inline">\(SO_3\)</span> тусгай ортогональ бүлгийн элементүүд юм.</p>
+<p><span class="math inline">\(SO_3\)</span> нь бүлэг гэдэг баримтаас Эйлерийн теоремын нэг онцгой үр дагавар гарна. Энэ нь алгебрийн ч, геометрийн ч хувьд илэрхий биш.</p>
+<p><strong>Мөрдлөгөө 5.1.26.</strong> Дурын хоёр тэнхлэг тойрсон эргүүлэлтийн зохиомж нь ямар нэг тэнхлэг тойрсон эргүүлэлт юм. <span class="math inline">\(\square\)</span></p>
+<p>Элементүүд нь эргүүлэлтийг төлөөлдөг учраас <span class="math inline">\(SO_2\)</span>, <span class="math inline">\(SO_3\)</span> бүлгүүдийг хоёр ба гурван хэмжээст <em>эргүүлэлтийн бүлэг</em> гэнэ. Хэмжээс <span class="math inline">\(3\)</span>-аас их болоход байдал илүү төвөгтэй. Дараах <span class="math inline">\(4\times4\)</span> матриц <span class="math display">\[
+\begin{bmatrix}
+\cos\alpha&amp;-\sin\alpha&amp;0&amp;0\\
+\sin\alpha&amp;\cos\alpha&amp;0&amp;0\\
+0&amp;0&amp;\cos\beta&amp;-\sin\beta\\
+0&amp;0&amp;\sin\beta&amp;\cos\beta
+\end{bmatrix}
+\tag{5.1.27}
+\]</span> нь <span class="math inline">\(SO_4\)</span>-ийн элемент. Энэ матрицаар зүүнээс үржүүлэхэд <span class="math inline">\((e_1,e_2)\)</span>-оор үүсгэгдсэн хоёр хэмжээст дэд огторгуй <span class="math inline">\(\alpha\)</span> өнцгөөр, <span class="math inline">\((e_3,e_4)\)</span>-өөр үүсгэгдсэн дэд огторгуй <span class="math inline">\(\beta\)</span> өнцгөөр эргэнэ.</p>
+<p>Эйлерийн теоремын баталгааг эхлэхээс өмнө өөр хоёр үр дагаврыг тэмдэглэе.</p>
+<p><strong>Мөрдлөгөө 5.1.28.</strong> <span class="math inline">\(M\)</span> нь <span class="math inline">\((u,\alpha)\)</span> спинтэй <span class="math inline">\(\rho_{(u,\alpha)}\)</span> эргүүлэлтийг төлөөлдөг <span class="math inline">\(SO_3\)</span> дахь матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(M\)</span>-ийн мөр <span class="math inline">\(1+2\cos\alpha\)</span>.</li>
+<li><strong>(b)</strong> <span class="math inline">\(B\)</span> нь <span class="math inline">\(SO_3\)</span>-ийн өөр нэг элемент, <span class="math inline">\(u'=Bu\)</span> байг. Коньюгат <span class="math inline">\(M'=BMB^{\mathrm t}\)</span> нь <span class="math inline">\((u',\alpha)\)</span> спинтэй <span class="math inline">\(\rho_{(u',\alpha)}\)</span> эргүүлэлтийг төлөөлнө.</li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> <span class="math inline">\(v_1=u\)</span> байхаар <span class="math inline">\(\mathbb R^3\)</span>-ийн <span class="math inline">\((v_1,v_2,v_3)\)</span> ортонормаль суурийг сонгоно. Шинэ суурьтай харьцуулсан <span class="math inline">\(\rho\)</span>-ийн матриц (5.1.24) хэлбэртэй бөгөөд мөр нь <span class="math inline">\(1+2\cos\alpha\)</span> байна. Мөр сууриас хамаарахгүй учраас <span class="math inline">\(M\)</span>-ийн мөр мөн <span class="math inline">\(1+2\cos\alpha\)</span>.</p>
+<p><strong>(b)</strong> <span class="math inline">\(SO_3\)</span> бүлэг тул <span class="math inline">\(M'\)</span> нь <span class="math inline">\(SO_3\)</span>-ийн элемент. Эйлерийн теоремоор <span class="math inline">\(M'\)</span> эргүүлэлтийн матриц. Түүнчлэн <span class="math inline">\(u'\)</span> нь энэ эргүүлэлтийн туйл. Үнэхээр <span class="math inline">\(B\)</span> ортогональ учраас <span class="math inline">\(u'=Bu\)</span> нэгж урттай бөгөөд <span class="math display">\[M'u'=BMB^{-1}u'=BMu=Bu=u'.\]</span> <span class="math inline">\(u'\)</span> туйлыг тойрох <span class="math inline">\(M'\)</span>-ийн эргүүлэх өнцгийг <span class="math inline">\(\alpha'\)</span> гэе. <span class="math inline">\(M\)</span> ба түүний коньюгат <span class="math inline">\(M'\)</span>-ийн мөрүүд тэнцүү тул <span class="math inline">\(\cos\alpha=\cos\alpha'\)</span>. Иймд <span class="math inline">\(\alpha'=\pm\alpha\)</span>. Эйлерийн теоремоор <span class="math inline">\(B\)</span> матриц мөн эргүүлэлтийг төлөөлнө. Түүнийг ямар нэг туйлыг тойрсон <span class="math inline">\(\beta\)</span> өнцөгтэй эргүүлэлт гэе. <span class="math inline">\(B\)</span>, <span class="math inline">\(M'\)</span> нь <span class="math inline">\(\beta\)</span>-аас тасралтгүй хамаардаг тул <span class="math inline">\(\alpha'\)</span>-ийн <span class="math inline">\(\pm\alpha\)</span> хоёр утгын зөвхөн нэг нь гарч болно. <span class="math inline">\(\beta=0\)</span> үед <span class="math inline">\(B=I\)</span>, <span class="math inline">\(M'=M\)</span>, <span class="math inline">\(\alpha'=\alpha\)</span>. Иймд бүх <span class="math inline">\(\beta\)</span>-гийн хувьд <span class="math inline">\(\alpha'=\alpha\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Лемм 5.1.29.</strong> Тодорхойлогч нь <span class="math inline">\(1\)</span> байх ортогональ <span class="math inline">\(3\times3\)</span> матриц <span class="math inline">\(M\)</span> нь <span class="math inline">\(1\)</span>-тэй тэнцүү хувийн утгатай.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(1\)</span> нь хувийн утга болохыг харуулахын тулд <span class="math inline">\(M-I\)</span> матрицын тодорхойлогч тэг гэдгийг харуулна. <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times n\)</span> матриц бол <span class="math inline">\(\det(-B)=(-1)^n\det B\)</span>. Бид <span class="math inline">\(3\times3\)</span> матрицтай ажиллаж буй тул <span class="math inline">\(\det(M-I)=-\det(I-M)\)</span>. Мөн <span class="math inline">\(\det(M-I)^{\mathrm t}=\det(M-I)\)</span>, <span class="math inline">\(\det M=1\)</span>. Тэгвэл <span class="math display">\[
+\det(M-I)=\det(M-I)^{\mathrm t}=(\det M)\det(M-I)^{\mathrm t}
+=\det(M(M^{\mathrm t}-I))=\det(I-M).
+\]</span> <span class="math inline">\(\det(M-I)=\det(I-M)\)</span> хамаарлаас <span class="math inline">\(\det(M-I)=0\)</span> гэж гарна. <span class="math inline">\(\square\)</span></p>
+<p><em>Эйлерийн теоремын баталгаа.</em> <span class="math inline">\(M\)</span> нь <span class="math inline">\((u,\alpha)\)</span> спинтэй <span class="math inline">\(\rho\)</span> эргүүлэлтийг төлөөлдөг гэж үзье. <span class="math inline">\(u\)</span> дээр түүнд ортогональ <span class="math inline">\(W\)</span> огторгуйн ортонормаль суурийг нэмж <span class="math inline">\(V\)</span>-ийн <span class="math inline">\(\mathbf B\)</span> ортонормаль суурийг байгуулна. Энэ суурьтай харьцуулсан <span class="math inline">\(\rho\)</span>-ийн <span class="math inline">\(M'\)</span> матриц ортогональ, тодорхойлогч нь <span class="math inline">\(1\)</span> байх (5.1.24) хэлбэртэй. Мөн <span class="math inline">\(M=PM'P^{-1}\)</span> бөгөөд <span class="math inline">\(P\)</span> матриц <span class="math inline">\([\mathbf B]\)</span>-тэй тэнцүү (3.5.13). Баганууд нь ортонормаль тул <span class="math inline">\([\mathbf B]\)</span> ортогональ. Иймээс <span class="math inline">\(M\)</span> мөн ортогональ бөгөөд тодорхойлогч нь <span class="math inline">\(1\)</span>.</p>
+<p>Урвуугаар, <span class="math inline">\(M\)</span> нь тодорхойлогч нь <span class="math inline">\(1\)</span> байх ортогональ матриц, <span class="math inline">\(T\)</span> нь <span class="math inline">\(M\)</span>-ээр зүүнээс үржүүлэх үйлдэл байг. <span class="math inline">\(u\)</span> нь <span class="math inline">\(1\)</span> хувийн утгатай нэгж хувийн вектор, <span class="math inline">\(W\)</span> нь <span class="math inline">\(u\)</span>-тай ортогональ хоёр хэмжээст огторгуй байг. <span class="math inline">\(T\)</span> нь <span class="math inline">\(u\)</span>-г хэвээр үлдээдэг ортогональ оператор тул <span class="math inline">\(W\)</span>-г өөрт нь дүрсэлнэ. Иймд <span class="math inline">\(W\)</span> нь <span class="math inline">\(T\)</span>-инвариант дэд огторгуй бөгөөд операторыг <span class="math inline">\(W\)</span> дээр хязгаарлаж болно.</p>
+<p><span class="math inline">\(T\)</span> ортогональ учраас уртыг хадгална (5.1.13). Иймд <span class="math inline">\(W\)</span> дээрх хязгаарлалт нь мөн ортогональ. <span class="math inline">\(W\)</span> хоёр хэмжээст бөгөөд хоёр хэмжээст ортогональ операторуудыг бид мэднэ. Тэдгээр нь эргүүлэлт ба тольдолт (5.1.17). Тольдолт нь тодорхойлогч нь <span class="math inline">\(-1\)</span> байх оператор. <span class="math inline">\(T\)</span> нь <span class="math inline">\(W\)</span> дээр тольдолт байдлаар үйлчилж, түүнд ортогональ <span class="math inline">\(u\)</span> векторыг хэвээр үлдээдэг бол түүний тодорхойлогч мөн <span class="math inline">\(-1\)</span> байх байлаа. Энэ нь манай тохиолдолд биелэхгүй учраас <span class="math inline">\(T|_W\)</span> эргүүлэлт. Ингэснээр Тодорхойлолт 5.1.22-ын хоёр дахь нөхцөл батлагдаж, <span class="math inline">\(T\)</span> нь эргүүлэлт болох нь харагдана. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="тасралтгүй-чанарыг-хэрэглэх-нь" class="level2">
+<h2 class="anchored" data-anchor-id="тасралтгүй-чанарыг-хэрэглэх-нь">5.2 Тасралтгүй чанарыг хэрэглэх нь</h2>
+<p>Комплекс матрицын тухай янз бүрийн баримтыг диагональчлалаар гаргаж болно. Ингэхдээ энд тайлбарлах тасралтгүй чанарт тулгуурласан үндэслэлийг хэрэглэнэ.</p>
+<p><span class="math inline">\(n\times n\)</span> матрицуудын <span class="math inline">\(A_k\)</span> дараалал <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матриц руу нийлнэ гэдэг нь <span class="math inline">\(i,j\)</span> бүрийн хувьд <span class="math inline">\(A_k\)</span>-ийн <span class="math inline">\((i,j)\)</span>-р элемент <span class="math inline">\(A\)</span>-гийн <span class="math inline">\((i,j)\)</span>-р элемент рүү нийлнэ гэсэн үг. Үүнтэй адил комплекс коэффициенттэй <span class="math inline">\(n\)</span> зэргийн олон гишүүнтүүдийн <span class="math inline">\(p_k(t)\)</span>, <span class="math inline">\(k=1,2,\ldots\)</span> дараалал <span class="math inline">\(n\)</span> зэргийн <span class="math inline">\(p(t)\)</span> олон гишүүнт рүү нийлнэ гэдэг нь <span class="math inline">\(j\)</span> бүрийн хувьд <span class="math inline">\(p_k\)</span> дэх <span class="math inline">\(t^j\)</span>-ийн коэффициент <span class="math inline">\(p\)</span> дэх харгалзах коэффициент рүү нийлнэ гэсэн үг. Комплекс тоо, матриц эсвэл олон гишүүнтийн <span class="math inline">\(S_k\)</span> дараалал <span class="math inline">\(S\)</span> рүү нийлэхийг <span class="math inline">\(S_k\to S\)</span> гэж бичиж болно.</p>
+<p><strong>Өгүүлэмж 5.2.1. Язгууруудын тасралтгүй чанар.</strong> <span class="math inline">\(p_k(t)\)</span> нь зэрэг нь <span class="math inline">\(\le n\)</span>, ахлах коэффициент нь <span class="math inline">\(1\)</span> байх олон гишүүнтүүдийн дараалал, <span class="math inline">\(p(t)\)</span> нь ахлах коэффициент нь <span class="math inline">\(1\)</span> байх өөр нэг <span class="math inline">\(n\)</span> зэргийн олон гишүүнт байг. <span class="math inline">\(\alpha_{k,1},\ldots,\alpha_{k,n}\)</span> болон <span class="math inline">\(\alpha_1,\ldots,\alpha_n\)</span> нь эдгээр олон гишүүнтийн язгууруудыг тэмдэглэг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(\nu=1,\ldots,n\)</span> бүрийн хувьд <span class="math inline">\(\alpha_{k,\nu}\to\alpha_\nu\)</span> бол <span class="math inline">\(p_k\to p\)</span>.</li>
+<li><strong>(b)</strong> Урвуугаар, <span class="math inline">\(p_k\to p\)</span> бол <span class="math inline">\(\nu=1,\ldots,n\)</span> бүрийн хувьд <span class="math inline">\(\alpha_{k,\nu}\to\alpha_\nu\)</span> байхаар <span class="math inline">\(p_k\)</span>-ийн <span class="math inline">\(\alpha_{k,\nu}\)</span> язгууруудыг дугаарлаж болно.</li>
+</ul>
+<p><strong>(b)</strong> хэсэгт <span class="math inline">\(p_k\)</span> олон гишүүнт бүрийн язгууруудыг тус тусад нь дахин дугаарлах хэрэгтэй.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(p_k(t)=(t-\alpha_{k,1})\cdots(t-\alpha_{k,n})\)</span>, <span class="math inline">\(p(t)=(t-\alpha_1)\cdots(t-\alpha_n)\)</span> гэдгийг тэмдэглэе. <span class="math inline">\(p(t)\)</span>-ийн коэффициентүүд нь язгууруудаас хамаарсан тасралтгүй функцүүд, тухайлбал олон гишүүнт функцүүд учраас <strong>(a)</strong> гарна. Харин <strong>(b)</strong> тийм ч илэрхий биш.</p>
+<p><em>Алхам 1.</em> <span class="math inline">\(\alpha_{k,\nu}\)</span> нь <span class="math inline">\(p_k\)</span>-ийн <span class="math inline">\(\alpha_1\)</span>-д хамгийн ойр язгуур, өөрөөр хэлбэл <span class="math inline">\(|\alpha_{k,\nu}-\alpha_1|\)</span> хамгийн бага байг. Энэ язгуур <span class="math inline">\(\alpha_{k,1}\)</span> болохоор <span class="math inline">\(p_k\)</span>-ийн язгууруудыг дахин дугаарлана. Тэгвэл <span class="math display">\[
+|\alpha_1-\alpha_{k,1}|^n\le |(\alpha_1-\alpha_{k,1})\cdots(\alpha_1-\alpha_{k,n})|
+=|p_k(\alpha_1)|.
+\]</span> Баруун тал <span class="math inline">\(|p(\alpha_1)|=0\)</span> руу нийлнэ. Иймээс зүүн тал ч тэг рүү нийлнэ. Энэ нь <span class="math inline">\(\alpha_{k,1}\to\alpha_1\)</span> болохыг харуулна.</p>
+<p><em>Алхам 2.</em> Хувааж <span class="math inline">\(p_k(t)=(t-\alpha_{k,1})q_k(t)\)</span>, <span class="math inline">\(p(t)=(t-\alpha_1)q(t)\)</span> гэж бичье. Тэгвэл <span class="math inline">\(q_k\)</span>, <span class="math inline">\(q\)</span> нь ахлах коэффициент нь <span class="math inline">\(1\)</span> байх олон гишүүнтүүд бөгөөд язгуурууд нь харгалзан <span class="math inline">\(\alpha_{k,2},\ldots,\alpha_{k,n}\)</span>, <span class="math inline">\(\alpha_2,\ldots,\alpha_n\)</span>. <span class="math inline">\(q_k\to q\)</span> гэдгийг харуулбал <span class="math inline">\(n\)</span> зэргээр индукц хэрэглэж, <span class="math inline">\(q_k\)</span>-ийн язгууруудыг <span class="math inline">\(q\)</span>-ийн язгуурууд руу нийлэхээр эрэмбэлж чадна. Ингээд баталгаа дуусна.</p>
+<p><span class="math inline">\(q_k\to q\)</span> болохыг харуулахын тулд хуваах үйлдлийг ил тод гүйцэтгэе. Тэмдэглэгээг хялбарчлахын тулд <span class="math inline">\(\alpha_1\)</span>-ийн <span class="math inline">\(1\)</span> доод индексийг орхино. <span class="math inline">\(p(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0\)</span>, <span class="math inline">\(q(t)=t^{n-1}+b_{n-2}t^{n-2}+\cdots+b_1t+b_0\)</span> гэж бичье. <span class="math inline">\(p_k\)</span>, <span class="math inline">\(q_k\)</span>-ийн тэмдэглэгээ мөн адил байг. <span class="math inline">\(p(t)=(t-\alpha)q(t)\)</span> тэгшитгэлээс <span class="math display">\[
+\begin{aligned}
+b_{n-2}&amp;=\alpha+a_{n-1},\\
+b_{n-3}&amp;=\alpha^2+\alpha a_{n-1}+a_{n-2},\\
+&amp;\ \vdots\\
+b_0&amp;=\alpha^{n-1}+\alpha^{n-2}a_{n-1}+\cdots+\alpha a_2+a_1.
+\end{aligned}
+\]</span> <span class="math inline">\(\alpha_{k,1}\to\alpha\)</span>, <span class="math inline">\(a_{k,i}\to a_i\)</span> тул <span class="math inline">\(b_{k,i}\to b_i\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Өгүүлэмж 5.2.2.</strong> <span class="math inline">\(A\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(A\)</span> руу нийлдэг бөгөөд бүх <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(A_k\)</span>-ийн характеристик олон гишүүнт <span class="math inline">\(p_k(t)\)</span> ялгаатай язгууруудтай байх <span class="math inline">\(A_k\)</span> матрицуудын дараалал оршино.</li>
+<li><strong>(b)</strong> <span class="math inline">\(A_k\)</span> матрицуудын дараалал <span class="math inline">\(A\)</span> руу нийлдэг бол тэдгээрийн характеристик олон гишүүнтүүдийн <span class="math inline">\(p_k(t)\)</span> дараалал <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт <span class="math inline">\(p(t)\)</span> рүү нийлнэ.</li>
+<li><strong>(c)</strong> <span class="math inline">\(\lambda_i\)</span> нь характеристик олон гишүүнт <span class="math inline">\(p\)</span>-ийн язгуурууд байг. <span class="math inline">\(A_k\to A\)</span> бол <span class="math inline">\(p_k\)</span>-ийн <span class="math inline">\(\lambda_{k,i}\)</span> язгууруудыг <span class="math inline">\(i\)</span> бүрийн хувьд <span class="math inline">\(\lambda_{k,i}\to\lambda_i\)</span> байхаар дугаарлаж болно.</li>
+</ul>
+<p><em>Баталгаа.</em> <strong>(a)</strong> Өгүүлэмж 4.6.1-ээр <span class="math inline">\(A'=P^{-1}AP\)</span> нь дээд гурвалжин байх урвуутай <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(P\)</span> матриц оршино. <span class="math inline">\(A'\)</span>-ийн хувийн утгууд нь түүний диагоналийн элементүүд байна. <span class="math inline">\(A'\)</span> руу нийлдэг, диагоналиас гадуурх элементүүд нь <span class="math inline">\(A'\)</span>-ийнхтай ижил, диагоналийн элементүүд нь хоорондоо ялгаатай <span class="math inline">\(A_k'\)</span> матрицуудын дараалал авъя. Тэгвэл <span class="math inline">\(A_k'\)</span> дээд гурвалжин бөгөөд характеристик олон гишүүнт нь ялгаатай язгууруудтай. <span class="math inline">\(A_k=PA_k'P^{-1}\)</span> гэе. Матриц үржүүлэх үйлдэл тасралтгүй тул <span class="math inline">\(A_k\to A\)</span>. <span class="math inline">\(A_k\)</span>-ийн характеристик олон гишүүнт <span class="math inline">\(A_k'\)</span>-ийнхтай ижил учраас ялгаатай язгууруудтай.</p>
+<p>Характеристик олон гишүүнтийн коэффициентүүд матрицын элементүүдээс тасралтгүй хамаарна. Иймээс <strong>(b)</strong> нь <strong>(a)</strong>-гаас, <strong>(c)</strong> нь Өгүүлэмж 5.2.1-ээс гарна. <span class="math inline">\(\square\)</span></p>
+<p>Тасралтгүй чанарыг ашиглан алдарт <em>Кэли–Хамильтоны теоремыг</em> баталж болно. Теоремыг матрицын хэлбэрээр томьёолъё.</p>
+<p><strong>Теорем 5.2.3. Кэли–Хамильтоны теорем.</strong> <span class="math inline">\(p(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_1t+c_0\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын характеристик олон гишүүнт байг. Тэгвэл <span class="math inline">\(p(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I\)</span> нь тэг матриц.</p>
+<p>Жишээ нь ердийн тэмдэглэгээгээр <span class="math inline">\(a,b,c,d\)</span> элементүүдтэй <span class="math inline">\(2\times2\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын характеристик олон гишүүнт <span class="math inline">\(t^2-(a+d)t+(ad-bc)\)</span> (4.5.12). Теоремоор <span class="math display">\[
+\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^2
+-(a+d)\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}
++(ad-bc)\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}
+=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}.
+\tag{5.2.4}
+\]</span> Үүнийг шалгахад хялбар.</p>
+<p><em>Кэли–Хамильтоны теоремын баталгаа.</em></p>
+<p><em>Алхам 1. <span class="math inline">\(A\)</span> нь диагональ матриц байх тохиолдол.</em> Диагоналийн элементүүд <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> байг. Характеристик олон гишүүнт нь <span class="math display">\[p(t)=(t-\lambda_1)\cdots(t-\lambda_n).\]</span> Энд <span class="math inline">\(p(A)\)</span> мөн диагональ матриц бөгөөд диагоналийн элементүүд нь <span class="math inline">\(p(\lambda_i)\)</span>. <span class="math inline">\(\lambda_i\)</span> нь <span class="math inline">\(p\)</span>-ийн язгуурууд тул <span class="math inline">\(p(\lambda_i)=0\)</span>. Иймээс <span class="math inline">\(p(A)=0\)</span>.</p>
+<p><em>Алхам 2. <span class="math inline">\(A\)</span>-гийн хувийн утгууд ялгаатай байх тохиолдол.</em> Энэ тохиолдолд <span class="math inline">\(A\)</span> диагональчлагдана. Тухайлбал <span class="math inline">\(A'=P^{-1}AP\)</span> нь диагональ байг. Тэгвэл <span class="math inline">\(A'\)</span>-ийн характеристик олон гишүүнт нь <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт <span class="math inline">\(p(t)\)</span>-тэй ижил бөгөөд <span class="math display">\[p(A)=Pp(A')P^{-1}\]</span> ((4.6.14)-ийг хар). Алхам 1-ээр <span class="math inline">\(p(A')=0\)</span>, иймд <span class="math inline">\(p(A)=0\)</span>.</p>
+<p><em>Алхам 3. Ерөнхий тохиолдол.</em> Өгүүлэмж 5.2.2-ыг хэрэглэнэ. <span class="math inline">\(A_k\)</span> нь <span class="math inline">\(A\)</span> руу нийлдэг, ялгаатай хувийн утгуудтай матрицуудын дараалал байг. <span class="math inline">\(p_k\)</span> нь <span class="math inline">\(A_k\)</span>-ийн характеристик олон гишүүнт байг. <span class="math inline">\(p_k\)</span> дараалал <span class="math inline">\(A\)</span>-гийн характеристик олон гишүүнт <span class="math inline">\(p\)</span> рүү нийлдэг тул <span class="math inline">\(p_k(A_k)\to p(A)\)</span>. Алхам 2-оор бүх <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(p_k(A_k)=0\)</span>. Иймээс <span class="math inline">\(p(A)=0\)</span>. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="дифференциал-тэгшитгэлийн-системүүд" class="level2">
+<h2 class="anchored" data-anchor-id="дифференциал-тэгшитгэлийн-системүүд">5.3 Дифференциал тэгшитгэлийн системүүд</h2>
+<p>Математик анализын хичээлээр <span class="math display">\[\frac{dx}{dt}=ax\tag{5.3.1}\]</span> дифференциал тэгшитгэлийн шийдүүд <span class="math inline">\(x(t)=ce^{at}\)</span> хэлбэртэй байдгийг сурдаг. Энд <span class="math inline">\(c\)</span> нь дурын бодит тоо. Уг үндэслэлийг дахин хэрэглэх тул баталгааг давтъя. Эхлээд <span class="math inline">\(ce^{at}\)</span> нь тэгшитгэлийг хангадаг. Шийд бүр ийм хэлбэртэйг харуулахын тулд <span class="math inline">\(x(t)\)</span>-г дурын шийд гэе. Үржвэрийн дүрмээр <span class="math inline">\(e^{-at}x(t)\)</span>-ийг уламжилбал <span class="math display">\[\frac d{dt}(e^{-at}x(t))=(-ae^{-at})x(t)+e^{-at}(ax(t))=0.\tag{5.3.2}\]</span> Иймд <span class="math inline">\(e^{-at}x(t)\)</span> нь тогтмол <span class="math inline">\(c\)</span>, тэгэхээр <span class="math inline">\(x(t)=ce^{at}\)</span>.</p>
+<p>Энэ шийдийг тогтмол коэффициенттэй дифференциал тэгшитгэлийн системд өргөтгөхийн тулд дараах нэр томьёог хэрэглэнэ. <em>Вектор утгатай функц</em> буюу <em>матриц утгатай функц</em> гэдэг нь элементүүд нь <span class="math inline">\(t\)</span>-ийн функцүүд байх вектор буюу матриц юм. <span class="math display">\[
+X(t)=\begin{bmatrix}x_1(t)\\\vdots\\x_n(t)\end{bmatrix},\qquad
+A(t)=\begin{bmatrix}a_{11}(t)&amp;\cdots&amp;a_{1n}(t)\\\vdots&amp;&amp;\vdots\\a_{m1}(t)&amp;\cdots&amp;a_{mn}(t)\end{bmatrix}.
+\tag{5.3.3}
+\]</span> Хязгаар авах ба уламжлах үйлдлийг элемент бүрд тусад нь хийж, вектор болон матриц утгатай функцүүдэд өргөтгөнө. Вектор эсвэл матриц утгатай функцийн уламжлал нь элемент бүрийг уламжилж гаргасан функц юм. <span class="math display">\[
+\frac{dX}{dt}=\begin{bmatrix}x_1'(t)\\\vdots\\x_n'(t)\end{bmatrix},\qquad
+\frac{dA}{dt}=\begin{bmatrix}a_{11}'(t)&amp;\cdots&amp;a_{1n}'(t)\\\vdots&amp;&amp;\vdots\\a_{m1}'(t)&amp;\cdots&amp;a_{mn}'(t)\end{bmatrix}.
+\tag{5.3.4}
+\]</span> Энд <span class="math inline">\(x_i'(t)\)</span> нь <span class="math inline">\(x_i(t)\)</span>-ийн уламжлал гэх мэт. Иймд <span class="math inline">\(x_i(t)\)</span> функц бүр дифференциалчлагдах үед, зөвхөн тэр үед <span class="math inline">\(dX/dt\)</span> тодорхойлогдоно. Уламжлалыг матрицын тэмдэглэгээгээр бас дүрсэлж болно. <span class="math display">\[\frac{dX}{dt}=\lim_{h\to0}\frac{X(t+h)-X(t)}{h}.\tag{5.3.5}\]</span> Энд <span class="math inline">\(X(t+h)-X(t)\)</span>-г вектор нэмэх үйлдлээр тооцох бөгөөд хуваарь дахь <span class="math inline">\(h\)</span> нь <span class="math inline">\(h^{-1}\)</span> скаляраар үржүүлэхийг зааж байна. Элемент бүрийн хязгаарыг тусад нь бодож хязгаарыг олно. Иймээс (5.3.5)-ын элементүүд нь <span class="math inline">\(x_i'(t)\)</span> уламжлалууд. Үүнтэй төстэй өгүүлбэр матриц утгатай функцийн хувьд үнэн.</p>
+<p>Уламжлалын олон суурь шинж чанар матриц утгатай функцүүдэд уламжлагдана. Баталгааг нь дасгал болгосон үржвэрийн дүрэм нэг жишээ юм.</p>
+<p><strong>Лемм 5.3.6. Үржвэрийн дүрэм.</strong></p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(A(t)\)</span>, <span class="math inline">\(B(t)\)</span> нь үржвэр нь тодорхойлогдох тохирох хэмжээтэй, дифференциалчлагдах матриц утгатай <span class="math inline">\(t\)</span>-ийн функцүүд байг. Тэгвэл <span class="math inline">\(A(t)B(t)\)</span> матрицын үржвэр дифференциалчлагдах бөгөөд уламжлал нь <span class="math display">\[\frac{d(AB)}{dt}=\frac{dA}{dt}B+A\frac{dB}{dt}.\]</span></li>
+<li><strong>(b)</strong> <span class="math inline">\(A_1,\ldots,A_k\)</span> нь үржвэр нь тодорхойлогдох тохирох хэмжээтэй, дифференциалчлагдах матриц утгатай <span class="math inline">\(t\)</span>-ийн функцүүд байг. Тэгвэл <span class="math inline">\(A_1\cdots A_k\)</span> матрицын үржвэр дифференциалчлагдах бөгөөд уламжлал нь <span class="math display">\[\frac d{dt}(A_1\cdots A_k)=\sum_{i=1}^k A_1\cdots A_{i-1}\left(\frac{dA_i}{dt}\right)A_{i+1}\cdots A_k.\]</span> <span class="math inline">\(\square\)</span></li>
+</ul>
+<p>Тогтмол коэффициенттэй, нэгдүгээр эрэмбийн нэгэн төрлийн шугаман дифференциал тэгшитгэлийн систем гэдэг нь <span class="math display">\[\frac{dX}{dt}=AX\tag{5.3.7}\]</span> хэлбэрийн матрицын тэгшитгэл юм. Энд <span class="math inline">\(A\)</span> нь тогтмол <span class="math inline">\(n\times n\)</span> матриц, <span class="math inline">\(X(t)\)</span> нь <span class="math inline">\(n\)</span> хэмжээст вектор утгатай функц. Ийм системийг дэлгэрүүлж бичихэд <span class="math inline">\(n\)</span> дифференциал тэгшитгэл гарна. <span class="math display">\[
+\begin{aligned}
+\frac{dx_1}{dt}&amp;=a_{11}x_1(t)+\cdots+a_{1n}x_n(t),\\
+&amp;\quad\vdots\\
+\frac{dx_n}{dt}&amp;=a_{n1}x_1(t)+\cdots+a_{nn}x_n(t).
+\end{aligned}
+\tag{5.3.8}
+\]</span> <span class="math inline">\(x_i(t)\)</span> нь үл мэдэгдэх функцүүд, <span class="math inline">\(a_{ij}\)</span> скалярууд өгөгдсөн. Жишээлбэл, <span class="math display">\[A=\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix}\tag{5.3.9}\]</span> бол (5.3.7) нь хоёр үл мэдэгдэхтэй дараах хоёр тэгшитгэлийн систем болно. <span class="math display">\[\begin{aligned}\frac{dx_1}{dt}&amp;=3x_1+2x_2,\\
+\frac{dx_2}{dt}&amp;=x_1+4x_2.\end{aligned}\tag{5.3.10}\]</span></p>
+<p>Хамгийн энгийн системүүдэд <span class="math inline">\(A\)</span> нь <span class="math inline">\(\lambda_i\)</span> диагональ элементүүдтэй диагональ матриц байна. Тэгвэл (5.3.8) тэгшитгэл <span class="math display">\[\frac{dx_i}{dt}=\lambda_ix_i(t),\qquad i=1,\ldots,n\tag{5.3.11}\]</span> болно. Энд үл мэдэгдэх <span class="math inline">\(x_i\)</span> функцүүд тэгшитгэлүүдэд хоорондоо холилдоогүй тул тус бүрийг салгаж бодно. <span class="math display">\[x_i=c_ie^{\lambda_it},\tag{5.3.12}\]</span> энд <span class="math inline">\(c_i\)</span> нь дурын тогтмолууд.</p>
+<p>(5.3.7) дифференциал тэгшитгэлийг олон тохиолдолд бодох боломж олгодог ажиглалт дараах юм. <span class="math inline">\(V\)</span> нь <span class="math inline">\(A\)</span>-гийн <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн вектор, өөрөөр хэлбэл <span class="math inline">\(AV=\lambda V\)</span> бол <span class="math display">\[X=e^{\lambda t}V\tag{5.3.13}\]</span> нь (5.3.7)-ын нэг тодорхой шийд. Энд <span class="math inline">\(e^{\lambda t}V\)</span>-г хувьсах <span class="math inline">\(e^{\lambda t}\)</span> скаляр ба тогтмол <span class="math inline">\(V\)</span> векторын үржвэр гэж ойлгоно. Уламжлах үйлдэл <span class="math inline">\(V\)</span>-г тогтмол байлгаж скаляр функц дээр үйлчилнэ. Харин <span class="math inline">\(A\)</span>-гаар үржүүлэх үйлдэл <span class="math inline">\(e^{\lambda t}\)</span> скалярыг хэвээр үлдээж <span class="math inline">\(V\)</span> вектор дээр үйлчилнэ. Иймд <span class="math inline">\(\frac d{dt}e^{\lambda t}V=\lambda e^{\lambda t}V\)</span>, мөн <span class="math inline">\(Ae^{\lambda t}V=\lambda e^{\lambda t}V\)</span>. Жишээ нь <span class="math display">\[\begin{bmatrix}1\\1\end{bmatrix},\qquad \begin{bmatrix}2\\-1\end{bmatrix}\]</span> нь (5.3.9) матрицын харгалзан <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span> хувийн утгатай хувийн векторууд бөгөөд <span class="math display">\[\begin{bmatrix}e^{5t}\\e^{5t}\end{bmatrix},\qquad \begin{bmatrix}2e^{2t}\\-e^{2t}\end{bmatrix}\tag{5.3.14}\]</span> нь (5.3.10) системийг хангана.</p>
+<p>Энэ ажиглалт <span class="math inline">\(A\)</span> матриц ялгаатай бодит хувийн утгатай үед (5.3.7)-г бодох боломж олгоно. Энэ тохиолдолд шийд бүр (5.3.13) тодорхой шийдүүдийн шугаман хослол байна. Үүнийг гаргахад диагональчлах нь эвтэйхэн.</p>
+<p><strong>Өгүүлэмж 5.3.15.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(n\times n\)</span> матриц, <span class="math inline">\(P\)</span> нь <span class="math inline">\(\Lambda=P^{-1}AP\)</span> матрицыг <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> диагональ элементүүдтэй диагональ матриц болгох урвуутай матриц байг. <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> системийн ерөнхий шийд <span class="math inline">\(X=P\widetilde X\)</span>. Энд <span class="math inline">\(\widetilde X=(c_1e^{\lambda_1t},\ldots,c_ne^{\lambda_nt})^{\mathrm t}\)</span> нь <span class="math inline">\(\dfrac{d\widetilde X}{dt}=\Lambda\widetilde X\)</span> тэгшитгэлийг хангана.</p>
+<p><span class="math inline">\(c_i\)</span> коэффициентүүд дурын байна. Тэдгээрийг олонтаа <em>анхны нөхцөл</em> буюу тодорхой <span class="math inline">\(t_0\)</span> агшин дахь <span class="math inline">\(X\)</span>-ийн утгыг өгч тодорхойлдог.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(\dfrac{d\widetilde X}{dt}=\Lambda\widetilde X\)</span> тэгшитгэлийг <span class="math inline">\(P\)</span>-ээр үржүүлье. <span class="math inline">\(P\dfrac{d\widetilde X}{dt}=P\Lambda\widetilde X=AP\widetilde X\)</span>. Харин <span class="math inline">\(P\)</span> тогтмол тул <span class="math inline">\(P\dfrac{d\widetilde X}{dt}=\dfrac{d(P\widetilde X)}{dt}=\dfrac{dX}{dt}\)</span>. Иймд <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span>. Энэ үндэслэлийг буцааж хэрэглэж болох тул <span class="math inline">\(\widetilde X\)</span> нь <span class="math inline">\(\Lambda\)</span>-тай тэгшитгэлийг хангах зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(X\)</span> нь <span class="math inline">\(A\)</span>-тай тэгшитгэлийг хангах явдал. <span class="math inline">\(\square\)</span></p>
+<p>(5.3.10) системийн матрицыг диагональчлах матрицыг өмнө нь (4.6.8)-д тооцсон. <span class="math display">\[
+A=\begin{bmatrix}3&amp;2\\1&amp;4\end{bmatrix},\qquad
+P=\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix},\qquad
+\Lambda=\begin{bmatrix}5&amp;0\\0&amp;2\end{bmatrix}.
+\tag{5.3.16}
+\]</span> Иймд <span class="math display">\[
+X=\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=P\widetilde X
+=\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}\begin{bmatrix}c_1e^{5t}\\c_2e^{2t}\end{bmatrix}
+=\begin{bmatrix}c_1e^{5t}+2c_2e^{2t}\\c_1e^{5t}-c_2e^{2t}\end{bmatrix}.
+\tag{5.3.17}
+\]</span> Өөрөөр хэлбэл, шийд бүр (5.3.14) хоёр суурь шийдийн шугаман хослол.</p>
+<p>Одоо коэффициентийн <span class="math inline">\(A\)</span> матриц ялгаатай боловч бүгд бодит биш хувийн утгуудтай тохиолдлыг авч үзье. Дээрх аргыг давтахын тулд эхлээд <span class="math inline">\(a\)</span> нь комплекс тоо байх (5.3.1) хэлбэрийн дифференциал тэгшитгэлийг авч үзнэ. Зөв тайлбарлавал ийм дифференциал тэгшитгэлийн шийдүүд мөн <span class="math inline">\(ce^{at}\)</span> хэлбэртэй. Санах ганц зүйл нь <span class="math inline">\(e^{at}\)</span> одоо бодит <span class="math inline">\(t\)</span> хувьсагчийн комплекс утгатай функц болно.</p>
+<p>(5.3.5) хязгаар оршин байвал комплекс утгатай функцийн уламжлалын тодорхойлолт бодит утгатай функцийнхтэй адил. Энд ямар нэг шинэ шинж байхгүй. Ийм дурын <span class="math inline">\(x(t)\)</span> функцийг бодит ба хуурмаг хэсгээр нь бичиж болно. Эдгээр хэсэг нь бодит утгатай функцүүд бөгөөд, жишээлбэл, <span class="math display">\[x(t)=p(t)+iq(t)\tag{5.3.18}\]</span> гэж бичье. Тэгвэл <span class="math inline">\(x\)</span> дифференциалчлагдах зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> хоёул дифференциалчлагдах явдал. Тэдгээр нь дифференциалчлагддаг бол <span class="math inline">\(x\)</span>-ийн уламжлал <span class="math inline">\(p'+iq'\)</span>. Энэ нь тодорхойлолтоос шууд гарна. Үржвэрийн дүрэм зэрэг уламжлах ердийн дүрмүүд комплекс утгатай функцүүдэд мөн биелнэ. Эдгээр дүрмийг бодит функцийн харгалзах теоремыг <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>-д хэрэглэж эсвэл бодит функцийн баталгааг давтаж баталж болно.</p>
+<p><span class="math inline">\(a=r+si\)</span> комплекс тооны экспоненциалыг <span class="math display">\[e^a=e^{r+si}=e^r(\cos s+i\sin s)\tag{5.3.19}\]</span> гэж тодорхойлно. Энэ томьёог уламжлахад <span class="math inline">\(de^{at}/dt=ae^{at}\)</span> гэж гарна. Иймээс <span class="math inline">\(ce^{at}\)</span> нь (5.3.1) дифференциал тэгшитгэлийг хангана. Хэсгийн эхэнд өгсөн баталгаа эдгээр нь бүх шийд болохыг харуулна.</p>
+<p>Нэг тэгшитгэлийн тохиолдлыг комплекс коэффициентэд өргөтгөсөн учраас <span class="math inline">\(A\)</span> нь ялгаатай хувийн утгатай комплекс матриц байх (5.3.7) системийг диагональчилж бодож болно.</p>
+<p>Жишээ нь <span class="math inline">\(A=\begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix}\)</span> гэе. <span class="math inline">\(v_1=\begin{bmatrix}1\\i\end{bmatrix}\)</span>, <span class="math inline">\(v_2=\begin{bmatrix}i\\1\end{bmatrix}\)</span> векторууд нь харгалзан <span class="math inline">\(1+i\)</span>, <span class="math inline">\(1-i\)</span> хувийн утгатай хувийн векторууд. <span class="math inline">\(\mathbf B\)</span> нь <span class="math inline">\((v_1,v_2)\)</span> суурийг тэмдэглэг. Тэгвэл <span class="math inline">\(P=[\mathbf B]\)</span> матриц <span class="math inline">\(A\)</span>-г диагональчилна. <span class="math display">\[
+P^{-1}AP=\tfrac12
+\begin{bmatrix}1&amp;-i\\-i&amp;1\end{bmatrix}
+\begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix}
+\begin{bmatrix}1&amp;i\\i&amp;1\end{bmatrix}
+=\begin{bmatrix}1+i&amp;0\\0&amp;1-i\end{bmatrix}=\Lambda.
+\tag{5.3.20}
+\]</span> Тэгвэл <span class="math inline">\(\widetilde X=\begin{bmatrix}\widetilde x_1\\\widetilde x_2\end{bmatrix}=\begin{bmatrix}c_1e^{(1+i)t}\\c_2e^{(1-i)t}\end{bmatrix}\)</span>. (5.3.7)-ын шийдүүд нь <span class="math display">\[
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=P\widetilde X
+=\begin{bmatrix}c_1e^{(1+i)t}+ic_2e^{(1-i)t}\\ic_1e^{(1+i)t}+c_2e^{(1-i)t}\end{bmatrix},
+\tag{5.3.21}
+\]</span> энд <span class="math inline">\(c_1,c_2\)</span> нь дурын комплекс тоонууд. Шийд бүр дараах хоёр суурь шийдийн шугаман хослол. <span class="math display">\[\begin{bmatrix}e^{(1+i)t}\\ie^{(1+i)t}\end{bmatrix},\qquad
+\begin{bmatrix}ie^{(1-i)t}\\e^{(1-i)t}\end{bmatrix}.\tag{5.3.22}\]</span></p>
+<p>Гэвч бид бодит коэффициенттэй дифференциал тэгшитгэлийн системээс эхэлсэн байхад комплекс хариу гарсан тул эдгээр шийд сэтгэлд төдийлөн нийцэхгүй. Тэгшитгэл бодит бол бодит шийдүүдийг мэдэхийг хүснэ. Дараах леммийг тэмдэглэе.</p>
+<p><strong>Лемм 5.3.23.</strong> <span class="math inline">\(A\)</span> нь бодит <span class="math inline">\(n\times n\)</span> матриц, <span class="math inline">\(X(t)\)</span> нь <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> дифференциал тэгшитгэлийн комплекс утгатай шийд байг. <span class="math inline">\(X(t)\)</span>-ийн бодит ба хуурмаг хэсэг нь мөн тэр тэгшитгэлийг хангана. <span class="math inline">\(\square\)</span></p>
+<p>Одоо анхны (5.3.7) тэгшитгэлийн бодит ч бай, комплекс ч бай шийд бүр ямар нэг комплекс <span class="math inline">\(c_i\)</span>-ийн хувьд (5.3.21) хэлбэртэй. Иймээс бодит шийдүүд бидний олсон шийдүүдийн дунд бий. Тэдгээрийг ил тод бичихийн тулд комплекс шийдүүдийн бодит, хуурмаг хэсгийг авч болно.</p>
+<p>(5.3.22) суурь шийдүүдийн бодит, хуурмаг хэсгийг (5.3.19)-өөр тодорхойлно. Тэдгээр нь <span class="math display">\[\begin{bmatrix}e^t\cos t\\-e^t\sin t\end{bmatrix},\qquad
+\begin{bmatrix}e^t\sin t\\e^t\cos t\end{bmatrix}.\tag{5.3.24}\]</span> Бодит шийд бүр эдгээр тодорхой шийдийн бодит шугаман хослол.</p>
+</section>
+<section id="матрицын-экспоненциал" class="level2">
+<h2 class="anchored" data-anchor-id="матрицын-экспоненциал">5.4 Матрицын экспоненциал</h2>
+<p>Тогтмол коэффициенттэй нэгдүгээр эрэмбийн шугаман дифференциал тэгшитгэлийн системийг <em>матрицын экспоненциал</em> ашиглан томьёоны хувьд бодож болно.</p>
+<p>Бодит эсвэл комплекс <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын экспоненциал гэдэг нь <span class="math inline">\(e^x\)</span>-ийн Тейлорын <span class="math display">\[e^x=1+\frac{x}{1!}+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\tag{5.4.1}\]</span> цуваанд <span class="math inline">\(x\)</span>-ийн оронд <span class="math inline">\(A\)</span>-г, <span class="math inline">\(1\)</span>-ийн оронд <span class="math inline">\(I\)</span>-ийг орлуулж гаргасан матриц юм. Иймд тодорхойлолтоор <span class="math display">\[e^A=I+\frac A{1!}+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots.\tag{5.4.2}\]</span></p>
+<p>Бид гол төлөв хувьсах <span class="math inline">\(t\)</span> скалярын <span class="math inline">\(e^{tA}\)</span> матриц утгатай функцийг сонирхох тул <span class="math inline">\(A\)</span>-гийн оронд <span class="math inline">\(tA\)</span>-г орлуулна. <span class="math display">\[e^{tA}=I+\frac{tA}{1!}+\frac{t^2A^2}{2!}+\frac{t^3A^3}{3!}+\cdots.\tag{5.4.3}\]</span></p>
+<p><strong>Теорем 5.4.4.</strong></p>
+<ul>
+<li><strong>(a)</strong> (5.4.2) цуваа комплекс матрицын зааглагдсан олонлогууд дээр абсолют бөгөөд жигд нийлнэ.</li>
+<li><strong>(b)</strong> <span class="math inline">\(e^{tA}\)</span> нь <span class="math inline">\(t\)</span>-ийн дифференциалчлагдах функц бөгөөд уламжлал нь <span class="math inline">\(Ae^{tA}\)</span> матрицын үржвэр.</li>
+<li><strong>(c)</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(AB=BA\)</span> байх солбицдог комплекс <span class="math inline">\(n\times n\)</span> матрицууд байг. Тэгвэл <span class="math inline">\(e^{A+B}=e^Ae^B\)</span>.</li>
+</ul>
+<p>Хэлэлцүүлгийг таслахгүйн тулд энэ теоремын баталгааг хэсгийн төгсгөлд шилжүүлсэн.</p>
+<p><span class="math inline">\(e^{x+y}=e^xe^y\)</span> үндсэн шинжийг матрицад шилжүүлэхэд <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь солбицдог гэсэн таамаглал зайлшгүй. Гэсэн ч <strong>(c)</strong> маш хэрэгтэй.</p>
+<p><strong>Мөрдлөгөө 5.4.5.</strong> Дурын комплекс <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын <span class="math inline">\(e^A\)</span> экспоненциал урвуутай бөгөөд урвуу нь <span class="math inline">\(e^{-A}\)</span>.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(A\)</span>, <span class="math inline">\(-A\)</span> хоёр солбицдог тул <span class="math inline">\(e^Ae^{-A}=e^{A-A}=e^0=I\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Матриц үржүүлэх нь харьцангуй төвөгтэй тул <span class="math inline">\(e^A\)</span> матрицын элементүүдийг бичих нь олонтаа амаргүй. <span class="math inline">\(A\)</span> нь диагональ биш бол <span class="math inline">\(A\)</span>-гийн элемент тус бүрийн экспоненциалыг аваад <span class="math inline">\(e^A\)</span>-гийн элементүүдийг олж болохгүй. <span class="math inline">\(A\)</span> нь <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> диагональ элементүүдтэй диагональ матриц бол цувааг ажиглахад <span class="math inline">\(e^A\)</span> мөн диагональ бөгөөд диагоналийн элементүүд нь <span class="math inline">\(e^{\lambda_i}\)</span> байна.</p>
+<p><span class="math inline">\(2\times2\)</span> гурвалжин матрицын экспоненциалыг ч нэлээд хялбар тооцдог. Жишээлбэл, <span class="math display">\[A=\begin{bmatrix}1&amp;1\\&amp;2\end{bmatrix}\]</span> бол <span class="math display">\[
+e^A=\begin{bmatrix}1&amp;\\&amp;1\end{bmatrix}
++\frac1{1!}\begin{bmatrix}1&amp;1\\&amp;2\end{bmatrix}
++\frac1{2!}\begin{bmatrix}1&amp;3\\&amp;4\end{bmatrix}+\cdots
+=\begin{bmatrix}e&amp;*\\&amp;e^2\end{bmatrix}.
+\tag{5.4.6}
+\]</span> Дутуу <span class="math inline">\(*\)</span> элементийг цуваанаас шууд тооцох нь сайн дасгал болно.</p>
+<p><span class="math inline">\(\Lambda=P^{-1}AP\)</span> нь диагональ байх <span class="math inline">\(P\)</span> матриц мэдэгдэж байвал <span class="math inline">\(e^A\)</span> экспоненциалыг олж болно. <span class="math inline">\(P^{-1}A^kP=(P^{-1}AP)^k\)</span> дүрэм (4.6.12) болон матриц үржүүлэхийн хуваарилах хуулийг хэрэглэвэл <span class="math display">\[
+P^{-1}e^AP=P^{-1}IP+\frac{P^{-1}AP}{1!}+\frac{(P^{-1}AP)^2}{2!}+\cdots
+=e^{P^{-1}AP}=e^\Lambda.
+\tag{5.4.7}
+\]</span> <span class="math inline">\(\Lambda\)</span> нь <span class="math inline">\(\lambda_j\)</span> диагональ элементүүдтэй диагональ матриц гэж үзье. Тэгвэл <span class="math inline">\(e^\Lambda\)</span> мөн диагональ бөгөөд диагоналийн элементүүд нь <span class="math inline">\(e^{\lambda_j}\)</span>. Энэ тохиолдолд <span class="math inline">\(e^A\)</span>-г ил тод тооцож болно. <span class="math display">\[e^A=Pe^\Lambda P^{-1}.\tag{5.4.8}\]</span> Жишээлбэл, <span class="math inline">\(A=\begin{bmatrix}1&amp;1\\&amp;2\end{bmatrix}\)</span>, <span class="math inline">\(P=\begin{bmatrix}1&amp;1\\&amp;1\end{bmatrix}\)</span> бол <span class="math inline">\(P^{-1}AP=\Lambda=\begin{bmatrix}1&amp;\\&amp;2\end{bmatrix}\)</span>. Иймээс <span class="math display">\[
+e^A=Pe^\Lambda P^{-1}
+=\begin{bmatrix}1&amp;1\\&amp;1\end{bmatrix}\begin{bmatrix}e&amp;\\&amp;e^2\end{bmatrix}
+\begin{bmatrix}1&amp;-1\\&amp;1\end{bmatrix}
+=\begin{bmatrix}e&amp;e^2-e\\&amp;e^2\end{bmatrix}.
+\]</span></p>
+<p>Дараах теорем матрицын экспоненциалыг дифференциал тэгшитгэлтэй холбоно.</p>
+<p><strong>Теорем 5.4.9.</strong> <span class="math inline">\(A\)</span> нь бодит эсвэл комплекс <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(e^{tA}\)</span> матрицын баганууд <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> дифференциал тэгшитгэлийн шийдийн огторгуйн суурь үүсгэнэ.</p>
+<p><em>Баталгаа.</em> Теорем 5.4.4<strong>(b)</strong>-ээр <span class="math inline">\(e^{tA}\)</span>-гийн баганууд дифференциал тэгшитгэлийг хангана. Шийд бүр эдгээр баганын шугаман хослол болохыг харуулахын тулд 5.3-р хэсгийн эхэнд өгсөн баталгааг давтъя. <span class="math inline">\(X(t)\)</span> нь дурын шийд байг. <span class="math inline">\(e^{-tA}X(t)\)</span> матрицын үржвэрийг (5.3.6) үржвэрийн дүрмээр уламжилна. <span class="math display">\[
+\frac d{dt}\big(e^{-tA}X(t)\big)
+=\big(-Ae^{-tA}\big)X(t)+e^{-tA}\big(AX(t)\big).
+\tag{5.4.10}
+\]</span> Аз болоход <span class="math inline">\(A\)</span> ба <span class="math inline">\(e^{-tA}\)</span> солбицно. Энэ нь экспоненциалын тодорхойлолтоос шууд гарна. Иймээс уламжлал тэг. Тэгэхээр <span class="math inline">\(e^{-tA}X(t)\)</span> нь <span class="math inline">\(C=(c_1,\ldots,c_n)^{\mathrm t}\)</span> гэх тогтмол багана вектор бөгөөд <span class="math inline">\(X(t)=e^{tA}C\)</span>. Энэ нь <span class="math inline">\(X(t)\)</span>-ийг <span class="math inline">\(e^{tA}\)</span>-гийн багануудын <span class="math inline">\(c_i\)</span> коэффициенттэй шугаман хослол болгон илэрхийлнэ. <span class="math inline">\(e^{tA}\)</span> урвуутай матриц тул илэрхийлэл цорын ганц. <span class="math inline">\(\square\)</span></p>
+<p>Матрицын экспоненциал (5.3.7) дифференциал тэгшитгэлийг үргэлж хангадаг ч экспоненциалыг тооцоход хэцүү байж болох тул тодорхой нөхцөлд хэрэглэхэд амаргүй. Харин <span class="math inline">\(A\)</span> диагональчлагддаг бол экспоненциалыг (5.4.8)-ын адил тооцож болно. <span class="math inline">\(e^{tA}\)</span>-г ийн бодох аргаар (5.3.7)-г бодож болно. Мэдээж өмнөхтэй ижил шийдүүд гарна. Иймд <span class="math inline">\(A\)</span>, <span class="math inline">\(P\)</span>, <span class="math inline">\(\Lambda\)</span> нь (5.3.16)-гийнхтэй адил бол <span class="math display">\[
+\begin{aligned}
+e^{tA}
+&amp;=Pe^{t\Lambda}P^{-1}\\
+&amp;=\begin{bmatrix}1&amp;2\\1&amp;-1\end{bmatrix}\begin{bmatrix}e^{5t}&amp;\\&amp;e^{2t}\end{bmatrix}
+\left(-\tfrac13\right)\begin{bmatrix}-1&amp;-2\\-1&amp;1\end{bmatrix}\\
+&amp;=\tfrac13\begin{bmatrix}e^{5t}+2e^{2t}&amp;2e^{5t}-2e^{2t}\\e^{5t}-e^{2t}&amp;2e^{5t}+e^{2t}\end{bmatrix}.
+\end{aligned}
+\]</span> Баруун талын матрицын баганууд (5.3.17)-д олсон шийдийн огторгуйн хоёр дахь суурийг үүсгэнэ.</p>
+<p>Дифференциал тэгшитгэлийг Жорданы хэлбэрийг ашиглан бас бодож болно. Дурын <span class="math inline">\(k\times k\)</span> хэмжээтэй <span class="math inline">\(J_\lambda\)</span> Жорданы блокийн (4.7.5) шийдүүдийг матрицын экспоненциалыг тооцож тодорхойлно. (4.7.12)-ын адил <span class="math inline">\(J_\lambda=\lambda I+N\)</span> гэж бичье. Энд <span class="math inline">\(N\)</span> нь <span class="math inline">\(\lambda=0\)</span> байх <span class="math inline">\(k\times k\)</span> хэмжээтэй <span class="math inline">\(J_0\)</span> Жорданы блок. Тэгвэл <span class="math inline">\(N^k=0\)</span> тул <span class="math display">\[e^{tN}=I+\frac{tN}{1!}+\cdots+\frac{t^{k-1}N^{k-1}}{(k-1)!}.\]</span> <span class="math inline">\(N\)</span> ба <span class="math inline">\(\lambda I\)</span> солбицдог тул <span class="math display">\[e^{tJ}=e^{\lambda t}e^{tN}=e^{\lambda t}\left(I+\frac{tN}{1!}+\cdots+\frac{t^{k-1}N^{k-1}}{(k-1)!}\right).\]</span> Иймээс <span class="math inline">\(J\)</span> нь <span class="math inline">\(3\times3\)</span> хэмжээтэй <span class="math display">\[J=\begin{bmatrix}3&amp;&amp;\\1&amp;3&amp;\\&amp;1&amp;3\end{bmatrix}\]</span> блок бол <span class="math display">\[
+e^{tJ}=\begin{bmatrix}e^{3t}&amp;&amp;\\&amp;e^{3t}&amp;\\&amp;&amp;e^{3t}\end{bmatrix}
+\begin{bmatrix}1&amp;&amp;\\t&amp;1&amp;\\\tfrac12t^2&amp;t&amp;1\end{bmatrix}
+=\begin{bmatrix}e^{3t}&amp;&amp;\\te^{3t}&amp;e^{3t}&amp;\\\tfrac12t^2e^{3t}&amp;te^{3t}&amp;e^{3t}\end{bmatrix}.
+\]</span> Энэ матрицын баганууд <span class="math inline">\(\dfrac{dX}{dt}=JX\)</span> дифференциал тэгшитгэлийн шийдийн огторгуйн суурь үүсгэнэ.</p>
+<p>Одоо Теорем 5.4.4-ийг батлахаар эргэн оръё. Бидний хэрэглэх цувааны хязгаарын гол баримтуудыг [Mattuck], [Rudin] эх сурвалжийн заалтын хамт доор өгөв. Эдгээр зохиогч зөвхөн бодит утгатай функц авч үзсэн. Гэхдээ комплекс утгатай функцийн хязгаар, уламжлалыг бодит ба хуурмаг хэсгийг тус тусад нь авч тодорхойлж болох тул баталгаанууд комплекс утгатай функцэд мөн үйлчилнэ.</p>
+<p><span class="math inline">\(r\)</span>, <span class="math inline">\(s\)</span> нь <span class="math inline">\(r&lt;s\)</span> байх бодит тоонууд бол <span class="math inline">\([r,s]\)</span> тэмдэглэгээ нь <span class="math inline">\(r\le t\le s\)</span> завсрыг заана.</p>
+<p><strong>Теорем 5.4.11 ([Mattuck], Теорем 22.2B, [Rudin], Теорем 7.9).</strong> <span class="math inline">\(m_k\)</span> нь <span class="math inline">\(\sum m_k\)</span> нийлдэг эерэг бодит тоонуудын дараалал байг. <span class="math inline">\(u^{(k)}(t)\)</span> нь <span class="math inline">\([r,s]\)</span> завсар дээрх функцүүд бөгөөд бүх <span class="math inline">\(k\)</span>, завсрын бүх <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\(|u^{(k)}(t)|\le m_k\)</span> бол <span class="math inline">\(\sum u^{(k)}(t)\)</span> цуваа уг завсарт жигд нийлнэ. <span class="math inline">\(\square\)</span></p>
+<p><strong>Теорем 5.4.12 ([Mattuck], Теорем 11.5B, [Rudin], Теорем 7.17).</strong> <span class="math inline">\(u^{(k)}(t)\)</span> нь <span class="math inline">\([r,s]\)</span> завсар дээр тасралтгүй уламжлалтай функцүүдийн дараалал байг. <span class="math inline">\(\sum u^{(k)}(t)\)</span> цуваа <span class="math inline">\(f(t)\)</span> функц рүү нийлдэг, уламжлалуудын <span class="math inline">\(\sum (u^{(k)})'(t)\)</span> цуваа завсар дээр <span class="math inline">\(g(t)\)</span> функц рүү жигд нийлдэг гэж үзье. Тэгвэл <span class="math inline">\(f\)</span> нь уг завсарт дифференциалчлагдах бөгөөд уламжлал нь <span class="math inline">\(g\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><em>Теорем 5.4.4<strong>(a)</strong>-гийн баталгаа.</em> <span class="math inline">\(A\)</span> матрицын <span class="math inline">\((i,j)\)</span>-р элементийг энд <span class="math inline">\((A)_{ij}\)</span> гэж тэмдэглэе. Тэгвэл <span class="math inline">\((AB)_{ij}\)</span> нь <span class="math inline">\(AB\)</span> үржвэр матрицын элементийг, <span class="math inline">\((A^k)_{ij}\)</span> нь <span class="math inline">\(A^k\)</span> зэргийн элементийг заана. Энэ тэмдэглэгээгээр <span class="math inline">\(e^A\)</span>-гийн <span class="math inline">\((i,j)\)</span>-р элемент нь дараах цувааны нийлбэр юм. <span class="math display">\[
+(e^A)_{ij}=(I)_{ij}+\frac{(A)_{ij}}{1!}+\frac{(A^2)_{ij}}{2!}+\frac{(A^3)_{ij}}{3!}+\cdots.
+\tag{5.4.13}
+\]</span> Экспоненциалын цуваа абсолют бөгөөд жигд нийлдгийг батлахын тулд <span class="math inline">\(A^k\)</span> зэргийн элементүүд хэт хурдан өсөхгүйг харуулах хэрэгтэй.</p>
+<p><span class="math inline">\(A\)</span> матрицын элементүүдийн абсолют утгын хамгийн ихийг <span class="math inline">\(\|A\|\)</span> гэж тэмдэглэе. Энэ нь бүх <span class="math inline">\(i,j\)</span>-ийн хувьд <span class="math display">\[|(A)_{ij}|\le\|A\|\tag{5.4.14}\]</span> байх хамгийн бага бодит тоо юм. Үндсэн шинж нь дараах болно.</p>
+<p><strong>Лемм 5.4.15.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матрицууд байг. Тэгвэл <span class="math inline">\(\|AB\|\le n\|A\|\|B\|\)</span>, мөн бүх эерэг бүхэл <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(\|A^k\|\le n^{k-1}\|A\|^k\)</span>.</p>
+<p><em>Баталгаа.</em> <span class="math inline">\(AB\)</span>-ийн <span class="math inline">\((i,j)\)</span>-р элементийн хэмжээг үнэлнэ. <span class="math display">\[
+|(AB)_{ij}|=\left|\sum_{\nu=1}^n(A)_{i\nu}(B)_{\nu j}\right|
+\le\sum_{\nu=1}^n|(A)_{i\nu}||(B)_{\nu j}|
+\le n\|A\|\|B\|.
+\]</span> Хоёр дахь тэнцэтгэл биш эхнийхээс индукцээр гарна. <span class="math inline">\(\square\)</span></p>
+<p>Одоо экспоненциалын цувааг үнэлнэ. <span class="math inline">\(a\)</span> нь <span class="math inline">\(n\|A\|\le a\)</span> байх эерэг бодит тоо байг. Леммээр <span class="math inline">\(|(A^k)_{ij}|\le a^k\)</span>. Энд <span class="math inline">\(n\)</span>-ээр хуваах шаардлагагүй. Иймд <span class="math display">\[
+\begin{aligned}
+|(e^A)_{ij}|&amp;\le |(I)_{ij}|+\frac{|(A)_{ij}|}{1!}+\frac{|(A^2)_{ij}|}{2!}
++\frac{|(A^3)_{ij}|}{3!}+\cdots\\
+&amp;\le1+\frac a{1!}+\frac{a^2}{2!}+\frac{a^3}{3!}+\cdots.
+\end{aligned}
+\tag{5.4.16}
+\]</span> Харьцааны шинжүүрээр сүүлчийн цуваа нийлнэ (мэдээж <span class="math inline">\(e^a\)</span> руу). Теорем 5.4.11-ээр <span class="math inline">\(n\|A\|\le a\)</span> байх бүх <span class="math inline">\(A\)</span>-гийн хувьд <span class="math inline">\(e^A\)</span>-гийн цуваа абсолют бөгөөд жигд нийлнэ. <span class="math inline">\(\square\)</span></p>
+<p><em>Теорем 5.4.4<strong>(b)</strong>, <strong>(c)</strong>-ийн баталгаа.</em> Баталгааг богино болгох нэг арга хэрэглэнэ. <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь солбицдог <span class="math inline">\(n\times n\)</span> матрицууд гэж үзээд <span class="math inline">\(e^{tA+B}\)</span>-ийн цувааг уламжлахаас эхэлье. <span class="math inline">\(tA+B\)</span>-ийн уламжлал <span class="math inline">\(A\)</span> бөгөөд <span class="math display">\[e^{tA+B}=I+\frac{tA+B}{1!}+\frac{(tA+B)^2}{2!}+\cdots.\tag{5.4.17}\]</span> (5.3.6) үржвэрийн дүрмээр <span class="math inline">\(k&gt;0\)</span> үед энэ цувааны <span class="math inline">\(k\)</span> зэргийн гишүүний уламжлал <span class="math display">\[
+\frac d{dt}\left(\frac{(tA+B)^k}{k!}\right)
+=\frac1{k!}\sum_{i=1}^k(tA+B)^{i-1}A(tA+B)^{k-i}
+\]</span> болно. <span class="math inline">\(AB=BA\)</span> тул дунд орших <span class="math inline">\(A\)</span>-г зүүн тийш гаргаж болно. <span class="math display">\[
+\frac d{dt}\left(\frac{(tA+B)^k}{k!}\right)
+=kA\frac{(tA+B)^{k-1}}{k!}
+=A\frac{(tA+B)^{k-1}}{(k-1)!}.
+\tag{5.4.18}
+\]</span> Энэ нь <span class="math inline">\(A\)</span> матриц ба экспоненциалын цувааны <span class="math inline">\(k-1\)</span> зэргийн гишүүний үржвэр. Иймд (5.4.17)-г гишүүн тус бүрээр уламжлахад <span class="math inline">\(Ae^{tA+B}\)</span>-ийн цуваа гарна.</p>
+<p>Гишүүн тус бүрээр уламжлахыг үндэслэхийн тулд Теорем 5.4.4<strong>(a)</strong>-г хэрэглэнэ. Өгөгдсөн <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>-ийн хувьд <span class="math inline">\(e^{tA+B}\)</span> экспоненциалын цуваа дурын <span class="math inline">\(r\le t\le s\)</span> завсарт жигд нийлдэгийг теорем харуулна. Түүнчлэн уламжлалуудын цуваа <span class="math inline">\(Ae^{tA+B}\)</span> руу жигд нийлнэ. Теорем 5.4.12-оор <span class="math inline">\(e^{tA+B}\)</span>-ийн уламжлалыг гишүүн тус бүрээр тооцож болох тул солбицдог дурын <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> хос матрицын хувьд <span class="math display">\[\frac d{dt}e^{tA+B}=Ae^{tA+B}\]</span> биелнэ. <span class="math inline">\(B=0\)</span> гэж авбал Теорем 5.4.4<strong>(b)</strong> батлагдана.</p>
+<p>Дараа нь Теорем 5.4.9-ийн баталгаанд хэрэглэсэн аргыг давтъя. <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь солбицдог гэж дахин үзээд <span class="math inline">\(e^{-tA}e^{tA+B}\)</span> үржвэрийг уламжилна. (5.4.10)-ын адил <span class="math display">\[
+\frac d{dt}\big(e^{-tA}e^{tA+B}\big)
+=\big(-Ae^{-tA}\big)e^{tA+B}+e^{-tA}\big(Ae^{tA+B}\big)=0
+\]</span> гэж олно. Иймээс <span class="math inline">\(e^{-tA}e^{tA+B}=C\)</span> бөгөөд <span class="math inline">\(C\)</span> нь тогтмол матриц. <span class="math inline">\(t=0\)</span> гэж авахад <span class="math inline">\(e^B=C\)</span>. <span class="math inline">\(B=0\)</span> гэж авахад <span class="math inline">\(e^{-tA}=(e^{tA})^{-1}\)</span>. Тэгвэл <span class="math inline">\((e^{tA})^{-1}e^{tA+B}=e^B\)</span>. <span class="math inline">\(t=1\)</span> гэж авахад <span class="math inline">\(e^{A+B}=e^Ae^B\)</span>. Энэ нь Теорем 5.4.4<strong>(c)</strong>-г батална. <span class="math inline">\(\square\)</span></p>
+<p>Матрицын экспоненциалын онцгой шинжүүдийг 9-р бүлэгт дахин хэрэглэнэ.</p>
+<blockquote class="blockquote">
+<p>Теоремыг ерөнхий тохиолдолд нь албан ёсоор батлах ажилд орох шаардлагатай гэж би үзээгүй.</p>
+<p>— Артур Кэли<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</blockquote>
+</section>
+<section id="дасгалууд" class="level2">
+<h2 class="anchored" data-anchor-id="дасгалууд">Дасгалууд</h2>
+<section id="р-хэсэг.-ортогональ-матриц-ба-эргүүлэлт" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-ортогональ-матриц-ба-эргүүлэлт">1-р хэсэг. Ортогональ матриц ба эргүүлэлт</h3>
+<p><strong>1.1.</strong> <span class="math inline">\(\mathbb R^3\)</span>-ын дараах эргүүлэлтүүдийг төлөөлөх матрицуудыг тодорхойл.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(e_2\)</span> тэнхлэгийг тойрсон <span class="math inline">\(\theta\)</span> өнцгийн эргүүлэлт.</li>
+<li><strong>(b)</strong> <span class="math inline">\((1,1,1)^{\mathrm t}\)</span> векторыг агуулсан тэнхлэгийг тойрсон <span class="math inline">\(2\pi/3\)</span> өнцгийн эргүүлэлт.</li>
+<li><strong>(c)</strong> <span class="math inline">\((1,1,0)^{\mathrm t}\)</span> векторыг агуулсан тэнхлэгийг тойрсон <span class="math inline">\(\pi/2\)</span> өнцгийн эргүүлэлт.</li>
+</ul>
+<p><strong>1.2.</strong> <span class="math inline">\(\mathbb R^3\)</span>-ыг <span class="math inline">\(u\)</span> туйлтай тэнхлэгийг тойруулан <span class="math inline">\(\theta\)</span> өнцгөөр эргүүлэхийг төлөөлөх <span class="math inline">\(A\)</span> матрицын комплекс хувийн утгууд юу вэ?</p>
+<p><strong>1.3.</strong> <span class="math inline">\(O_n\)</span> нь <span class="math inline">\(SO_n\times\{\pm I\}\)</span> үржвэр бүлэгтэй изоморф уу?</p>
+<p><strong>1.4.</strong> Тодорхойлогч нь <span class="math inline">\(-1\)</span> байх ортогональ <span class="math inline">\(3\times3\)</span> матрицын үйлчлэлийг геометрийн утгаар дүрсэл.</p>
+<p><strong>1.5.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\det A=1\)</span>, эргүүлэх өнцөг нь <span class="math inline">\(0\)</span>, <span class="math inline">\(\pi\)</span>-ээс ялгаатай ортогональ <span class="math inline">\(3\times3\)</span> матриц байг. <span class="math inline">\(M=A-A^{\mathrm t}\)</span> гэе.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(M\)</span> нь <span class="math inline">\(2\)</span> рангтай бөгөөд <span class="math inline">\(M\)</span>-ийн тэг огторгуй дахь тэг биш <span class="math inline">\(X\)</span> вектор нь <span class="math inline">\(1\)</span> хувийн утгатай <span class="math inline">\(A\)</span>-гийн хувийн вектор болохыг харуул.</li>
+<li><strong>(b)</strong> Ийм хувийн векторыг <span class="math inline">\(A\)</span> матрицын элементүүдээр ил тод илэрхийл.</li>
+</ul>
+</section>
+<section id="р-хэсэг.-тасралтгүй-чанарыг-хэрэглэх-нь" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-тасралтгүй-чанарыг-хэрэглэх-нь">2-р хэсэг. Тасралтгүй чанарыг хэрэглэх нь</h3>
+<p><strong>2.1.</strong> Кэли–Хамильтоны теоремыг хэрэглэж <span class="math inline">\(A^{-1}\)</span>-ийг <span class="math inline">\(A\)</span>, <span class="math inline">\((\det A)^{-1}\)</span> болон характеристик олон гишүүнтийн коэффициентүүдээр илэрхийл. Илэрхийллээ <span class="math inline">\(2\times2\)</span> тохиолдолд шалга.</p>
+<p><strong>2.2.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(m\times m\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times n\)</span> комплекс матриц байг. Бүх <span class="math inline">\(m\times n\)</span> комплекс матрицын <span class="math inline">\(\mathbb C^{m\times n}\)</span> огторгуй дээр <span class="math inline">\(T(M)=AMB\)</span> гэж тодорхойлсон <span class="math inline">\(T\)</span> шугаман операторыг авч үз.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(A\)</span>-гийн хувийн вектор, <span class="math inline">\(Y\)</span> нь <span class="math inline">\(B^{\mathrm t}\)</span>-ийн хувийн вектор байх <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> багана векторын хосоор <span class="math inline">\(T\)</span>-ийн хувийн векторыг хэрхэн байгуулахыг харуул.</li>
+<li><strong>(b)</strong> <span class="math inline">\(T\)</span>-ийн хувийн утгуудыг <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>-ийн хувийн утгуудаар илэрхийл.</li>
+<li><strong>(c)</strong> Энэ операторын мөрийг тодорхойл.</li>
+</ul>
+<p><strong>2.3.</strong> <span class="math inline">\(A\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матриц байг.</p>
+<ul>
+<li><strong>(a)</strong> Бүх комплекс <span class="math inline">\(n\times n\)</span> матрицын <span class="math inline">\(\mathbb C^{n\times n}\)</span> огторгуй дээр <span class="math inline">\(T(M)=AM-MA\)</span> дүрмээр тодорхойлсон <span class="math inline">\(T\)</span> шугаман операторыг авч үз. Энэ операторын ранг хамгийн ихдээ <span class="math inline">\(n^2-n\)</span> болохыг батал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(T\)</span>-ийн хувийн утгуудыг <span class="math inline">\(A\)</span>-гийн <span class="math inline">\(\lambda_1,\ldots,\lambda_n\)</span> хувийн утгуудаар илэрхийл.</li>
+</ul>
+<p><strong>2.4.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь диагональчлагдах комплекс матрицууд байг. <span class="math inline">\(P^{-1}AP\)</span> ба <span class="math inline">\(P^{-1}BP\)</span> нь хоёул диагональ байх урвуутай <span class="math inline">\(P\)</span> матриц орших зайлшгүй бөгөөд хүрэлцээтэй нөхцөл нь <span class="math inline">\(AB=BA\)</span> болохыг батал.</p>
+</section>
+<section id="р-хэсэг.-дифференциал-тэгшитгэлийн-системүүд" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-дифференциал-тэгшитгэлийн-системүүд">3-р хэсэг. Дифференциал тэгшитгэлийн системүүд</h3>
+<p><strong>3.1.</strong> Матриц утгатай функцүүдийг уламжлах үржвэрийн дүрмийг батал.</p>
+<p><strong>3.2.</strong> <span class="math inline">\(A(t)\)</span>, <span class="math inline">\(B(t)\)</span> нь дифференциалчлагдах матриц утгатай <span class="math inline">\(t\)</span>-ийн функцүүд байг. Дараах уламжлалуудыг тооц. <span class="math display">\[
+\text{(a) }\frac d{dt}(A(t)^3),\qquad
+\text{(b) }\frac d{dt}(A(t)^{-1}),\qquad
+\text{(c) }\frac d{dt}(A(t)^{-1}B(t)).
+\]</span></p>
+<p><strong>3.3.</strong> Дараах <span class="math inline">\(A\)</span> матрицуудын хувьд <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> тэгшитгэлийг бод. <span class="math display">\[
+\text{(a) }\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix},\quad
+\text{(b) }\begin{bmatrix}1&amp;i\\-i&amp;1\end{bmatrix},\quad
+\text{(c) }\begin{bmatrix}1&amp;2&amp;3\\0&amp;0&amp;4\\0&amp;0&amp;-1\end{bmatrix},\quad
+\text{(d) }\begin{bmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{bmatrix}.
+\]</span></p>
+<p><strong>3.4.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь тогтмол матрицууд бөгөөд <span class="math inline">\(A\)</span> урвуутай байг. Нэгэн төрлийн биш <span class="math inline">\(\dfrac{dX}{dt}=AX+B\)</span> дифференциал тэгшитгэлийг <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> тэгшитгэлийн шийдүүдээр илэрхийлж бод.</p>
+</section>
+<section id="р-хэсэг.-матрицын-экспоненциал" class="level3">
+<h3 class="anchored" data-anchor-id="р-хэсэг.-матрицын-экспоненциал">4-р хэсэг. Матрицын экспоненциал</h3>
+<p><strong>4.1.</strong> Дараах <span class="math inline">\(A\)</span> матрицуудын хувьд <span class="math inline">\(e^A\)</span>-г тооц. <span class="math display">\[
+\begin{gathered}
+\text{(a) }\begin{bmatrix}a&amp;b\\0&amp;0\end{bmatrix},\qquad
+\text{(b) }\begin{bmatrix}2\pi i&amp;2\pi i\\0&amp;2\pi i\end{bmatrix},\qquad
+\text{(c) }\begin{bmatrix}0&amp;-b\\b&amp;0\end{bmatrix},\\
+\text{(d) }\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix},\qquad
+\text{(e) }\begin{bmatrix}0&amp;0&amp;0\\1&amp;0&amp;0\\0&amp;1&amp;0\end{bmatrix}.
+\end{gathered}
+\]</span></p>
+<p><strong>4.2.</strong> <span class="math inline">\(e^{\operatorname{tr}A}=\det(e^A)\)</span> томьёог батал.</p>
+<p><strong>4.3.</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын <span class="math inline">\(\lambda\)</span> хувийн утгатай хувийн вектор байг.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(A\)</span> урвуутай бол <span class="math inline">\(X\)</span> нь <span class="math inline">\(A^{-1}\)</span>-ийн <span class="math inline">\(\lambda^{-1}\)</span> хувийн утгатай хувийн вектор болохыг батал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(e^A\)</span>-гийн <span class="math inline">\(e^\lambda\)</span> хувийн утгатай хувийн вектор болохыг батал.</li>
+</ul>
+<p><strong>4.4.</strong> <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> нь солбицдог матрицууд байг. <span class="math inline">\(e^{A+B}=e^Ae^B\)</span> болохыг батлахын тулд хоёр талыг <span class="math inline">\(A^iB^j\)</span>-ийн скаляр үржвэрүүдээс тогтсон давхар нийлбэрүүд болгон задалж эхэлж болно. Гарсан хоёр давхар нийлбэр ижил болохыг батал.</p>
+<p><strong>4.5.</strong> <span class="math inline">\(A\)</span> нь дараах матриц бүр байх үед <span class="math inline">\(\dfrac{dX}{dt}=AX\)</span> дифференциал тэгшитгэлийг бод. <span class="math display">\[
+\text{(a) }\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix},\qquad
+\text{(b) }\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix},\qquad
+\text{(c) }\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;0\\0&amp;1&amp;1\end{bmatrix}.
+\]</span></p>
+<p><strong>4.6.</strong> <span class="math inline">\(n\times n\)</span> хэмжээтэй <span class="math inline">\(A\)</span> матрицын хувьд <span class="math inline">\(\sin A\)</span>, <span class="math inline">\(\cos A\)</span>-г <span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos x\)</span>-ийн Тейлорын цувааны задаргаагаар тодорхойл.</p>
+<ul>
+<li><strong>(a)</strong> Эдгээр цуваа бүх <span class="math inline">\(A\)</span> матрицын хувьд нийлдэгийг батал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(\sin(tA)\)</span> нь <span class="math inline">\(t\)</span>-ийн дифференциалчлагдах функц бөгөөд <span class="math inline">\(\dfrac d{dt}\sin(tA)=A\cos(tA)\)</span> болохыг батал.</li>
+</ul>
+<p><strong>4.7.</strong> Дараах адилтгалууд ямар нөхцөлд биелэхийг хэлэлц.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(\cos^2 A+\sin^2 A=I\)</span>.</li>
+<li><strong>(b)</strong> <span class="math inline">\(e^{iA}=\cos A+i\sin A\)</span>.</li>
+<li><strong>(c)</strong> <span class="math inline">\(\sin(A+B)=\sin A\cos B+\cos A\sin B\)</span>.</li>
+<li><strong>(d)</strong> <span class="math inline">\(e^{2\pi i A}=I\)</span>.</li>
+<li><strong>(e)</strong> <span class="math inline">\(A(t)\)</span> нь дифференциалчлагдах матриц утгатай <span class="math inline">\(t\)</span>-ийн функц байхад <span class="math inline">\(\dfrac{d(e^{A(t)})}{dt}=e^{A(t)}\dfrac{dA}{dt}\)</span>.</li>
+</ul>
+<p><strong>4.8.</strong> <span class="math inline">\(P\)</span>, <span class="math inline">\(B_k\)</span>, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n\times n\)</span> матрицууд, <span class="math inline">\(P\)</span> урвуутай байг. <span class="math inline">\(B_k\)</span> нь <span class="math inline">\(B\)</span> рүү нийлдэг бол <span class="math inline">\(P^{-1}B_kP\)</span> нь <span class="math inline">\(P^{-1}BP\)</span> рүү нийлдэгийг батал.</p>
+</section>
+<section id="төрөл-бүрийн-бодлого" class="level3">
+<h3 class="anchored" data-anchor-id="төрөл-бүрийн-бодлого">Төрөл бүрийн бодлого</h3>
+<p><strong>M.1.</strong> Бүхэл элементтэй ортогональ матрицуудын <span class="math inline">\(O_n(\mathbb Z)\)</span> бүлгийг тодорхойл.</p>
+<p><strong>M.2.</strong> Кэли–Хамильтоны теоремыг Жорданы хэлбэр ашиглан батал.</p>
+<p><strong>M.3.</strong> <span class="math inline">\(A\)</span> нь комплекс <span class="math inline">\(n\times n\)</span> матриц байг. Бүх эерэг бүхэл <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(\operatorname{tr}A^k=0\)</span> бол <span class="math inline">\(A\)</span> нильпотент болохыг батал.</p>
+<p><strong>M.4.</strong> <span class="math inline">\(A\)</span> нь бүх хувийн утгынх нь абсолют утга <span class="math inline">\(1\)</span>-ээс бага комплекс <span class="math inline">\(n\times n\)</span> матриц байг. <span class="math inline">\(I+A+A^2+\cdots\)</span> цуваа <span class="math inline">\((I-A)^{-1}\)</span> рүү нийлдэгийг батал.</p>
+<p><strong>M.5.</strong> <em>Фибоначчийн</em> <span class="math inline">\(0,1,1,2,3,5,8,\ldots\)</span> тоонуудыг <span class="math inline">\(f_0=0\)</span>, <span class="math inline">\(f_1=1\)</span> анхны нөхцөлтэй <span class="math inline">\(f_n=f_{n-1}+f_{n-2}\)</span> рекурсив хамаарлаар тодорхойлно. Энэ рекурсив хамаарлыг матрицын хэлбэрээр <span class="math display">\[\begin{bmatrix}0&amp;1\\1&amp;1\end{bmatrix}\begin{bmatrix}f_{n-2}\\f_{n-1}\end{bmatrix}=\begin{bmatrix}f_{n-1}\\f_n\end{bmatrix}\]</span> гэж бичиж болно.</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(\alpha=\sqrt5\)</span> байх <span class="math display">\[
+f_n=\frac1\alpha\left[\left(\frac{1+\alpha}{2}\right)^n-\left(\frac{1-\alpha}{2}\right)^n\right]
+\]</span> томьёог батал.</li>
+<li><strong>(b)</strong> <span class="math inline">\(a_n\)</span> дарааллыг <span class="math inline">\(a_n=\frac12(a_{n-1}+a_{n-2})\)</span> хамаарлаар тодорхойлсон гэж үзье. <span class="math inline">\(a_n\)</span> дарааллын хязгаарыг <span class="math inline">\(a_0\)</span>, <span class="math inline">\(a_1\)</span>-ээр илэрхийл.</li>
+</ul>
+<p><strong>M.6.</strong> <em>(Интеграл оператор.)</em> <span class="math inline">\([0,1]\)</span> завсар дээрх тасралтгүй <span class="math inline">\(f(u)\)</span> функцүүдийн <span class="math inline">\(C\)</span> огторгуй нь <span class="math inline">\(\mathbb R^n\)</span>-ийн төгсгөлгүй хэмжээст олон адилтгалын нэг юм. <span class="math inline">\(0\le u,v\le1\)</span> квадрат дээрх тасралтгүй <span class="math inline">\(A(u,v)\)</span> функцүүд нь матрицын төгсгөлгүй хэмжээст адилтгал болно. Дараах интеграл <span class="math display">\[A\cdot f=\int_0^1 A(u,v)f(v)\,dv\]</span> нь матрицыг вектороор үржүүлэхтэй төстэй. (Үүнийг төсөөлөхийн тулд <span class="math inline">\(uv\)</span> хавтгай дахь нэгж квадратыг болон <span class="math inline">\([0,1]\)</span> завсрыг цагийн зүүний дагуу <span class="math inline">\(90^\circ\)</span> эргүүл.) Тохирох таамаглалын дор хувьсах ачаалалд гүүр хэрхэн хариу үйлчлэхийг ийм интегралаар илэрхийлж болно. Энэ тохиолдолд <span class="math inline">\(f\)</span> нь гүүрийн дагуух ачааллыг, <span class="math inline">\(A\cdot f\)</span> нь уг ачааллаас үүссэн гүүрийн босоо хотойлтыг тооцно.</p>
+<p>Энэ бодлогод интегралыг шугаман оператор гэж үзнэ. <span class="math inline">\(A=u+v\)</span> функцийн хувьд операторын дүрийг ил тод тодорхойл. Түүний тэг биш хувийн утгуудыг олж, зарим интеграл тэгтэй тэнцэх нөхцөлөөр цөмийг нь дүрсэл. <span class="math inline">\(A=u^2+v^2\)</span> функцийн хувьд мөн адил хий.</p>
+<p><strong>M.7.</strong> <span class="math inline">\(A\)</span> нь ялгаатай хувийн утгуудтай комплекс <span class="math inline">\(2\times2\)</span> матриц, <span class="math inline">\(X\)</span> нь үл мэдэгдэх <span class="math inline">\(2\times2\)</span> матриц байг. <span class="math inline">\(X^2=A\)</span> матрицын тэгшитгэл хэдэн шийдтэй байж болох вэ?</p>
+<p><strong>M.8.</strong> Гурван хэмжээст хоёр эргүүлэлтийн зохиомжийн эргүүлэлтийн тэнхлэгийг тодорхойлох геометрийн арга ол.</p>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Кэли–Хамильтоны теоремыг нэрлэсэн хоёр математикчийн нэг Артур Кэли өгүүлэлдээ энэ теоремыг <span class="math inline">\(n\times n\)</span> матрицын хувьд томьёолоод <span class="math inline">\(2\times2\)</span> тохиолдлыг шалгасан ((5.2.4)-ийг хар). Теоремын тухай хэлэлцүүлгээ энд эшилсэн өгүүлбэрээр төгсгөжээ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./4.html" class="pagination-link" aria-label="4-р бүлэг. Шугаман операторууд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4-р бүлэг. Шугаман операторууд</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./6.html" class="pagination-link" aria-label="Тэгш хэм">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Тэгш хэм</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
